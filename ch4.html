@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第4章 組織環境與文化預覽</title>
+<meta name="claude:search" content="管理學工具箱第4章「組織環境與文化」的操作預覽。學生先當麵包店的新員工小芸，決定要不要說出點子；再當店長，判斷平常做的五件事、選一件先改、看公司文化的研究、選出看得出改變的證據，最後不用 AI，回覆小芸。淺色卡片版面，分五個步驟，也可以看範例答案。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+header,main,.tool>div{max-width:980px;margin:auto;padding-inline:20px}
+h1{font-size:30px;line-height:1.3;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 8px}h3{font-size:18px;margin:14px 0 6px}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:24px}
+.sub{color:var(--sub);font-size:15px}a{color:var(--s);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 16px}
+button:hover{border-color:var(--sub)}button.main{background:var(--s);border-color:var(--s);color:var(--on);font-weight:600}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input[type=text],select,textarea{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px;max-width:100%}textarea{width:100%;display:block;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--bg)}
+.err{color:var(--p);font-weight:600}.err:empty{display:none}
+.tool{background:var(--pbg);padding-block:12px;font-size:15px}.tool button,.tool select{font-size:15px}
+header{padding-top:26px}
+nav{display:flex;gap:4px;margin:16px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;font-weight:600;color:var(--sub)}
+nav button[aria-current]{color:var(--ink);border-color:var(--s)}
+.story{font-size:18px;border-radius:12px;background:var(--sbg);color:var(--sink);padding:18px 22px;margin-bottom:18px}.story p:last-child{margin:0}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}.docs .card{margin:0}
+.num{font-size:26px!important;width:120px;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 8px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:6px 0;cursor:pointer;min-height:44px}.opt:has(input:checked){border-color:var(--s);background:var(--sbg);color:var(--sink)}.opt input{width:18px;height:18px;accent-color:var(--s);flex:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{padding:0;font-weight:600;margin-bottom:4px}
+.chk{border-top:1px solid var(--line);padding-top:16px}.say{font-size:20px;margin:4px 0;color:var(--p);font-weight:600}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:20px;margin:10px 0 16px}
+.q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;font-weight:700}.q small{font-size:14px;font-weight:400;color:var(--sub)}
+.q input{width:84px;text-align:center;font-weight:700}.q input.ok{border:2px solid var(--s);background:var(--sbg);color:var(--sink)}.q input.no{border:2px solid var(--p);background:var(--pbg)}.q .h{font-size:14px;font-weight:600;color:var(--p);max-width:150px;text-align:center}.q .h.g{color:var(--s)}
+.fr{display:inline-flex;flex-direction:column}.fr>span{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 8px}.fr>span+span{border-top:2px solid var(--ink)}
+.msg{background:var(--sbg);color:var(--sink);border-radius:10px;padding:14px 18px;font-size:19px;margin-bottom:14px}.msg.bad{background:var(--pbg);color:var(--ink)}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{cursor:pointer;padding:8px 12px;min-height:44px;font-weight:600;color:var(--s)}details>div{padding:0 14px 8px}
+.good{color:var(--s);font-weight:600}.poor{color:var(--p);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px;font:15px/1.7 inherit;max-height:420px;overflow:auto}
+.seg button[aria-pressed=true]{background:var(--s);color:var(--on);border-color:var(--s)}
+.note{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px}
+@media(max-width:600px){body{font-size:16px}h1{font-size:25px}table{font-size:14px}td,th{padding:6px}.card{padding:15px}.eq{font-size:17px}.q input{width:66px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.src{font-size:15px;color:var(--s);border-color:var(--s)}.src[aria-expanded=true]{background:var(--sbg);color:var(--sink)}
+.paper{border:1px dashed var(--sub);border-radius:8px;background:var(--bg);padding:12px 16px;margin:10px 0}.paper p:last-child{margin:0}
+.ai{border-top:1px solid var(--line);padding:14px 0}.ai>p{font-size:19px;margin:0 0 8px}
+.pick select{width:100%}
+@media(max-width:600px){.scroll td:last-child,.scroll th:last-child{min-width:4.8em}}
+.quote{font-size:17px!important;background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px!important}
+.nw{white-space:nowrap}
+.role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
+.scroll td .sub{line-height:1.5;display:inline-block}
+</style>
+</head>
+<body>
+<div class="tool"><div class="bar">
+<b>預覽工具（正式網頁不會有）</b>
+<label>用 <select id="who"><option value="z">只改標語的選法</option><option value="j">比較合適的選法</option></select></label>
+<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3" selected>第 3 步：選一件先改</option><option value="4">第 4 步：研究怎麼說</option><option value="4.3">第 4 步：找證據</option><option value="4.4">第 4 步：結果</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
+<button id="go">跳過去</button><button id="reset">從頭開始</button>
+</div></div>
+<header><h1>第4章 組織文化：牆上寫的，就是真的嗎？</h1><p class="sub">牆上寫著「不怕失敗」，小芸為什麼還是不敢說？</p><nav id="nav" aria-label="步驟"></nav></header>
+<main id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SAY={y:'會說',n:'不會說',u:'還沒決定'};
+const K={y:'讓人敢說',n:'讓人不敢說'};
+// 店長平常做的五件事：事情、答案、說明
+const P=[
+['同事阿凱試做鹹蛋糕，做了 20 個，只賣掉 4 個。你在大家面前問他：「誰叫你亂試？」','n','看到的人會想：試了沒有成功，就會被罵。'],
+['同事小玉說，烤箱的時間表寫錯了。你當天就改好，並在開會時謝謝她。','y','說了真的有用，而且會被感謝。'],
+['同事小美說了一個新點子，你回答：「好，我再想想。」三個星期過去了，你沒有再提這件事。','n','你沒有罵人，但是說了沒有下文，下次就不想說了。'],
+['每個月沒有失誤的人，可以拿 500 元獎金。試做的麵包沒賣完，也算失誤。','n','多試一次，就多一次拿不到獎金的可能，所以不試最安全。'],
+['你告訴大家：「我上個月訂錯麵粉，多花了 2,000 元。下次我會先請同事老陳幫我看一遍。」','y','店長先說出自己的錯，別人就比較不怕說錯。']];
+const N4=['小芸','阿凱','小美','老陳'];
+const W={小芸:'看到阿凱被罵，怕自己也被罵',阿凱:'上次被罵過，怕再被罵一次',小美:'說過一個點子，三個星期沒有人回答',老陳:'怕試做沒有成功，拿不到 500 元獎金'};
+// 四個改法：名稱、改了什麼、每個人 [不用怕嗎, 原因, 有人回答嗎, 原因]、小結
+const NO='沒有規定要回答',A3='三天內會回答',NOW='開會時當場回答',SM='她本來就不怕';
+const M={
+a:['每一個新點子，三天內一定回答；不採用，也好好說明理由','例如，小美的點子如果不採用，店長要謝謝她，並且說清楚為什麼。開會的方式和 500 元獎金的規定都不變。',{小芸:[0,'還是怕被罵',1,A3],阿凱:[0,'還是怕再被罵',1,A3],小美:[1,SM,1,A3],老陳:[0,'沒賣完還是算失誤，拿不到 500 元',1,'三天內會回答，但是獎金的規定沒有改']},'小美願意說了，因為有人回答她。另外三位還是怕，所以不說。'],
+b:['新麵包賣不好，開會時不罵人，大家一起找原因，想怎麼改進','例如，阿凱的鹹蛋糕只賣掉 4 個。開會時，大家一起找原因：是太鹹，還是太大？再決定怎麼改、要不要重做。有人說出新點子，店長也當場回答。500 元獎金的規定不變。',{小芸:[1,'看到阿凱沒有再被罵',1,NOW],阿凱:[1,'這次沒有人罵他',1,NOW],小美:[1,SM,1,NOW],老陳:[0,'沒賣完還是算失誤，拿不到 500 元',1,'開會時當場回答，但是獎金的規定沒有改']},'三位願意說了。老陳擔心的是 500 元獎金，這個改法沒有改獎金的規定，所以他還是不說。'],
+c:['把標語做得更大，每次開會都唸一遍','標語更清楚了，但是平常做的事都沒有改。',{小芸:[0,'還是怕被罵',0,NO],阿凱:[0,'還是怕再被罵',0,NO],小美:[1,SM,0,NO],老陳:[0,'沒賣完還是算失誤，拿不到 500 元',0,NO]},'大家早就看過標語了。他們擔心的事，一件也沒有改變。'],
+d:['剛開始試賣時，沒賣完不算失誤；後來賣得好，另外給獎金','例如，新麵包試賣的前兩個星期，沒賣完也可以拿 500 元。兩個星期以後賣得好，再另外給獎金。開會的方式不變，也沒有規定要回答。',{小芸:[0,'還是怕被罵',0,NO],阿凱:[0,'還是怕再被罵',0,NO],小美:[1,SM,0,NO],老陳:[1,'試賣時沒賣完，也可以拿 500 元',0,NO]},'老陳不怕了，但是說了可能還是沒有人回答，所以他也不說。']};
+const okk=(k,n)=>M[k][2][n][0]&&M[k][2][n][2];
+const mn=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,m[0]])),got=k=>N4.filter(n=>okk(k,n)).length;
+const GUESS={s:'網站上有沒有寫「誠信」',d:'員工覺得主管有沒有說到做到',b:'兩個都有關係'};
+const CK=['承認以前哪裡沒有做到','說出一件已經改變的做法，不是只說「歡迎嘗試」','告訴她什麼時候、用什麼方法說出點子','沒有把責任推給阿凱或其他同事','沒有答應自己做不到的事'];
+const NAMES=['如果你是小芸','看店長做的五件事','選一件先改','看研究，找證據','不用 AI，回覆小芸'];
+const blank=()=>({v:3,step:1,max:1,q1:'',w0:'',k:{},s2:1,m:'',w1:'',s4:1,guess:'',f:{},w2:'',w5:'',ck:{},end:false,t:{}});
+let S=blank(),notes={};
+const KEY='mgmt-ch4-preview-3';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}};
+const now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>';
+const todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(name,obj,val,lock)=>`<div class="opts">${Object.entries(obj).map(([k,t])=>`<label class="opt"><input type="radio" name="${name}" id="${name}_${k}" value="${k}" ${val===k?'checked':''} ${lock?'disabled':''}><span>${t}</span></label>`).join('')}</div>`;
+const ta=(id,val,lock,ph='',rows=3)=>`<textarea id="${id}" rows="${rows}" ${lock?'readonly':''} placeholder="${ph}">${esc(val)}</textarea>`;
+const LOCK='<p class="sub">已經送出，不能修改。</p>';
+const right=()=>P.filter((p,i)=>S.k[i]===p[1]).length;
+const yn=(b,y,x,t)=>`<span class="${b?'good':'poor'}">${b?'○ '+y:'✕ '+x}</span><br><span class="sub">${t}</span>`;
+const res=k=>`<div aria-live="polite"><h3>結果：4 位同事裡，${got(k)?`有 ${got(k)} 位願意說出新點子`:'沒有人願意說出新點子'}</h3><p><b>改了什麼：</b>${M[k][1]}</p><div class="scroll"><table><tr><th>同事和原本的擔心</th><th>1. 用不用怕</th><th>2. 說了點子，有沒有人回答</th><th>結果</th></tr>${N4.map(n=>{const r=M[k][2][n],o=okk(k,n);return `<tr><td><b>${n}</b><br><span class="sub">${W[n]}</span></td><td>${yn(r[0],'不用怕','會怕',r[1])}</td><td>${yn(r[2],'有','沒有',r[3])}</td><td><span class="nw ${o?'good':'poor'}">${o?'願意說':'不說'}</span></td></tr>`}).join('')}</table></div><p>${M[k][3]}</p></div>`;
+
+function p1(){const L=S.max>1;return `<div class="story"><p class="role">你現在是：<b>新員工小芸</b></p><p><b>2027 年 3 月 29 日（星期一）</b>，你開始到一家麵包店上班。店長在牆上貼了一張標語：<b>「歡迎嘗試，不怕失敗」</b>。</p><p>店長的意思是：員工可以試做新的麵包，也可以提出新的做法。就算沒有成功，也不會被責怪。</p><p><b>4 月 12 日（星期一）</b>開會時，發生了一件事。同事阿凱試做鹹蛋糕，做了 20 個，只賣掉 4 個。店長在大家面前問他：<b>「誰叫你亂試？」</b>阿凱低著頭，沒有說話。</p><p><b>4 月 15 日（星期四）</b>，你想到一個點子：每天晚上七點以後，把沒賣完的麵包裝成一袋，便宜賣，就不用丟掉。</p><p><b>今天是 4 月 19 日（星期一）</b>，又要開會了。店長問：「有沒有人有新點子？」大家都很安靜。</p></div>
+<div class="card"><h2>你會說出你的點子嗎？</h2>${todo('把自己當成小芸，選一個答案，再寫一句話。')}${opts('q1',SAY,S.q1,L)}<label for="w0" style="display:block;margin-top:10px"><b>你心裡在想什麼？</b></label>${ta('w0',S.w0,L,'我在想……',2)}${L?LOCK:err+'<button class="main" data-do="s1">送出</button>'}</div>`}
+
+function p2(){const L=S.s2>1;return `<div class="story"><p class="role">你現在是：<b>麵包店的店長</b></p><p>現在換一個角色，你不是小芸了。你是店長，<b>牆上的「歡迎嘗試，不怕失敗」是你寫的</b>，你也真的這樣想。</p><p>可是 <b>4 月 19 日（星期一）</b>開會時，你問大家有沒有新點子，沒有人說話。你覺得很奇怪：我都寫在牆上了，為什麼大家還是不說？</p></div>
+<div class="card"><h2>先看一個例子：小吃店</h2><p>一家小吃店的門口貼著：<b>「本店最重視衛生」</b>。你走進去，看到老闆剛收完錢，沒有洗手，就直接拿麵給客人。</p><p style="margin:0">你會覺得這家店重視衛生嗎？多半不會。因為你看到了老闆怎麼做。<b>同事看店長，也是一樣。</b></p></div>
+<div class="card"><h2>店長平常做的五件事</h2>${todo('下面五件事都是你做過的。想一想同事看到以後的感覺，判斷這件事「讓人敢說」，還是「讓人不敢說」。每一件只選一個答案。')}${P.map((p,i)=>`<div class="ai"><p class="quote"><b>${i+1}. </b>${p[0]}</p>${opts('k'+i,K,S.k[i],L)}${L?`<p style="font-size:17px;margin:6px 0 0"><span class="${S.k[i]===p[1]?'good':'poor'}">${S.k[i]===p[1]?'正確。':`比較合適的答案是「${K[p[1]]}」。`}</span>${p[2]}</p>`:''}</div>`).join('')}${L?`<p class="msg">五件事裡，有 2 件讓人敢說，<b>有 3 件讓人不敢說</b>。牆上的字沒有錯，但是同事記得的，是你平常怎麼做。</p>${S.max>2?'':'<button class="main" data-do="s3">下一步：選一件先改</button>'}`:err+'<button class="main" data-do="s2">送出，看答案</button>'}</div>`}
+
+function p3(){const L=S.max>3;return `<div class="story"><p class="role">你現在是：<b>麵包店的店長</b></p><p><b>4 月 20 日（星期二）</b>，你私下問了四位同事：「你為什麼不說出新點子？」他們的回答不一樣：</p><ul style="margin:0">${N4.map(n=>`<li><b>${n}：</b>${W[n]}。</li>`).join('')}</ul></div>
+<div class="card"><h2>你要先改哪一件？</h2>${todo('只能選 1 個改法。按一個，馬上看到結果；不滿意，可以換另一個再看。')}<p class="msg">要讓同事願意說，<b>兩件事都要做到</b>：1. 不用怕；2. 說了有人回答。少一件，他就不說。</p>${opts('m',mn,S.m,L)}${S.m?`${res(S.m)}<label for="w1"><b>你為什麼選這個改法？</b></label>${ta('w1',S.w1,L,'我選這個改法，因為有幾位同事願意說……。我沒有選另外的改法，因為……')}${L?LOCK:err+'<button class="main" data-do="s4">送出決定，去看研究</button>'}`:'<p class="sub">選了以後，下面會出現結果。</p>'}</div>`}
+
+function research(){const sh=S.s4>1;return `<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>很多公司的網站會寫「我們重視誠信」。誠信就是<b>說到做到，不騙人</b>。但是，寫了就會做到嗎？先看一個假設的例子：</p><div class="scroll"><table><tr><th></th><th>甲公司</th><th>乙公司</th></tr><tr><td><b>網站怎麼說</b></td><td>我們重視誠信</td><td>我們重視誠信</td></tr><tr><td><b>主管怎麼做</b></td><td>答應員工加薪，後來真的加了</td><td>答應員工加薪，後來說沒有這回事</td></tr><tr><td><b>員工怎麼想</b></td><td><span class="good">主管說到做到</span></td><td><span class="poor">主管說話不算話</span></td></tr></table></div><p>只看網站，甲和乙一模一樣。<b>要問員工，才知道兩家公司不同。</b></p><p>研究人員就用這兩種方法來看美國的公司：</p><ul><li><b>看公司怎麼說：</b>到 500 家大公司的網站，看有沒有寫「誠信」這一類的話。</li><li><b>看公司怎麼做：</b>用另一份調查，請員工打分數，看主管是不是說到做到。</li></ul><p>然後看哪一個和<b>公司的市場評價</b>有關係。市場評價高，表示投資人覺得這家公司很值錢。</p><fieldset><legend>猜猜看：哪一個和公司的市場評價有關係？（選一個）</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>
+${sh?`<div class="card"><h2>有關係的是「怎麼做」</h2><p>${S.guess==='d'?'<span class="good">你猜對了。</span>':`<span class="poor">你猜的是「${GUESS[S.guess]}」。</span>`}</p><div class="scroll"><table><tr><th>研究人員看什麼</th><th>和公司的市場評價有沒有關係</th></tr><tr><td><b>怎麼說：</b>網站上有沒有寫「誠信」</td><td>看不出明顯的關係</td></tr><tr><td><b>怎麼做：</b>員工覺得主管有沒有說到做到</td><td><b>有關係。</b>員工打的分數愈高，公司的市場評價也愈高</td></tr></table></div><p>為什麼網站寫的看不出來？<b>這 500 家大公司裡，大約有 350 家（70%）都寫了</b>。研究人員猜想，可能是因為寫一句話很容易，大家都會寫，所以看不出哪一家真的做到。</p><p>大公司和你的麵包店，道理很像：</p><div class="scroll"><table><tr><th></th><th>怎麼說</th><th>怎麼做</th><th>員工相信哪一個</th></tr><tr><td><b>乙公司</b></td><td>網站寫「重視誠信」</td><td>答應加薪，卻不算數</td><td>主管怎麼做</td></tr><tr><td><b>麵包店</b></td><td>牆上寫「不怕失敗」</td><td>試做沒有成功，就被罵</td><td>店長怎麼做</td></tr></table></div><p><b>組織文化</b>（organizational culture）是指：組織裡的人<b>普遍共有，而且很認同的價值觀和行為規範</b>（O’Reilly &amp; Chatman, 1996，引自 Guiso 等人, 2015）。<span class="sub">就是大家都知道：在這裡什麼事最重要，平常應該怎麼做。</span></p><p>牆上寫「不怕失敗」，但是麵包店的人都知道「不要出錯」最重要。這才是這家店真正的文化。</p>
+<details><summary>想多了解這個研究</summary><div>
+<h3>研究人員怎麼做？</h3><p>他們用了兩份資料，公司不完全相同。</p><p><b>第一份，看公司怎麼說。</b>2011 年，他們看了美國 500 家大公司的網站。只要寫到誠信、誠實、負責、公平這一類的詞，就算「有寫誠信」，大約占 70%。</p><p><b>第二份，看公司怎麼做。</b>679 家公司的員工填了問卷。其中一題問：主管做的事，和他說的話是不是一致？員工從 1 分（幾乎都不是）打到 5 分（幾乎都是）。只有股票上市的公司才算得出市場評價，所以這部分用了 368 家。</p>
+<h3>數字是多少？</h3><div class="scroll"><table><tr><th>看什麼</th><th>和市場評價的關係（迴歸係數）</th><th>準則</th><th>判定</th></tr><tr><td>網站有寫誠信<br><span class="sub">497 家公司</span></td><td>−0.09<br><span class="sub">論文沒有標示顯著，表示 p 不小於 .10</span></td><td>p 小於 .10</td><td>看不出明顯的關係</td></tr><tr><td>員工覺得主管說到做到<br><span class="sub">368 家公司</span></td><td>1.417<br><span class="sub">p 小於 .01</span></td><td>p 小於 .10</td><td>有明顯的關係</td></tr></table></div><p>1.417 是正的，表示員工打的分數愈高，市場評價也愈高。兩份資料的計分方法不同，所以不能直接比較 −0.09 和 1.417 的大小，只能看各自有沒有明顯的關係。</p>
+<h3>有沒有例外？</h3><p>有兩個地方要小心：</p><ul><li><b>顧客滿意度不一樣。</b>網站有寫誠信的公司，顧客滿意度比較高（106 家公司，p 小於 .01）。研究人員猜想，網站上的話可能是說給顧客聽的。</li><li><b>賺錢多少，結果不一致。</b>員工心情好，可能每一題都打高分。研究人員用另外兩題來排除這個影響。用其中一題時，說到做到和獲利有明顯的關係；用另一題時，就看不出來。</li></ul>
+<h3>這些名詞是什麼意思？</h3><p><b>心理安全感（psychological safety）：</b>團隊裡的人都相信，在這裡說出問題、承認錯誤或試新方法，不會因此被處罰或丟臉（Edmondson, 1999）。小芸缺少的就是這個。</p><p><b>市場評價（Tobin’s <i>q</i>）：</b>公司在市場上值多少錢，除以公司帳上有多少資產。數字愈大，表示投資人愈看好這家公司。</p><p><b>迴歸係數（regression coefficient）：</b>其他條件相同時，前一個數字多 1，後一個數字平均差多少。正的表示一起變大，負的表示一個變大、另一個變小。</p><p><b>p 值（p-value）：</b>假如兩件事其實沒有關係，只是碰巧看到這麼明顯、或更明顯的關係，機會有多少。機會很小，才說有明顯的關係。</p><p class="sub">名詞的白話說明，以及加薪和麵包店的例子，是本工具寫的。</p></div></details>
+<p><b>這篇研究沒有告訴我們的事：</b></p><ul><li>它只看到「有關係」，<b>不能證明</b>主管說到做到，公司就會更值錢。也可能是公司經營得好，員工才打高分。</li><li>它研究的是美國公司的誠信，不是麵包店的員工敢不敢說話。所以，哪一個改法對你的店有用，要自己試了才知道。</li></ul><p class="sub">來源：Guiso, L., Sapienza, P., &amp; Zingales, L. (2015). The value of corporate culture. <i>Journal of Financial Economics, 117</i>(1), 60–76. <a href="https://doi.org/10.1016/j.jfineco.2014.05.010">https://doi.org/10.1016/j.jfineco.2014.05.010</a></p><p class="sub">組織文化的定義：O’Reilly, C., &amp; Chatman, J. (1996). Culture as social control: Corporations, cults, and commitment. In B. M. Staw &amp; L. L. Cummings (Eds.), <i>Research in Organizational Behavior</i> (Vol. 18, pp. 157–200). JAI Press.（引自 Guiso 等人, 2015, p. 62）</p><p class="sub">心理安全感：Edmondson, A. (1999). Psychological safety and learning behavior in work teams. <i>Administrative Science Quarterly, 44</i>(2), 350–383. <a href="https://doi.org/10.2307/2666999">https://doi.org/10.2307/2666999</a></p></div>`:''}`}
+// 第二次決定：六個證據選三個
+const EV={
+a:['標語換成新的，字變大了',0,'這是「怎麼說」。Guiso 等人（2015）發現，公司寫了什麼，和市場評價看不出明顯的關係。'],
+b:['開會時，數一數有幾位同事說出新點子',1,'這是同事真正做的事。以前沒有人說，現在有人說，才是改變。'],
+c:['店長自己覺得，現在已經不會罵人了',0,'店長的感覺，不一定和同事看到的一樣。'],
+d:['請同事不寫名字打分數：店長有沒有說到做到',1,'Guiso 等人（2015）就是請員工打這種分數。員工看到的，才是店長真正怎麼做。'],
+e:['開會時很安靜，沒有人抱怨',0,'安靜不等於沒有問題。4 月 19 日開會時也很安靜，那是因為大家不敢說。'],
+g:['看賣不好的新麵包，後來有沒有一起找原因、再改一次',1,'這是店裡真正做的事，不是只說「不怕失敗」。']};
+const EK=Object.keys(EV),pick=()=>EK.filter(k=>S.f[k]),hit=()=>pick().filter(k=>EV[k][1]).length;
+function final(){const L=S.s4>2;return `<div class="card"><h2>一個月後，怎麼知道真的改變了？</h2><p>第 3 步，你決定先改這一件：<b>${mn[S.m]}</b>。你打算從 <b>5 月 3 日（星期一）</b>開始做。</p><p>老闆聽完研究，問你：<b>「到了 5 月 31 日（星期一），你要看什麼，才知道店裡真的改變了？」</b></p>${todo('下面有六個證據。選出 3 個，最能看出店裡「真的有改變」。')}<fieldset><legend>選 3 個證據（已經選了 <span id="cnt">${pick().length}</span> 個）</legend><div class="opts">${EK.map(k=>`<label class="opt"><input type="checkbox" id="ev_${k}" data-ev="${k}" ${S.f[k]?'checked':''} ${L?'disabled':''}><span>${EV[k][0]}</span></label>`).join('')}</div></fieldset><label for="w2"><b>你為什麼選這 3 個？</b></label>${ta('w2',S.w2,L,'我選這 3 個，因為可以看到……。我沒有選……，因為……')}${L?LOCK:err+'<button class="main" data-do="fin">送出，看結果</button>'}</div>`}
+const TIP={a:'這個改法改了平常做的事，小美願意說了。但是另外三位的擔心還在。想一想：怎麼讓他們看到，試了沒有成功也不會被罵？',b:'這個改法讓大家親眼看到：試了沒有成功，也不會被罵，而且說了有人回答。但是老陳的 500 元獎金還沒有解決。下一步可以改獎金的規定：剛開始試賣時，沒賣完不算失誤；後來賣得好，另外給獎金（Ederer &amp; Manso, 2013）。',c:'這個改法只改了「怎麼說」，沒有改「怎麼做」。大家擔心的事都還在，所以沒有人願意說。',d:'這個改法改了獎金的規定，老陳不怕了。但是說了還是沒有人回答，而且小芸和阿凱還是怕被罵。'};
+function diag(){const r=right(),n=hit(),g=(b,y,x)=>`<span class="nw ${b?'good':'poor'}">${b?y:x}</span>`,c=S.m!=='c';return `<div class="card"><h2>你的結果</h2><p class="msg${n===3?'':' bad'}">你選了 3 個證據，${n?`有 <b>${n} 個</b>看得出店裡真的有改變`:'都看不出店裡有沒有改變'}。</p><div class="scroll"><table><tr><th>證據</th><th>你有沒有選</th><th>看得出改變嗎</th><th>為什麼</th></tr>${EK.map(k=>`<tr><td>${EV[k][0]}</td><td>${S.f[k]?'<b>有選</b>':'沒有選'}</td><td>${g(EV[k][1],'看得出來','看不出來')}</td><td>${EV[k][2]}</td></tr>`).join('')}</table></div><div class="scroll"><table><tr><th>檢查什麼</th><th>你的結果</th><th>準則</th><th>判定</th></tr><tr><td>第 2 步：判斷店長做的五件事</td><td>你判斷了 5 件事，答對 ${r} 件</td><td>5 件都答對</td><td>${g(r===5,'全對',`答錯 ${5-r} 件`)}</td></tr><tr><td>第 3 步：你改的是店長說的話，還是做的事</td><td>${c?'你改的是平常做的事':'你改的是標語和說的話'}</td><td>要改平常做的事</td><td>${g(c,'做到了','還沒做到')}</td></tr><tr><td>第 4 步：選出看得出改變的證據</td><td>你選了 3 個，${n?`有 ${n} 個合適`:'都還不合適'}</td><td>3 個都看得出改變</td><td>${g(n===3,'全部合適',`有 ${3-n} 個要再改`)}</td></tr></table></div><p><b>第 3 步的改法，可以再想一想：</b>${TIP[S.m]}</p><p class="sub" style="margin:0">六個證據、改法的結果和判定準則，都是本工具的教學設計，不是研究結果。</p></div>
+<div class="card"><h2>四個改法，各有什麼研究</h2><div class="scroll"><table><tr><th>改法</th><th>研究發現</th></tr>
+<tr><td>三天內回答；不採用，也好好說明理由</td><td>建議沒有被採用時，主管如果用體貼的方式說明理由，員工以後比較願意再提出建議（King 等人, 2019）。</td></tr>
+<tr><td>不罵人，大家一起找原因，想怎麼改進</td><td>研究人員追蹤 106 家美國製造公司。只是容忍失敗，產品沒有更創新；<b>認真分析失敗的原因</b>，新產品才比較創新，而且大家要能坦白討論（Danneels &amp; Vestal, 2020）。</td></tr>
+<tr><td>把標語做得更大</td><td>網站上有沒有寫「誠信」，和公司的市場評價看不出明顯的關係（Guiso 等人, 2015）。</td></tr>
+<tr><td>剛開始沒賣完不算失誤；後來賣得好，另外給獎金</td><td>實驗請人經營電腦上的檸檬水攤。前半段不看賺多少、後半段才分利潤的人，比較願意試新方法，也比較常找到最好的地點（Ederer &amp; Manso, 2013）。</td></tr></table></div>
+<details><summary>想多了解檸檬水攤的實驗</summary><div><p>每個人要經營 20 期，自己決定在哪裡賣、怎麼調味、賣多少錢。最好的地點是學校，但是一開始沒有人知道，要自己試。</p><div class="scroll"><table><tr><th>怎麼付錢</th><th>最後一期選到最好地點的人</th></tr><tr><td>從頭到尾都分利潤</td><td>40%</td></tr><tr><td>每一期都領一樣多</td><td>60%</td></tr><tr><td><b>第 1 到 10 期領固定的錢，第 11 到 20 期才分利潤</b></td><td><b>超過 80%</b></td></tr></table></div><p>第三種和第一種比較，結果是 p = .0001；準則是 p 小於 .10；所以判定是<b>有明顯的差別</b>。</p><p>也就是說，剛開始試的時候不扣錢，後來做得好再給獎勵，大家才敢試。</p></div></details>
+<p><b>要注意：</b>這些研究都不是在麵包店做的。檸檬水攤是實驗室裡的實驗，參加的多半是學生。所以可以拿來參考，但是要先在自己的店裡小規模試試看。</p>
+<p class="sub">Danneels, E., &amp; Vestal, A. (2020). Normalizing vs. analyzing: Drawing the lessons from failure to enhance firm innovativeness. <i>Journal of Business Venturing, 35</i>(1), 105903. <a href="https://doi.org/10.1016/j.jbusvent.2018.10.001">https://doi.org/10.1016/j.jbusvent.2018.10.001</a></p><p class="sub">Ederer, F., &amp; Manso, G. (2013). Is pay for performance detrimental to innovation? <i>Management Science, 59</i>(7), 1496–1513. <a href="https://doi.org/10.1287/mnsc.1120.1683">https://doi.org/10.1287/mnsc.1120.1683</a></p><p class="sub">King, D. D., Ryan, A. M., &amp; Van Dyne, L. (2019). Voice resilience: Fostering future voice after non-endorsement of suggestions. <i>Journal of Occupational and Organizational Psychology</i>. <a href="https://doi.org/10.1111/joop.12275">https://doi.org/10.1111/joop.12275</a></p></div>
+<div class="story"><p><b>這一章只要記住一句話：要看公司怎麼做，不是看公司怎麼說。</b></p><p>以後你去找工作，或是當了主管，都可以問：<b>上次有人試了沒有成功，後來怎麼了？</b></p></div>${S.max>4?'':'<button class="main" data-do="s5a">最後一步：回覆小芸</button>'}`}
+function p4(){return `<div class="story"><p class="role">你現在是：<b>麵包店的店長</b></p><p>你把改法拿給麵包店的老闆看。老闆說：「何必這麼麻煩？大公司都把重視的事寫在網站上，我們也寫在牆上了，這樣還不夠嗎？」</p><p>你找到一篇研究，剛好比較了公司「怎麼說」和「怎麼做」。</p></div>${research()}${S.s4>1?final():''}${S.s4>2?diag():''}`}
+
+const AN={a:'知道三天內會有回答，但是她還是怕在大家面前被罵，<b>不敢</b>在開會時說',b:'看到阿凱沒有再被罵，現在<b>願意</b>在開會時說出點子',c:'看到更大的標語，但是她還是怕被罵，<b>不敢</b>在開會時說',d:'知道獎金的規定改了，但是她還是怕被罵，<b>不敢</b>在開會時說'};
+const REF={a:'現在，每一個點子我三天內都會回答，要不要做都會告訴你理由。我也答應你，不會再在大家面前罵試做的人。',b:'現在，新麵包賣不好，我不會罵人，開會時大家一起找原因，想怎麼改進。像阿凱的鹹蛋糕，我們決定做小一點，再賣賣看。',c:'我後來只把標語做大，這樣不夠。從 5 月 3 日起，新麵包賣不好，我不會罵人，開會時大家一起想怎麼改進。',d:'現在，新麵包剛開始試賣時，沒賣完不算失誤，照樣可以拿獎金。後來賣得好，另外再給獎金。我也答應你，不會再在大家面前罵試做的人。'};
+function p5(){const L=S.end;return `<div class="story"><p class="role">你現在是：<b>麵包店的店長</b></p><p><b>為什麼要寫給小芸？</b>小芸私下傳訊息問你：<b>「牆上寫『歡迎嘗試，不怕失敗』，是真的嗎？」</b>標語是你寫的，所以由你回答她。</p><p><b>先回想一下：</b></p><ul><li><b>4 月 12 日</b>，阿凱試做鹹蛋糕沒有成功，你在大家面前罵他。小芸也看到了。</li><li><b>4 月 15 日</b>，小芸想到一個點子：晚上七點以後，把沒賣完的麵包裝成一袋，便宜賣。</li><li><b>4 月 19 日</b>開會時，小芸怕被罵，沒有說出她的點子。</li><li>後來你決定先改這一件：<b>${mn[S.m]}</b></li><li>結果，小芸${AN[S.m]}。</li></ul><p>今天是 <b>4 月 30 日（星期五）</b>，請你回覆她。下一次開會是 5 月 3 日（星期一）。</p></div>
+<div class="card"><h2>回覆小芸：「是真的嗎？」</h2>${todo('不要用 AI。用自己的話，寫 3 到 5 句話，告訴小芸三件事：')}<ol style="margin:0 0 12px;padding-left:28px"><li>以前哪裡沒有做到</li><li>現在改變了什麼做法</li><li>她可以在什麼時候、用什麼方法說出點子</li></ol><label for="w5"><b>小芸你好：</b></label>${ta('w5',S.w5,L,'以前……',6)}${L?LOCK:err+'<button class="main" data-do="s5">寫好了</button>'}</div>
+${L?`<div class="card"><h2>檢查你寫的話</h2><p>再讀一次，做到的就打勾。可以勾很多個。</p>${CK.map((t,i)=>`<label class="opt"><input type="checkbox" id="ck_${i}" data-ck="${i}" ${S.ck[i]?'checked':''}><span>${t}</span></label>`).join('')}<details style="margin-top:14px"><summary>看一個參考的寫法</summary><div><p>小芸你好：謝謝你問我。以前牆上這樣寫，我卻在大家面前罵了阿凱，是我沒有做到，我已經向他道歉。${REF[S.m]}如果你有點子，可以在 5 月 3 日（星期一）開會時說；你想先私下告訴我，也可以。</p><p class="sub">這不是標準答案。檢查項目和參考寫法是本工具的教學設計。</p></div></details></div>
+<div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre id="rec">${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:''}`}
+function md(){return ['# 第4章 組織環境與文化','','## 第 1 步 如果你是小芸',`送出時間：${S.t.s1||''}`,`會不會說出點子：${SAY[S.q1]}`,`心裡在想：${S.w0}`,'','## 第 2 步 看店長做的五件事',...P.map((p,i)=>`- ${p[0]} → ${K[S.k[i]]}（${S.k[i]===p[1]?'正確':'解答是'+K[p[1]]}）`),'','## 第 3 步 選一件先改',`決定：${mn[S.m]}（4 位同事，${got(S.m)} 位願意說）`,`理由：${S.w1}`,'','## 第 4 步 看研究，找證據',`猜測：${GUESS[S.guess]}`,'選的 3 個證據：',...pick().map(k=>`- ${EV[k][0]}（${EV[k][1]?'看得出改變':'看不出改變'}）`),`理由：${S.w2}`,'','## 第 5 步 不用 AI，回覆小芸',`送出時間：${S.t.s5||''}`,S.w5,'自我檢查：',...CK.map((t,i)=>`- [${S.ck[i]?'x':' '}] ${t}`)].join('\n')}
+
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>這一頁只練習組織文化，不練習外部環境和四種文化類型。</li><li>麵包店、四位同事、數字和日期都是假設的。</li><li>罵阿凱的店長就是學生自己扮演的角色，這樣第 5 步才需要承認以前沒有做到。</li><li>四個改法裡，「開會時不罵人，大家一起找原因」比較合適。四個改法各自參考一篇研究，但是沒有研究在麵包店比較過這四個改法。</li><li>試賣兩個星期、三天內回答，這兩個時間是假設的。</li><li>這個改法還是幫不到老陳，因為獎金的規定沒有改。</li><li>「不用怕」和「有人回答」這兩個條件是教學設計。</li><li>第 4 步原來是把同一題再選一次，現在改成選證據。「安靜」是故意放的，因為安靜可能是不敢說。</li><li>「顧客滿意度」和「獲利」這兩個和主要結果不同的發現，放在「想多了解」。</li></ul></div></details>`;
+function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
+$('app').innerHTML=[p1,p2,p3,p4,p5][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p>${ta('note',notes[S.step],false,'例如：故事太長、這個說法看不懂',3)}<div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
+const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
+const next=n=>{S.max=Math.max(S.max,n);S.step=n;draw(true)};
+const to=sel=>{draw();[...document.querySelectorAll('main h2')].find(x=>x.textContent.startsWith(sel))?.scrollIntoView({block:'start'})};
+const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const DO={
+s1(){if(!S.q1)return say('請先選一個答案。');if(!S.w0.trim())return say('請寫一句話。');S.t.s1=now();next(2)},
+s2(){const m=P.findIndex((p,i)=>!S.k[i]);if(m>=0)return say(`第 ${m+1} 件事還沒有判斷。`);S.s2=2;to('店長平常')},
+s3(){next(3)},
+s4(){if(!S.w1.trim())return say('請寫下理由。');next(4)},
+guess(){if(!S.guess)return say('先猜一個答案。');S.s4=2;to('有關係的是')},
+fin(){if(pick().length!==3)return say(`請選 3 個證據。現在選了 ${pick().length} 個。`);if(!S.w2.trim())return say('請寫下理由。');S.s4=3;to('你的結果')},
+s5a(){next(5)},
+s5(){if(!S.w5.trim())return say('請寫下你要告訴小芸的話。');S.end=true;S.t.s5=now();to('檢查你寫的話')},
+cpmd(){clip(md(),'cpm')},
+copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+$('app').addEventListener('input',e=>{const t=e.target,i=t.id;
+if(i==='note')notes[S.step]=t.value;
+else if(['w0','w1','w2','w5'].includes(i))S[i]=t.value;
+else if(t.dataset.ev){if(t.checked&&pick().length>=3){t.checked=false;say('只能選 3 個。想換的話，先取消一個。')}else{if(t.checked)S.f[t.dataset.ev]=true;else delete S.f[t.dataset.ev];say('');$('cnt').textContent=pick().length}}
+else if(t.dataset.ck){S.ck[t.dataset.ck]=t.checked;$('rec').textContent=md()}
+else if(t.type==='radio'){if(/^k\d$/.test(t.name))S.k[t.name[1]]=t.value;else S[t.name]=t.value;if(t.name==='m')draw()}
+save()});
+$('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
+$('reset').onclick=()=>{S=blank();draw(true)};
+$('go').onclick=()=>{const z=$('who').value==='z',k=+$('jump').value;S=blank();S.q1=z?'y':'n';S.w0=z?'牆上都寫歡迎嘗試了，應該可以說。':'阿凱上次被罵，我怕我也會被罵。';S.t.s1=now();S.max=S.step=Math.min(5,Math.floor(k));
+if(k>=3){P.forEach((p,i)=>S.k[i]=z&&i===2?'y':p[1]);S.s2=2}
+if(k===3)S.m=z?'c':'b';
+if(k>=4){S.m=z?'c':'b';S.w1=z?'標語大一點，大家就會記得可以嘗試。':'有 3 位同事願意說。只回答點子還不夠，因為大家還是怕被罵。'}
+if(k>4){S.guess=z?'s':'d';S.s4=2}
+if(k>4.3){S.f=z?{a:true,c:true,e:true}:{b:true,d:true,g:true};S.w2=z?'標語換新、店長不罵人、沒有人抱怨，就表示店裡變好了。':'我選這 3 個，因為可以看到大家真正怎麼做，不是只看標語或店長怎麼說。';S.s4=3}
+if(k>5){S.w5='以前牆上寫不怕失敗，我卻在大家面前罵阿凱，這是我不對。現在新麵包賣不好，我不會罵人，開會時大家一起想怎麼改進。5 月 3 日開會時，你可以說出你的點子。';S.end=true;S.t.s5=now()}
+if(k===4.3)to('一個月後');else if(k===4.4)to('你的結果');else draw(true)};
+
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
+const start=d=>{try{d=d?.S?.v===3?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===3){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>

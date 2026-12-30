@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第8章 規劃預覽</title>
+<meta name="claude:search" content="管理學工具箱第8章「規劃」的操作預覽。學生是社區戲院的新經理，先把含糊的目標改寫成 SMART 目標，再請自己的 AI 給提示、逐項查核、看研究結果、做最後決定，最後做一題不用 AI 的短題。淺色卡片版面，分五個步驟，也可以看範例答案。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+header,main,.tool>div{max-width:980px;margin:auto;padding-inline:20px}
+h1{font-size:30px;line-height:1.3;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 8px}h3{font-size:18px;margin:14px 0 6px}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:24px}
+.sub{color:var(--sub);font-size:15px}a{color:var(--s);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 16px}
+button:hover{border-color:var(--sub)}button.main{background:var(--s);border-color:var(--s);color:var(--on);font-weight:600}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input[type=text],select,textarea{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px;max-width:100%}textarea{width:100%;display:block;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--bg)}
+.err{color:var(--p);font-weight:600}.err:empty{display:none}
+.tool{background:var(--pbg);padding-block:12px;font-size:15px}.tool button,.tool select{font-size:15px}
+header{padding-top:26px}
+nav{display:flex;gap:4px;margin:16px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;font-weight:600;color:var(--sub)}
+nav button[aria-current]{color:var(--ink);border-color:var(--s)}
+.story{font-size:18px;border-radius:12px;background:var(--sbg);color:var(--sink);padding:18px 22px;margin-bottom:18px}.story p:last-child{margin:0}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}.docs .card{margin:0}
+.num{font-size:26px!important;width:120px;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 8px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:6px 0;cursor:pointer;min-height:44px}.opt:has(input:checked){border-color:var(--s);background:var(--sbg);color:var(--sink)}.opt input{width:18px;height:18px;accent-color:var(--s);flex:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{padding:0;font-weight:600;margin-bottom:4px}
+.chk{border-top:1px solid var(--line);padding-top:16px}.say{font-size:20px;margin:4px 0;color:var(--p);font-weight:600}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:20px;margin:10px 0 16px}
+.q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;font-weight:700}.q small{font-size:14px;font-weight:400;color:var(--sub)}
+.q input{width:84px;text-align:center;font-weight:700}.q input.ok{border:2px solid var(--s);background:var(--sbg);color:var(--sink)}.q input.no{border:2px solid var(--p);background:var(--pbg)}.q .h{font-size:14px;font-weight:600;color:var(--p);max-width:150px;text-align:center}.q .h.g{color:var(--s)}
+.fr{display:inline-flex;flex-direction:column}.fr>span{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 8px}.fr>span+span{border-top:2px solid var(--ink)}
+.msg{background:var(--sbg);color:var(--sink);border-radius:10px;padding:14px 18px;font-size:19px;margin-bottom:14px}.msg.bad{background:var(--pbg);color:var(--ink)}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{cursor:pointer;padding:8px 12px;min-height:44px;font-weight:600;color:var(--s)}details>div{padding:0 14px 8px}
+.good{color:var(--s);font-weight:600}.poor{color:var(--p);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px;font:15px/1.7 inherit;max-height:420px;overflow:auto}
+td:first-child>b{white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--s);color:var(--on);border-color:var(--s)}
+.note{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px}
+@media(max-width:600px){body{font-size:16px}h1{font-size:25px}table{font-size:14px}td,th{padding:6px}.card{padding:15px}.eq{font-size:17px}.q input{width:66px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tool"><div class="bar">
+<b>預覽工具（正式網頁不會有）</b>
+<label>用 <select id="who"><option value="z">沒有查核的選法</option><option value="j" selected>逐項查核的選法</option></select></label>
+<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步：第二版目標</option><option value="4.2">第 4 步：研究怎麼說</option><option value="4.4" selected>第 4 步：診斷結果</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
+<button id="go">跳過去</button><button id="reset">從頭開始</button>
+</div></div>
+<header><h1>第8章 規劃：目標怎麼寫，大家才知道要做什麼？</h1><p class="sub">把一句含糊的話，改成看得懂、量得出來的目標。</p><nav id="nav" aria-label="步驟"></nav></header>
+<main id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const EL=['具體','可衡量','可達成','相關','有時限'];
+const ASK=['誰要做什麼？是哪個地方、哪個時段？','用什麼數字判斷做到了沒有？','為什麼做得到？戲院有什麼條件？','做到以後，對戲院有什麼幫助？','最晚哪一天完成？'];
+const J={y:'合理，和戲院的資料相符',x:'戲院的資料查不到，要先問清楚',n:'和戲院的資料不一樣'};
+const SAMPLE=['寫清楚是哪一個櫃檯、哪些時段的排隊時間','寫出現在要排幾分鐘，想縮短到幾分鐘','同業平均只要排 3 分鐘，所以你也可以訂 3 分鐘','說明縮短排隊時間，和減少客人抱怨有什麼關係','寫出完成日期。手機點餐 10 月 8 日才能用，日期要排在那之後'];
+const KEY5=[['y','這個提示提醒你寫出地點和時段。'],['y','資料有現在的時間，是平均 10 分鐘。'],['x','資料沒有寫同業平均。AI 沒有說來源，不能直接當成根據。'],['y','資料寫了客人抱怨來不及進場。'],['n','資料寫的是 9 月 8 日，不是 10 月 8 日。']];
+const G={s:'寫成 SMART：一週內想出 5 個新活動',d:'盡力做：請大家盡力想出好活動',o:'開放式：先看看能想出幾個活動'};
+const GUESS={s:'SMART 目標',d:'盡力做',o:'先看看能想出幾個',n:'三種差不多'};
+const NAMES=['自己先改寫','請 AI 給提示','查核提示','做最後決定','不用 AI 再做一次'];
+const blank=()=>({v:1,step:1,max:1,g1:'',e:['','','','',''],reply:'',hints:null,smp:false,j:{},q:{},s4:1,g2:'',num:'',mo:'',da:'',wa:'',wr:'',wad:'',b1:'',wb1:'',ideas:'',left:60,tried:false,guess:'',b2:'',wb2:'',g5:'',e5:['','','','',''],end:false,t:{}});
+let S=blank(),notes={},timer=0;
+const KEY='mgmt-ch8-preview';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}};
+const now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const half=s=>String(s??'').replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).trim();
+const nm=s=>/^\d+(\.\d+)?$/.test(half(s))?+half(s):null;
+
+const E=(n,name)=>`<span class="q">${n}<small>${name}</small></span>`;
+const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const Q={a1:[12,'原來的時間'],a2:[6,'後來的時間'],a3:[12,'原來的時間']};
+const HINT={a1:'附近的戲院原來要排幾分鐘？',a2:'後來縮短到幾分鐘？',a3:'附近的戲院原來要排幾分鐘？'};
+const right=k=>nm(S.q[k])===Q[k][0],all=()=>Object.keys(Q).every(right),left=()=>Object.keys(Q).filter(k=>!right(k)).length;
+const B=k=>{const f=half(S.q[k])!=='',r=right(k);return `<span class="q"><input type="text" inputmode="numeric" id="q_${k}" data-q="${k}" autocomplete="off" aria-label="${Q[k][1]}" value="${esc(S.q[k])}" class="${f?(r?'ok':'no'):''}"><small>${Q[k][1]}</small><span class="h ${r?'g':''}" id="h_${k}" role="status">${f?(r?'正確':HINT[k]):''}</span></span>`};
+const err='<p class="err" id="err" role="alert"></p>';
+const todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(name,obj,val,lock)=>`<div class="opts">${Object.entries(obj).map(([k,t])=>`<label class="opt"><input type="radio" name="${name}" id="${name}_${k}" value="${k}" ${val===k?'checked':''} ${lock?'disabled':''}><span>${t}</span></label>`).join('')}</div>`;
+const ta=(id,val,lock,ph='',rows=2)=>`<textarea id="${id}" rows="${rows}" ${lock?'readonly':''} placeholder="${ph}">${esc(val)}</textarea>`;
+const docs=()=>`<div class="docs"><div class="card"><h2>現在的情況</h2><p>爆米花櫃檯在<b>星期五、六、日晚上</b>最忙，客人平均要排 <b>10 分鐘</b>。</p><p style="margin:0">有客人抱怨：「排到爆米花，電影已經開始了。」</p></div><div class="card"><h2>可以用的資源</h2><p>晚上有 2 位同事顧櫃檯，9 月和 10 月不能再加人。</p><p style="margin:0"><b>9 月 8 日（星期二）</b>起，客人可以用手機先點餐。</p></div><div class="card"><h2>附近戲院的經驗</h2><p style="margin:0">附近的戲院開放手機點餐一個月後，排隊時間從 <b>12 分鐘</b>縮短到 <b>6 分鐘</b>。人手和你們差不多。</p></div><div class="card"><h2>老闆的提醒</h2><p style="margin:0">國慶連假從 <b>10 月 9 日（星期五）</b>開始，客人會很多。排隊的問題要在這之前解決。</p></div></div>`;
+const again=()=>`<details><summary>再看一次戲院的資料</summary><div>${docs()}</div></details>`;
+const five=(pre,arr,lock,ask)=>EL.map((x,i)=>`<label for="${pre}${i}"><b>${x}</b>　<span class="sub">${ask[i]}</span></label>${ta(pre+i,arr[i],lock,'',1)}`).join('');
+
+function p1(){const L=S.max>1;return `<div class="story"><p>今天是 <b>9 月 1 日（星期二）</b>，你開始擔任星光戲院的經理。這是一家社區的小戲院，賣電影票，也賣爆米花。</p><p>老闆林先生交代你兩件事：</p><p><b>第一件：「讓爆米花櫃檯的排隊時間變短。」</b><br><b>第二件：「想出吸引學生的新活動。」</b></p><p>你把第一件事告訴同事小杰，他問：「要多短？什麼時候要做到？」你發現，自己也答不出來。</p></div>
+<div class="card"><h2>好的目標要有五個要素</h2><p>這五個要素的英文字首合起來是 <b>SMART</b>。</p><div class="scroll"><table><tr><th>要素</th><th>要回答的問題</th></tr>${EL.map((x,i)=>`<tr><td><b>${x}</b>（${['Specific','Measurable','Achievable','Relevant','Time-bound'][i]}）</td><td>${ASK[i].replace('戲院有什麼條件','有什麼條件').replace('對戲院','')}</td></tr>`).join('')}</table></div>
+<h3>例子：把「多讀一點書」改寫成 SMART 目標</h3><p style="font-size:19px"><b>從 4 月 1 日到 4 月 30 日，每天睡前讀 20 頁，讀完一本 600 頁的小說。</b></p><div class="scroll"><table><tr><th>具體</th><td>睡前讀小說</td></tr><tr><th>可衡量</th><td>每天 20 頁，30 天共 20 × 30 = 600 頁</td></tr><tr><th>可達成</th><td>睡前有半小時空閒，20 頁讀得完</td></tr><tr><th>相關</th><td>想減少睡前滑手機的時間</td></tr><tr><th>有時限</th><td>4 月 30 日以前</td></tr></table></div><p style="margin:0">「可達成」和「相關」不一定寫在目標的句子裡，但是要說得出理由。</p></div>
+${docs()}
+<div class="card"><h2>換你改寫第一件事</h2>${todo('用上面四份資料，把「讓爆米花櫃檯的排隊時間變短」改寫成一句 SMART 目標，再分別寫出五個要素。第二件事先放著，第 4 步再處理。')}<label for="g1"><b>我改寫的目標</b></label>${ta('g1',S.g1,L,'從哪一天到哪一天，把什麼從多少變成多少')}${five('e',S.e,L,ASK)}${L?'<p class="sub">已經送出，不能修改。第 4 步可以寫第二版。</p>':err+'<button class="main" data-do="s1">送出並鎖定，請 AI 給提示</button>'}</div>`}
+
+const prompt=()=>`我正在練習把含糊的目標改寫成 SMART 目標。請當我的教練，只給提示，不要替我改寫。
+
+原來的目標：讓爆米花櫃檯的排隊時間變短
+我改寫的目標：${S.g1.trim()}
+${EL.map((x,i)=>`我寫的「${x}」：${S.e[i].trim()}`).join('\n')}
+
+戲院的資料：
+今天是 9 月 1 日。爆米花櫃檯在星期五、六、日晚上最忙，客人平均排 10 分鐘，有客人抱怨來不及進場。
+晚上有 2 位同事，9 月和 10 月不能再加人。9 月 8 日起，客人可以用手機先點餐。
+附近的戲院開放手機點餐一個月後，排隊時間從 12 分鐘縮短到 6 分鐘，人手差不多。
+國慶連假從 10 月 9 日開始，要在這之前解決排隊的問題。
+
+請針對具體、可衡量、可達成、相關、有時限這五個要素，各給我一個提示。
+規則：
+1. 每個提示只說我可以再想什麼，不可以寫出改寫後的目標。
+2. 只用上面的資料。資料沒有的事，請說「資料沒有寫」。
+3. 用純文字回覆，不要用表格。一行一筆，格式是「要素；提示；」，每行最後都要有「；」。
+4. 五行寫完後，最後一行寫「共 5 筆」。`;
+function parse(t){const h=[null,null,null,null,null];half(t).split(/\n/).forEach(l=>{const m=l.replace(/^[\s\-*•\d.、)）「]+/,'').match(/^\**(具體|可衡量|可達成|相關|有時限)\**\s*[；;：:]\s*(.+)$/);if(m){const x=m[2].replace(/[；;\s」]+$/,'');if(x)h[EL.indexOf(m[1])]=x}});return h}
+const hintTable=()=>`<div class="scroll"><table><tr><th>要素</th><th>AI 的提示</th></tr>${S.hints.map((x,i)=>`<tr><td><b>${EL[i]}</b></td><td>${esc(x)}</td></tr>`).join('')}</table></div>`;
+function p2(){const L=S.max>2;return `<div class="story"><p>小杰說：「要不要問問 AI？」</p><p>你決定只請 AI 給提示，不讓它直接替你寫。因為之後要向老闆說明這個目標的人，是你自己。</p></div>
+${L?'':`<div class="card"><h2>把提示詞貼到你自己的 AI</h2>${todo('按「複製提示詞」，貼到你平常用的 AI，再把 AI 的回覆整段貼回下面的格子。')}<p class="sub">這個網站沒有內建 AI。</p><pre>${esc(prompt())}</pre><div class="bar" style="margin-top:12px"><button class="main" data-do="cpp">複製提示詞</button><span id="cpps" class="sub" role="status"></span></div></div>
+<div class="card"><h2>貼回 AI 的回覆</h2><label for="reply"><b>AI 的回覆</b></label>${ta('reply',S.reply,false,'具體；……；',7)}${err}<div class="bar"><button class="main" data-do="parse">讀取回覆</button><button data-do="smp">手邊沒有 AI，用準備好的範例</button></div></div>`}
+${S.hints?`<div class="card"><h2>AI 給你的五個提示</h2>${S.smp?'<p class="sub">這是事先準備的範例，不是即時產生的。</p>':''}${hintTable()}<p>AI 的提示可能有錯，也可能用了資料裡沒有的說法。先不要急著改，下一步逐項查核。</p>${L?'':'<button class="main" data-do="s2">去查核這五個提示</button>'}</div>`:''}`}
+
+function p3(){const L=S.max>3;return `<div class="story"><p>五個提示看起來都很有道理。你把戲院的資料放在旁邊，一個一個對照。</p></div>
+<div class="card"><h2>AI 的提示可以用嗎？</h2>${todo('先看 AI 的提示，再到戲院的資料找，然後選一個判斷。')}<h3>例子：請 AI 給旅行計畫提示</h3><p>你告訴 AI：「我有 3 天假，預算 6,000 元。」</p><div class="scroll"><table><tr><th>AI 的提示</th><th>應該選</th><th>為什麼</th></tr><tr><td>寫出 3 天各去哪裡</td><td><b>合理</b></td><td>你有 3 天假。</td></tr><tr><td>那裡的民宿都很便宜</td><td><b>資料查不到</b></td><td>你沒有提過民宿的價格。</td></tr><tr><td>把 8,000 元預算分成三份</td><td><b>和資料不一樣</b></td><td>你的預算是 6,000 元。</td></tr></table></div></div>${docs()}
+<div class="card"><h2>換你查核五個提示</h2>${S.hints.map((x,i)=>`<fieldset class="chk"><legend>${EL[i]}</legend><p class="say">「${esc(x)}」</p>${opts('j'+i,J,S.j[i],L)}</fieldset>`).join('')}</div>
+<div class="card"><h2>縮短到幾分鐘才做得到？</h2>${todo('先算附近的戲院縮短了多少，再看你們可能做到幾分鐘。每一格填一個數字，填對後自動算出結果。')}<div class="eq"><b>縮短的比例 =</b>${F('原來的時間 − 後來的時間','原來的時間')}× 100%</div><div class="eq">${F(B('a1')+'−'+B('a2'),B('a3'))}× 100% = ${all()?F(E(6,'縮短的分鐘數'),E(12,'原來的時間'))+'× 100% = '+E('50%','縮短的比例'):'<span class="sub">（3 格填對後，自動算出結果）</span>'}</div>
+${all()?`<p>附近的戲院縮短了 50%。如果你們也能縮短 50%：</p><div class="eq">${E('10 分鐘','現在的時間')}× 50% = ${E('5 分鐘','可以縮短的時間')}</div><div class="eq">${E('10 分鐘','現在的時間')}− ${E('5 分鐘','可以縮短的時間')}= ${E('5 分鐘','可能做到的時間')}</div><p>所以把目標訂在 <b>5 到 9 分鐘</b>，有附近戲院的經驗支持。訂得比 5 分鐘短，就要說出別的理由。</p>${L?'<p class="sub">查核已經送出。</p>':err+'<button class="main" data-do="s3">送出查核結果</button>'}`:`<p class="msg"><b>還沒結束。</b>3 格都填對以後，下面會出現計算結果和送出的按鈕。<br><span id="left">還剩 ${left()} 格</span></p>`}</div>`}
+
+function v2(){const L=S.s4>1;return `<div class="card"><h2>寫出第二版目標</h2>${todo('用查核過的提示修改你的目標。覺得第一版比較好，也可以保留。')}${again()}<details><summary>再看一次 AI 的提示和我的判斷</summary><div class="scroll" style="padding-top:8px"><table><tr><th>要素</th><th>AI 的提示</th><th>我的判斷</th></tr>${S.hints.map((x,i)=>`<tr><td><b>${EL[i]}</b></td><td>${esc(x)}</td><td>${J[S.j[i]]}</td></tr>`).join('')}</table></div></details>
+<label for="g2"><b>第二版目標</b></label>${ta('g2',S.g2,L)}
+<p><label for="num"><b>想縮短到幾分鐘？</b></label><br><input type="text" inputmode="decimal" autocomplete="off" id="num" value="${esc(S.num)}" ${L?'readonly':''} style="width:90px"> 分鐘</p>
+<p><b>最晚哪一天做到？</b><br><input type="text" inputmode="numeric" autocomplete="off" id="mo" aria-label="月" value="${esc(S.mo)}" ${L?'readonly':''} style="width:70px"> 月 <input type="text" inputmode="numeric" autocomplete="off" id="da" aria-label="日" value="${esc(S.da)}" ${L?'readonly':''} style="width:70px"> 日</p>
+<label for="wa"><b>為什麼做得到？</b></label>${ta('wa',S.wa,L)}<label for="wr"><b>做到以後，對戲院有什麼幫助？</b></label>${ta('wr',S.wr,L)}<label for="wad"><b>請說明你採用了哪些提示，沒有採用哪些，為什麼</b></label>${ta('wad',S.wad,L)}${L?'':err+'<button class="main" data-do="s41">完成第一件事，處理第二件事</button>'}</div>`}
+function second(){const L=S.s4>2;return `<div class="story"><p>第一件事有了清楚的目標。接著是第二件事：「想出吸引學生的新活動。」</p><p>老闆說：「這件也照 SMART 寫吧，一週內想出 5 個。」小杰卻說：「想點子還要規定幾個，會不會反而想不出來？」</p></div><div class="card"><h2>你會怎麼對同事說？</h2>${todo('先選一種說法，寫下理由。這是初步決定，看完研究還可以改。')}${opts('b1',G,S.b1,L)}<label for="wb1"><b>我的理由</b></label>${ta('wb1',S.wb1,L)}${L?'':err+'<button class="main" data-do="s42">送出，看研究怎麼說</button>'}</div>`}
+const cnt=()=>S.ideas.split(/\n/).filter(x=>x.trim()).length;
+function research(){const sh=S.s4>3;return `<div class="card"><h2>先體驗一次：紙杯還能做什麼？</h2>${todo('按開始後，用 1 分鐘寫出紙杯的其他用途，一行一個。例如：當筆筒。不想做可以跳過。')}${S.tried?`<p>你想出了 <b>${cnt()}</b> 個用途。</p>${cnt()?`<p class="sub">${esc(S.ideas.split(/\n/).filter(x=>x.trim()).join('、'))}</p>`:''}`:`${ta('ideas',S.ideas,!timer,timer?'一行一個':'按開始後才能寫',5)}<div class="bar">${timer?`<b id="clock">還剩 ${S.left} 秒</b><button data-do="stop">提早結束</button>`:'<button class="main" data-do="begin">開始 1 分鐘</button><button data-do="skip">跳過</button>'}</div>`}<p class="sub" style="margin:8px 0 0">這是改編的體驗，用來了解研究在做什麼，你的結果不是研究資料。</p></div>
+${S.tried?`<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>研究人員請 247 個人做類似的事：用 2 分鐘寫出迴紋針的其他用途。開始以前，每個人隨機拿到一種目標：</p><ul><li><b>SMART 目標</b>：自己先訂一個數字，例如想出 5 個，要有挑戰性，但是做得到。</li><li><b>盡力做</b>：盡力想出其他用途。</li><li><b>開放式目標</b>：看看能想出幾個用途。</li></ul><fieldset><legend>猜猜看，拿到哪一種目標的人想出最多用途？</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>`:''}
+${sh?`<div class="card"><h2>想點子時，SMART 目標沒有比較好</h2><p>你猜的是「${GUESS[S.guess]}」。研究沒有找到三種目標之間的顯著差異。</p><div class="scroll"><table><tr><th>拿到的目標</th><th>平均想出幾個用途</th><th>其中很少人想到的</th></tr><tr><td>SMART 目標</td><td>4.04 個</td><td>2.55 個</td></tr><tr><td>盡力做</td><td>4.16 個</td><td>2.75 個</td></tr><tr><td>開放式目標</td><td>3.32 個</td><td>2.21 個</td></tr></table></div>
+<p>開放式目標的數字看起來比較低。但是這一組的人，<b>還沒拿到目標以前就想得比較少</b>（3.79 個，另外兩組是 4.39 個和 4.40 個）。所以研究人員先扣除原本的差別，再比較三組。</p>
+<div class="scroll"><table><tr><th>要判斷什麼</th><th>研究結果</th><th>判斷的準則</th><th>判定</th></tr><tr><td>三組想出的用途數有沒有差別？</td><td>p = .150</td><td rowspan="2">p 小於 .10，就判定達到統計顯著</td><td><b>沒有達到顯著</b></td></tr><tr><td>三組想出的少見用途數有沒有差別？</td><td>p = .678</td><td><b>沒有達到顯著</b></td></tr></table></div>
+<p><b>「沒有達到顯著」不等於「三種一樣好」。</b>它只表示，這個研究沒有找到足夠的證據說哪一種比較好。</p>
+<details><summary>想多了解這個研究</summary><div><p>受試者先寫報紙的其他用途，再隨機分成三組：SMART 目標 82 人、盡力做 83 人、開放式目標 82 人，然後寫迴紋針的其他用途。「很少人想到的」是指全部受試者中，只有 10% 以下的人寫出的用途。</p><p>研究人員用共變數分析（ANCOVA）扣除原本的差別。用途數是 F(2, 243) = 1.91，p = .150，淨 η² = .015；少見的用途數是 F(2, 243) = 0.39，p = .678，淨 η² = .003。</p><p>如果不扣除原本的差別，只比較兩組的用途數，「盡力做」比「開放式目標」多，而且達到顯著（p = .018）。所以，不能說這兩種目標的效果相同。</p><p>研究結束時，只有 52% 的人正確寫出自己拿到哪一種目標。研究人員認為，可能是題目問得不清楚，也可能是有人沒有照指示做。</p></div></details>
+<h3>可以直接用在你的戲院嗎？</h3><p><b>文獻：</b>過去許多研究發現，具體又有挑戰性的目標，通常比「盡力做」有更好的表現（Locke &amp; Latham, 2002）。但是在想點子的工作上，Pietsch 等人（2024）沒有找到 SMART 目標比較好的證據。<br><b>作者的建議：</b>剛開始探索時，可以先用不設數字的目標；到了後面，再用具體的目標。這是作者的討論，不是實驗結果。<br><b>推論：</b>縮短排隊時間適合用 SMART。想新活動時，可以先放手想，選出活動以後，再替活動寫 SMART 目標。<br><b>不能直接套用的地方：</b>研究是一個人在網路上用 2 分鐘想用途，不是一群同事花一週想活動。</p>
+<p class="sub">來源：<br>Pietsch, S., Riddell, H., Semmler, C., Ntoumanis, N., &amp; Gucciardi, D. F. (2024). SMART goals are no more effective for creative performance than do-your-best goals or non-specific, exploratory ‘open goals’. <i>Educational Psychology, 44</i>(9–10), 946–962. <a href="https://doi.org/10.1080/01443410.2024.2420818">https://doi.org/10.1080/01443410.2024.2420818</a><br>Locke, E. A., &amp; Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation: A 35-year odyssey. <i>American Psychologist, 57</i>(9), 705–717. <a href="https://doi.org/10.1037/0003-066X.57.9.705">https://doi.org/10.1037/0003-066X.57.9.705</a></p></div>
+${final()}`:''}`}
+function final(){const L=S.s4>4;return `<div class="card"><h2>第二件事，你最後怎麼決定？</h2>${todo('再選一次，寫下理由。可以維持原來的選擇，也可以修改。')}<p>你一開始選的是「${G[S.b1]}」。</p>${opts('b2',G,S.b2,L)}<label for="wb2"><b>請說明你為什麼改，或為什麼不改</b></label>${ta('wb2',S.wb2,L)}${L?'':err+'<button class="main" data-do="s44">送出，看診斷結果</button>'}</div>`}
+const okv=b=>b?'good':'poor';
+function dg(){const n=nm(S.num),m=nm(S.mo),d=nm(S.da),v=m*100+d,t=half(S.g2),hasN=new RegExp('(^|[^\\d.])'+String(n).replace('.','\\.')+'\\s*分').test(t),hasD=new RegExp('(^|\\D)'+m+'\\s*(月|/)\\s*'+d+'(\\D|$)').test(t);
+return {n,m,d,
+num:n>=10?['沒有比現在的 10 分鐘短',0]:n<5?['比附近戲院的經驗更短，要有別的理由',0]:['有資料支持',1],
+date:v<908?['手機點餐還沒開始用',0]:v>1008?['連假已經開始了',0]:['來得及',1],
+sen:hasN&&hasD?['數字和期限都有寫',1]:hasN?['少了期限',0]:hasD?['少了數字',0]:['少了數字和期限',0]}}
+function diag(){const x=dg(),a=Object.values(S.j).filter(k=>k==='y').length,good=x.num[1]&&x.date[1]&&x.sen[1],c=(10-x.n)/10*100;
+return `<div class="card"><h2>你的診斷結果</h2><div class="msg ${good?'':'bad'}">${good?'小杰看完第二版目標，不用再問「要多短、什麼時候做到」了。':'小杰看完第二版目標，還有地方要問你。請看下表沒有通過的項目。'}</div>
+<div class="scroll"><table><tr><th>第一版</th><td>${esc(S.g1)}</td></tr><tr><th>第二版</th><td>${esc(S.g2)}</td></tr></table></div>
+<div class="scroll"><table><tr><th>診斷</th><th>你的結果</th><th>準則</th><th>判定</th></tr>
+<tr><td>句子有沒有寫出數字和期限</td><td>${x.n} 分鐘，${x.m} 月 ${x.d} 日</td><td>第二版目標的句子裡，要看得到這個數字和日期</td><td><span class="${okv(x.sen[1])}">${x.sen[0]}</span></td></tr>
+<tr><td>數字有沒有根據</td><td>從 10 分鐘變成 ${x.n} 分鐘${x.n<10?`，縮短 (10 − ${x.n}) ÷ 10 × 100% = ${Math.round(c*10)/10}%`:''}</td><td>5 到 9 分鐘多，有附近戲院的經驗支持</td><td><span class="${okv(x.num[1])}">${x.num[0]}</span></td></tr>
+<tr><td>期限合不合理</td><td>${x.m} 月 ${x.d} 日</td><td>在手機點餐開始（9 月 8 日）之後，連假開始（10 月 9 日）之前</td><td><span class="${okv(x.date[1])}">${x.date[0]}</span></td></tr>
+<tr><td>AI 的提示</td><td>5 個提示，你判斷 ${a} 個合理</td><td>沒有「愈多愈好」的準則，要看有沒有根據</td><td>${S.smp?(()=>{const k=KEY5.filter((q,i)=>S.j[i]===q[0]).length;return `<span class="${okv(k===5)}">5 個判斷，對了 ${k} 個</span>`})():'和同學互相檢查'}</td></tr></table></div>
+<p class="sub">SMART 的五個要素常見於管理學。這四項診斷是本工具的教學設計。網頁只檢查數字和日期，不判斷句子寫得好不好。</p></div>
+${S.smp?`<div class="card"><h2>五個提示的解答</h2><div class="scroll"><table><tr><th>要素</th><th>AI 的提示</th><th>你的判斷</th><th>解答</th></tr>${KEY5.map((k,i)=>`<tr><td><b>${EL[i]}</b></td><td>${SAMPLE[i]}</td><td><span class="${okv(S.j[i]===k[0])}">${J[S.j[i]]}</span></td><td><b>${J[k[0]]}。</b>${k[1]}</td></tr>`).join('')}</table></div></div>`:''}
+<div class="card"><h2>第二件事的決定</h2><p>一開始：${G[S.b1]}<br>最後：<b>${G[S.b2]}</b></p><p>${{s:'可以這樣做，研究沒有發現 SMART 目標比較差。但是不要期待訂了數字，點子就會變多或變好，也要小心大家只是湊滿 5 個。',d:'可以這樣做，研究沒有發現「盡力做」比較差。但是同事可能不知道什麼時候要交，記得另外約定討論的時間。',o:'可以這樣做，適合剛開始想點子的時候。但是研究沒有證明它比較好，也要記得約定什麼時候結束、怎麼選出活動。'}[S.b2]}</p><p style="margin:0"><b>三種說法都可以選，重點是理由要合乎工作的性質。</b>選出活動以後，要準備什麼、哪一天舉辦，就適合用 SMART 寫清楚。</p></div>${S.max>4?'':'<button class="main" data-do="s4">做最後一題，這次不用 AI</button>'}`}
+function p4(){return v2()+(S.s4>1?second():'')+(S.s4>2?research():'')+(S.s4>4?diag():'')}
+const ASK5=['誰要做什麼？','用什麼數字判斷？','為什麼做得到？','對飲料店有什麼幫助？','最晚哪一天完成？'];
+function p5(){const L=S.end;return `<div class="story"><p>你的朋友小安開了一家飲料店。今天是 <b>10 月 1 日</b>，她對店員說：「大家加油，讓飲料店的業績變好！」店員點點頭，但是沒有人知道要做什麼。</p><p>小安告訴你：店裡平均每天賣 <b>100 杯</b>。同一條街的飲料店推出「自備杯子折 5 元」以後，一個月內每天多賣 20 杯。她也準備好要這樣做了。</p></div><div class="card"><h2>幫小安改寫目標</h2>${todo('不要用 AI，把「讓飲料店的業績變好」改寫成一句 SMART 目標，再寫出五個要素。')}<label for="g5"><b>改寫後的目標</b></label>${ta('g5',S.g5,L)}${five('f',S.e5,L,ASK5)}${L?'':err+'<button class="main" data-do="s5">送出</button>'}</div>
+${L?`<div class="card"><h2>對照看看</h2><p>下面是其中一種寫法，你的數字和日期可以不同。</p><p style="font-size:19px"><b>從 10 月 1 日到 10 月 31 日，推出「自備杯子折 5 元」，把平均每天賣出的杯數從 100 杯提高到 110 杯。</b></p><div class="eq">${F(E(110,'目標的杯數')+'−'+E(100,'現在的杯數'),E(100,'現在的杯數'))}× 100% = ${E('10%','增加的比例')}</div><p>同一條街的飲料店每天多賣 20 杯，所以多賣 10 杯做得到。</p><p style="margin:0">不過，賣得多不一定賺得多，因為每杯少收 5 元。如果小安在意的是賺錢，目標就應該改用利潤來衡量。你選的數字，能不能代表她說的「業績變好」？</p></div><div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:''}`}
+function md(){const x=dg();return [`# 第8章 規劃`,``,`## 第 1 步 自己先改寫`,`送出時間：${S.t.s1||''}`,`原來的目標：讓爆米花櫃檯的排隊時間變短`,`第一版：${S.g1}`,...EL.map((q,i)=>`- ${q}：${S.e[i]}`),``,`## 第 2、3 步 AI 的提示與查核`,S.smp?'使用事先準備的範例':'使用自己的 AI',...S.hints.map((h,i)=>`- ${EL[i]}：${h}（${J[S.j[i]]}）`),``,`## 第 4 步 最後決定`,`第二版：${S.g2}`,`縮短到：${x.n} 分鐘（${x.num[0]}）`,`期限：${x.m} 月 ${x.d} 日（${x.date[0]}）`,`為什麼做得到：${S.wa}`,`有什麼幫助：${S.wr}`,`採用提示的理由：${S.wad}`,`第二件事，一開始：${G[S.b1]}。理由：${S.wb1}`,`第二件事，最後：${G[S.b2]}。理由：${S.wb2}`,``,`## 第 5 步 不用 AI`,`送出時間：${S.t.s5||''}`,`改寫後的目標：${S.g5}`,...EL.map((q,i)=>`- ${q}：${S.e5[i]}`)].join('\n')}
+
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>情境、人物和戲院的數字都是假設的，和研究無關。</li><li>準備好的範例提示中，「可達成」用了資料沒有的說法，「有時限」寫錯日期，其他三個合理。</li><li>學生用自己的 AI 時，每個人的提示都不同，所以網頁不給標準答案，請學生互相檢查。</li><li>「5 到 9 分鐘多」和「9 月 8 日到 10 月 8 日」是教學設計，依戲院的資料訂出。</li><li>紙杯的體驗改編自研究的任務，可以跳過。</li><li>研究結果用小表，沒有畫圖。</li></ul></div></details>`;
+function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
+$('app').innerHTML=[p1,p2,p3,p4,p5][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p>${ta('note',notes[S.step],false,'例如：故事太長、這個說法看不懂',3)}<div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
+const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
+const next=n=>{S.max=Math.max(S.max,n);S.step=n;draw(true)};
+const to=sel=>{draw();[...document.querySelectorAll('main h2')].find(x=>x.textContent.startsWith(sel))?.scrollIntoView({block:'start'})};
+const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const halt=()=>{clearInterval(timer);timer=0};
+const done=()=>{halt();S.tried=true;to('研究怎麼說')};
+const DO={
+s1(){if(!S.g1.trim())return say('請寫下你改寫的目標。');const m=S.e.findIndex(x=>!x.trim());if(m>=0)return say(`「${EL[m]}」還沒有寫。`);S.t.s1=now();next(2)},
+cpp(){clip(prompt(),'cpps')},
+parse(){const h=parse(S.reply),m=EL.filter((x,i)=>!h[i]);if(m.length)return say(`只讀到 ${5-m.length} 筆，少了：${m.join('、')}。請確認每一行是「要素；提示；」，或請 AI 重新回覆。`);S.hints=h;S.smp=false;S.j={};to('AI 給你的五個提示')},
+smp(){S.hints=[...SAMPLE];S.smp=true;S.j={};to('AI 給你的五個提示')},
+s2(){next(3)},
+s3(){const m=EL.findIndex((x,i)=>!S.j[i]);if(m>=0)return say(`上面「${EL[m]}」的提示還沒有選判斷。`);if(!S.g2)S.g2=S.g1;if(!S.wa)S.wa=S.e[2];if(!S.wr)S.wr=S.e[3];next(4)},
+s41(){if(!S.g2.trim())return say('請寫出第二版目標。');if(!(nm(S.num)>0))return say('請填想縮短到幾分鐘，只填數字。');const m=nm(S.mo),d=nm(S.da);if(!(m>=1&&m<=12&&d>=1&&d<=31))return say('請填正確的月和日，只填數字。');if([S.wa,S.wr,S.wad].some(x=>!x.trim()))return say('三個理由都要寫。');S.s4=2;to('你會怎麼對同事說')},
+s42(){if(!S.b1)return say('請先選一種說法。');if(!S.wb1.trim())return say('請寫下理由。');S.s4=3;to('先體驗一次')},
+begin(){S.left=60;S.ideas='';timer=setInterval(()=>{S.left--;const c=$('clock');if(S.left<=0)done();else if(c)c.textContent=`還剩 ${S.left} 秒`},1000);draw();$('ideas')?.focus()},
+stop(){done()},skip(){S.ideas='';done()},
+guess(){if(!S.guess)return say('先猜一個答案。');S.s4=4;to('想點子時')},
+s44(){if(!S.b2)return say('請再選一次。');if(!S.wb2.trim())return say('請寫下理由。');S.s4=5;to('你的診斷結果')},
+s4(){next(5)},
+s5(){if(!S.g5.trim())return say('請寫出改寫後的目標。');const m=S.e5.findIndex(x=>!x.trim());if(m>=0)return say(`「${EL[m]}」還沒有寫。`);S.end=true;S.t.s5=now();to('對照看看')},
+cpmd(){clip(md(),'cpm')},
+copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+const paint=(k,wait)=>{const el=$('q_'+k),h=$('h_'+k),t=half(S.q[k]),r=right(k),show=t!==''&&(r||!wait||t.length>=String(Q[k][0]).length);el.className=show?(r?'ok':'no'):'';h.className='h'+(r?' g':'');h.textContent=show?(r?'正確':HINT[k]):''};
+$('app').addEventListener('input',e=>{const t=e.target,i=t.id;
+if(t.dataset.q){const k=t.dataset.q,was=all();S.q[k]=t.value;paint(k,true);if($('left'))$('left').textContent=`還剩 ${left()} 格`;if(all()!==was)draw()}
+else if(i==='note')notes[S.step]=t.value;
+else if(/^e\d$/.test(i))S.e[i[1]]=t.value;else if(/^f\d$/.test(i))S.e5[i[1]]=t.value;
+else if(t.type==='radio'){if(/^j\d$/.test(t.name))S.j[t.name[1]]=t.value;else S[t.name]=t.value}
+else if(i in S)S[i]=t.value;
+save()});
+$('app').addEventListener('focusout',e=>{const k=e.target.dataset?.q;if(k&&e.target.isConnected)paint(k,false)});
+$('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){if(timer)done();S.step=n;draw(true)}});
+$('reset').onclick=()=>{halt();S=blank();draw(true)};
+$('go').onclick=()=>{halt();const z=$('who').value==='z',k=+$('jump').value;S=blank();S.g1='這個月把爆米花櫃檯的排隊時間縮短一半。';S.e=['爆米花櫃檯','縮短一半','有手機點餐','客人不會來不及進場','這個月'];S.t.s1=now();S.max=Math.min(5,Math.floor(k));S.step=S.max;
+if(k>=3){S.hints=[...SAMPLE];S.smp=true}
+if(k>=4){S.j=z?{0:'y',1:'y',2:'y',3:'y',4:'y'}:{0:'y',1:'y',2:'x',3:'y',4:'n'};S.q={a1:'12',a2:'6',a3:'12'};S.g2=S.g1;S.wa=S.e[2];S.wr=S.e[3]}
+if(k>4){S.g2=z?'把爆米花櫃檯的排隊時間縮短到 3 分鐘。':'從 9 月 8 日到 9 月 30 日，把爆米花櫃檯星期五、六、日晚上的平均排隊時間，從 10 分鐘縮短到 6 分鐘。';S.num=z?'3':'6';S.mo=z?'10':'9';S.da=z?'15':'30';S.wa=z?'同業平均只要 3 分鐘。':'附近的戲院用手機點餐縮短了 50%，我們只要縮短 40%。';S.wr='客人不會因為排隊來不及進場，抱怨會變少。';S.wad=z?'五個提示都很有道理，全部採用。':'採用了時段、數字和相關的提示。同業平均查不到，手機點餐的日期也寫錯，所以沒有採用。';S.b1='s';S.wb1='有數字比較清楚。';S.s4=3;S.tried=true;S.ideas='當筆筒\n種小植物\n做成風鈴'}
+if(k>4.2){S.guess='s';S.b2=z?'s':'o';S.wb2=z?'老闆說的，照做就好。':'剛開始想點子，先不規定數量，下週一再一起挑選。';S.s4=5}
+if(k>5){S.g5='從 10 月 1 日到 10 月 31 日，推出自備杯子折 5 元，把每天賣出的杯數從 100 杯提高到 115 杯。';S.e5=['推出自備杯子折 5 元','從 100 杯到 115 杯','同一條街的店每天多賣 20 杯','賣得更多，業績變好','10 月 31 日'];S.end=true}
+const m={4.2:'先體驗一次',4.4:'你的診斷結果'}[k];m?to(m):draw(true)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
+const start=d=>{try{d=d?.S?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
