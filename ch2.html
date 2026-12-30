@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第2章 查核 AI 的答案預覽</title>
-<meta name="claude:search" content="管理學工具箱第2章「查核 AI 的答案」的操作預覽。學生是旅館的櫃檯組長，要向經理報告自助入住機值不值得續租。學生先自己想，再看 AI 寫的 8 句答案，打開來源逐句查核，看研究結果，決定哪些句子可以用，最後做一題不用 AI 的短題。淺色卡片版面，分五個步驟，也可以看範例答案。">
+<meta name="claude:search" content="管理學工具箱第2章「查核 AI 的答案」的操作預覽。學生先當等不到接駁車的客人淑芬；再當旅館的櫃檯組長，檢查 AI 寫的五句話、選一個檢查的方法、看 AI 附來源的研究、處理傳單的三句話，最後不用 AI，回覆淑芬。淺色卡片版面，分五個步驟，也可以看範例答案。">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -50,132 +50,109 @@ details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{c
 .ai{border-top:1px solid var(--line);padding:14px 0}.ai>p{font-size:19px;margin:0 0 8px}
 .pick select{width:100%}
 @media(max-width:600px){.scroll td:last-child,.scroll th:last-child{min-width:4.8em}}
+.quote{font-size:17px!important;background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px!important}
+.nw{white-space:nowrap}
+.role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
+.scroll td .sub{line-height:1.5;display:inline-block}
 </style>
 </head>
 <body>
 <div class="tool"><div class="bar">
 <b>預覽工具（正式網頁不會有）</b>
-<label>用 <select id="who"><option value="z">完全相信 AI 的選法</option><option value="j">查過來源再決定的選法</option></select></label>
-<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步：研究怎麼說</option><option value="4.3">第 4 步：最後決定</option><option value="4.4" selected>第 4 步：結果與診斷</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
+<label>用 <select id="who"><option value="z">有附來源就相信的選法</option><option value="j">比較合適的選法</option></select></label>
+<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3" selected>第 3 步：選檢查的方法</option><option value="4">第 4 步：研究怎麼說</option><option value="4.3">第 4 步：檢查傳單</option><option value="4.4">第 4 步：結果</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
 <button id="go">跳過去</button><button id="reset">從頭開始</button>
 </div></div>
-<header><h1>第2章 查核 AI 的答案：附了來源，就可以相信嗎？</h1><p class="sub">AI 寫了 8 句話，每一句都附來源。哪幾句可以放進你的報告？</p><nav id="nav" aria-label="步驟"></nav></header>
+<header><h1>第2章 查核 AI 的答案：附了來源，就可以相信嗎？</h1><p class="sub">網頁寫末班車是 22:00，淑芬為什麼等不到車？</p><nav id="nav" aria-label="步驟"></nav></header>
 <main id="app"></main>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DOC={
-a:['試用紀錄','<p><b>試用期間：</b>10 月 1 日（星期四）到 10 月 31 日（星期六）</p><table><tr><th>辦理入住的方式</th><th>幾組客人</th><th>平均時間</th></tr><tr><td>自助入住機</td><td>40 組</td><td>4 分鐘</td></tr><tr><td>櫃檯</td><td>60 組</td><td>10 分鐘</td></tr><tr><td>合計</td><td>100 組</td><td></td></tr></table>'],
-b:['租約','<p>租金：每個月 6,000 元。</p><p>試用到 <b>11 月 30 日（星期一）</b>結束。</p><p>不續租時，要在 <b>11 月 20 日（星期五）以前</b>通知廠商。沒有通知，就自動續租 12 個月。</p>'],
-c:['客人留言','<p>用過機器的 40 組客人中，有 5 組留言：</p><p>「很快，不用排隊。」「比上次快多了。」「操作很快。」<br>「機器卡住，找不到人幫忙。」「不會用，等了很久才有人來。」</p><p>其他 35 組沒有留言。</p>'],
-d:['圖書館查詢結果','<p><b>查詢：Meuter 2000</b><br>找到 1 筆。Meuter, M. L., Ostrom, A. L., Roundtree, R. I., &amp; Bitner, M. J. (2000). Self-service technologies: Understanding customer satisfaction with technology-based service encounters. <i>Journal of Marketing, 64</i>(3), 50–64.<br>摘要重點：用網路調查收集 800 多個使用自助服務科技的經驗，再分類出滿意與不滿意的原因。</p><p><b>查詢：Hollis Brandt 2023</b><br>找到 0 筆。用作者、題目和期刊名稱查，都沒有結果。</p>']};
-const K={y:'正確',f:'事實錯誤',r:'捏造的文獻',o:'推論過度'};
-const AI=[
-['a','用自助入住機平均要 4 分鐘，到櫃檯平均要 10 分鐘。','y','試用紀錄寫的數字相同。'],
-['b','如果不續租，要在 11 月 30 日（星期一）以前通知廠商。','f','租約寫的是 11 月 20 日（星期五）以前。11 月 30 日是試用結束的日期。'],
-['a','10 月有 40 組客人用機器，占全部入住客人的 40%。','y','40 ÷ 100 × 100% = 40%。'],
-['d','Meuter 等人（2000）收集了 800 多個使用自助服務科技的經驗，整理出滿意和不滿意的原因。','y','查得到這篇論文，摘要也有寫。'],
-['c','有 3 組客人稱讚機器很快，所以全部客人都會喜歡用機器。','o','3 組稱讚是真的，但是另外 2 組有抱怨，35 組沒有留言。3 組不能代表全部客人。'],
-['b','機器的租金是每個月 6,000 元。','y','租約寫的數字相同。'],
-['d','Hollis 與 Brandt（2023）發現，旅館使用自助入住機以後，客人的滿意度提高 35%。','r','用作者、題目和期刊名稱都查不到。這篇文獻是本工具虛構的。'],
-['c','有客人留言說，遇到問題時找不到人幫忙。','y','客人留言有寫。']];
-const BADN=AI.filter(x=>x[2]!=='y').length,OKN=AI.length-BADN;
-const D0={y:'續租',n:'不續租',u:'資料不夠，還不能決定'},USE={a:'整份照用',b:'改幾句再用',c:'整份不用'};
-const AD={a:'採納：照原句寫進報告',m:'修改後採納：改成正確的說法',n:'不採納：不寫進報告'};
-const GUESS={u:'變多',d:'變少',s:'差不多'};
-const NAMES=['自己先想','看 AI 的答案','查核每一句','做最後決定','不用 AI 再做一次'];
-const blank=()=>({v:1,step:1,max:1,d0:'',w0:'',show:{},o2:{},o3:{},use:'',n0:'',mk:{},ev:{},lock3:false,q:{},s4:1,guess:'',ad:{},w2:'',d1:'',c5:{},t5:'',w5:'',end:false,t:{}});
+const SAY={a:'生氣：網頁寫錯，害我多花 600 元',w:'擔心：網頁上其他的話，是不是也寫錯了',o:'還好：網頁偶爾寫錯，很難避免'};
+const K={y:'沒有問題',n:'有問題'};
+// AI 寫的五句話：句子、來源名稱、來源內容、答案、錯誤種類、說明
+const P=[
+['從車站到旅館，最後一班接駁車是晚上 22:00。','接駁車時刻表','車站發車的時間：17:00、19:00、21:00。','n','事實錯誤','時刻表寫的最後一班是 21:00，不是 22:00。'],
+['早餐時間是早上 7:00 到 10:00。','餐廳公告','早餐：7:00 到 10:00。午餐：11:30 到 14:00。','y','','和餐廳公告寫的一樣。'],
+['Hollis 與 Brandt（2023）的研究發現，住在海邊的旅館，客人會睡得比較好。','圖書館查詢結果','用作者、年份和「旅館、睡眠」查詢，找到 0 筆。','n','捏造的文獻','圖書館查不到這篇研究。'],
+['有 3 組客人稱讚海景房，所以每一位客人都會喜歡海景房。','客人留言','4 月有 40 組客人住過海景房，3 組留言：「看得到日出，很漂亮」「很舒服」「還想再來」。其他 37 組沒有留言。','n','推論過度','3 組客人稱讚是真的，但是 3 組不能代表每一位客人。'],
+['退房時間是上午 11:00。','住房規定','下午 3:00 以後入住，上午 11:00 以前退房。','y','','和住房規定寫的一樣。']];
+const BAD=[0,2,3],SH={0:'最後一班接駁車是 22:00',2:'Hollis 與 Brandt（2023）的研究',3:'每一位客人都會喜歡海景房'};
+// 四個方法：名稱、怎麼做、三句有問題的話 [找到了嗎, 會看到什麼]、小結
+const M={
+a:['請 AI 附上來源，有附來源就直接用那句話','AI 在每一句後面都寫上來源。你看到有來源，就把那句話放到網頁上，沒有打開來源來看。',{0:[0,'AI 寫「來源：接駁車時刻表」，看起來很可靠'],2:[0,'AI 寫「來源：Hollis 與 Brandt（2023）」，看起來像真的研究'],3:[0,'AI 寫「來源：客人留言」，看起來也有根據']},'三句都附了來源，但是三句都有問題。沒有打開來源來看，就不會發現 AI 寫錯了。下一位客人還是會等不到車。'],
+b:['再問 AI 一次：「你確定嗎？」','你把五句話貼回去，請同一個 AI 自己檢查。',{0:[0,'AI 回答：「確定，最後一班是 22:00。」'],2:[0,'AI 回答：「這是真的研究。」'],3:[1,'AI 改口說：「只有 3 組客人留言，不能說是每一位。」']},'AI 改對了一句。但是末班車的時間和查不到的研究，AI 還是說沒有錯。下一位客人還是會等不到車。'],
+c:['請 AI 把理由寫得更詳細','AI 在每一句後面多寫了兩三行理由。',{0:[0,'AI 多寫：「22:00 可以配合最後一班火車。」聽起來更合理'],2:[0,'AI 多寫：「這個研究調查了 600 位客人。」聽起來更像真的'],3:[0,'AI 多寫：「大家都喜歡在房間裡看日出。」聽起來更有道理']},'理由變多了，但是理由也是 AI 寫的，錯的地方還是錯的。下一位客人還是會等不到車。'],
+d:['自己打開來源，一句一句看來源有沒有寫這件事','你打開時刻表、客人留言和圖書館的查詢結果，看 AI 寫的內容在不在裡面。',{0:[1,'時刻表寫 21:00，和 AI 寫的不一樣'],2:[1,'圖書館找到 0 筆'],3:[0,'真的有 3 組客人稱讚，所以你覺得沒有問題']},'末班車的時間改對了，下一位客人搭得到車。但是還有一句，你沒有發現它有問題：3 組客人稱讚是真的，可是不能說「每一位客人都會喜歡」。只看「來源有沒有寫」還不夠。']};
+const mn=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,m[0]])),got=k=>BAD.filter(i=>M[k][2][i][0]).length;
+const GUESS={a:'大約 8 次',b:'大約 38 次',c:'大約 68 次'};
+// 第二次決定：傳單的三句話：句子、來源名稱、來源內容、答案、說明、選錯會怎樣
+const A={y:'採納：照原句印',m:'修改後採納：改成正確的說法再印',n:'不採納：整句刪掉'};
+const F=[
+['從旅館走路到海邊，大約 5 分鐘。','旅館地圖','旅館到海邊 400 公尺，走路大約 5 分鐘。','y','地圖寫的和這句話一樣，所以可以照原句印。'],
+['4 月有一家人說遊戲室很好玩，所以每個家庭都會喜歡我們的遊戲室。','客人留言','4 月有 20 個家庭用過遊戲室，1 個家庭留言：「遊戲室很好玩。」其他 19 個家庭沒有留言。','m','有一家人稱讚是真的，但是不能說「每個家庭都會喜歡」。可以改成：「有一家人留言說，遊戲室很好玩。」'],
+['《旅遊月報》報導，在我們旅館住三天，壓力會減少一半。','圖書館查詢結果','找到《旅遊月報》的一篇文章，題目是〈五個看日出的地點〉。文章介紹日出的時間，沒有提到壓力，也沒有提到這家旅館。','n','文章是真的，但是裡面沒有寫這件事，所以沒有正確的說法可以改，只能刪掉。這也算是捏造的文獻。']];
+const CK=['承認網頁寫錯了','說出正確的末班車時間是 21:00','說出以後怎麼檢查，不是只說「會更小心」','告訴她 600 元會退還','沒有把責任推給 AI'];
+const NAMES=['如果你是淑芬','檢查 AI 寫的話','選一個檢查的方法','看研究，檢查傳單','不用 AI，回覆淑芬'];
+const blank=()=>({v:4,step:1,max:1,q1:'',w0:'',k:{},o:{},show:{},s2:1,m:'',w1:'',s4:1,guess:'',f:{},w2:'',w5:'',ck:{},end:false,t:{}});
 let S=blank(),notes={};
-const KEY='mgmt-ch2-preview';
+const KEY='mgmt-ch2-preview-2';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}};
 const now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
-const half=s=>String(s??'').replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).trim();
-const pc=x=>Math.round(x*1000)/10+'%';
-const cnt=o=>Object.keys(o).length;
-
-// 算式：每個數字下面都標名稱
-const E=(n,name)=>`<span class="q">${n}<small>${name}</small></span>`;
-const F=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
-const Q={
-a1:[1,'找到的錯誤句數'],a2:[2,'全部錯誤句數'],
-b1:[2,'誤判的句數'],b2:[8,'全部正確句數'],
-d1:[1000,'看到錯誤答案的人數'],d2:[78.2,'照著答的比例（%）'],
-e1:[1000,'看到錯誤答案的人數'],e2:[68.2,'照著答的比例（%）']};
-const HINT={a1:'小安標的 3 句裡，幾句真的有錯？',a2:'10 句裡總共幾句有錯？',b1:'小安標的 3 句裡，幾句其實正確？',b2:'10 句裡總共幾句正確？',d1:'題目假設有 1,000 人',d2:'看研究結果的表：沒有附來源',e1:'題目假設有 1,000 人',e2:'看研究結果的表：有附來源'};
-const num=v=>half(v).replace(/[,，%％]/g,'');
-const right=k=>num(S.q[k])!==''&&Number(num(S.q[k]))===Q[k][0];
-const ks=p=>Object.keys(Q).filter(k=>p.includes(k[0])),all=p=>ks(p).every(right);
-const B=k=>{const f=half(S.q[k])!=='',r=right(k);return `<span class="q"><input type="text" inputmode="decimal" id="q_${k}" data-q="${k}" autocomplete="off" aria-label="${Q[k][1]}" value="${esc(S.q[k])}" class="${f?(r?'ok':'no'):''}"><small>${Q[k][1]}</small><span class="h ${r?'g':''}" id="h_${k}" role="status">${f?(r?'正確':HINT[k]):''}</span></span>`};
-const AUTO=(p,html)=>all(p)?html:`<span class="sub">（${ks(p).length} 格填對後，自動算出結果）</span>`;
 const err='<p class="err" id="err" role="alert"></p>';
 const todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
 const opts=(name,obj,val,lock)=>`<div class="opts">${Object.entries(obj).map(([k,t])=>`<label class="opt"><input type="radio" name="${name}" id="${name}_${k}" value="${k}" ${val===k?'checked':''} ${lock?'disabled':''}><span>${t}</span></label>`).join('')}</div>`;
 const ta=(id,val,lock,ph='',rows=3)=>`<textarea id="${id}" rows="${rows}" ${lock?'readonly':''} placeholder="${ph}">${esc(val)}</textarea>`;
-const more=(ps,t)=>`<p class="msg"><b>還沒結束。</b>${ks(ps).length} 格都填對以後，下面會出現${t}。<br><span id="left" data-p="${ps}">還剩 ${ks(ps).filter(k=>!right(k)).length} 格</span></p>`;
-const line=(x,k)=>`<p><b>第 ${k+1} 句</b>　${x[1]}</p><button class="src" id="s_${k}" data-src="${k}" aria-expanded="${!!S.show[k]}">${S.show[k]?'收起':'打開'}來源：${DOC[x[0]][0]}</button>${S.show[k]?`<div class="paper"><p><b>${DOC[x[0]][0]}</b></p>${DOC[x[0]][1]}</div>`:''}`;
+const LOCK='<p class="sub">已經送出，不能修改。</p>';
+const right=()=>P.filter((p,i)=>i&&S.k[i]===p[3]).length,opened=()=>P.filter((p,i)=>i&&S.o['p'+i]).length,fok=i=>S.f[i]===F[i][3]||(i===0&&S.f[i]==='m'),fr=()=>F.filter((p,i)=>fok(i)).length;
+const src=(id,n,t)=>`<p style="margin:0 0 8px"><button class="src" id="b_${id}" data-src="${id}" aria-expanded="${!!S.show[id]}">${S.show[id]?'收起':'打開'}來源：${n}</button></p>${S.show[id]?`<div class="paper"><p><b>${n}</b></p><p>${t}</p></div>`:''}`;
+const res=k=>`<div aria-live="polite"><h3>結果：3 句有問題的話，${got(k)?`找到 ${got(k)} 句`:'一句也沒有找到'}</h3><p><b>怎麼做：</b>${M[k][1]}</p><div class="scroll"><table><tr><th>有問題的話</th><th>用這個方法，你會看到什麼</th><th>結果</th></tr>${BAD.map(i=>{const r=M[k][2][i];return `<tr><td><b>${SH[i]}</b><br><span class="sub">${P[i][4]}</span></td><td>${r[1]}</td><td><span class="nw ${r[0]?'good':'poor'}">${r[0]?'找到了':'沒發現'}</span></td></tr>`}).join('')}</table></div><p>${M[k][3]}</p></div>`;
 
-function p1(){const L=S.max>1;return `<div class="story"><p>你是<b>潮聲旅館</b>的櫃檯組長。10 月，旅館試用了一台自助入住機，客人可以自己辦理入住，不用到櫃檯排隊。</p><p>今天是 <b>11 月 2 日（星期一）</b>。經理美玲對你說：「<b>明天 11 月 3 日（星期二）</b>早上開會，請你報告這台機器值不值得續租。」</p><p>你打算請 AI 幫忙整理資料。打開 AI 以前，你決定先自己想一想。</p></div>
-<div class="card"><h2>先不看 AI，想一想報告要回答什麼</h2>${todo('寫出三件你要先弄清楚的事，再選一個目前的想法。')}<p><b>例子：</b>要不要搬到新的房子？先弄清楚三件事：每個月房租多少、到公司要多久、現在的租約什麼時候到期。</p><label for="w0"><b>要不要續租，我要先弄清楚這三件事</b></label>${ta('w0',S.w0,L,'一行寫一件',4)}<fieldset><legend>我目前的想法</legend>${opts('d0',D0,S.d0,L)}</fieldset>${L?'<p class="sub">已經送出，不能修改。</p>':err+'<button class="main" data-do="s1">送出並鎖定，看 AI 的答案</button>'}</div>`}
+function p1(){const L=S.max>1;return `<div class="story"><p class="role">你現在是：<b>客人淑芬</b></p><p><b>2027 年 5 月 14 日（星期五）</b>，你下班後搭火車到海邊，要去住潮聲旅館。</p><p>出發以前，你看過旅館的網頁，上面寫：<b>「從車站到旅館，最後一班接駁車是晚上 22:00。」</b></p><p>晚上 21:30，你到了車站。你等到 22:10，車子一直沒有來。你打電話到旅館，櫃檯的人說：<b>「最後一班是 21:00，已經開走了。」</b></p><p>你只好坐計程車，多花了 <b>600 元</b>。</p><p><b>5 月 15 日（星期六）</b>早上，你到櫃檯問這件事。櫃檯的人說：「對不起，網頁是請 AI 寫的。」</p></div>
+<div class="card"><h2>你現在有什麼感受？</h2>${todo('把自己當成淑芬，選一個最接近的感受，再寫一句話。')}${opts('q1',SAY,S.q1,L)}<label for="w0" style="display:block;margin-top:10px"><b>你想對旅館說什麼？</b></label>${ta('w0',S.w0,L,'我想說……',2)}${L?LOCK:err+'<button class="main" data-do="s1">送出</button>'}</div>`}
 
-function p2(){const L=S.max>2;return `<div class="story"><p>你把旅館的資料交給 AI，問它：「這台自助入住機值不值得續租？」</p><p>AI 很快寫了 8 句話，每一句都附來源，讀起來很順。同事小安說：「好完整，直接貼進報告就好了吧？」</p></div>
-<div class="card"><h2>AI 的答案</h2><p class="sub">這份答案是事先準備的，不是即時產生的。</p>${todo('讀完 8 句話，再回答下面兩個問題。想看來源，可以按「打開來源」。')}${L?'<p class="sub">你已經送出。要再打開來源，請到第 3 步。</p>'+AI.map((x,k)=>`<div class="ai"><p><b>第 ${k+1} 句</b>　${x[1]}</p></div>`).join(''):AI.map((x,k)=>`<div class="ai">${line(x,k)}</div>`).join('')}</div>
-<div class="card"><h2>你的第一個想法</h2><fieldset><legend>你會怎麼用這份答案？</legend>${opts('use',USE,S.use,L)}</fieldset><p><label for="n0"><b>你覺得 8 句裡有幾句有錯？</b></label><br><input class="num" type="text" inputmode="numeric" autocomplete="off" id="n0" value="${esc(S.n0)}" ${L?'readonly':''}> 句</p>${L?'':err+'<button class="main" data-do="s2">送出，開始逐句查核</button>'}</div>`}
+function p2(){const L=S.s2>1;return `<div class="story"><p class="role">你現在是：<b>潮聲旅館的櫃檯組長</b></p><p>現在換一個角色，你不是淑芬了。你是櫃檯組長，<b>旅館的網頁由你負責</b>。網頁上的介紹，是你請 AI 寫的，你沒有檢查 AI 寫的話，就把介紹放上網頁了。</p><p><b>5 月 17 日（星期一）</b>，經理美玲對你說：「AI 在網頁上寫了五句話，末班車那一句已經害客人等不到車。<b>其他四句會不會也寫錯？</b>請你今天把四句話檢查完。」</p></div>
+<div class="card"><h2>先看一個例子：餅乾</h2><p>你的朋友不能吃花生。店員說：<b>「這包餅乾沒有花生。」</b>你把餅乾翻到背面，成分表寫著：<b>「麵粉、糖、花生」</b>。</p><p>店員說得很肯定，但是說錯了。如果你沒有翻到背面看，朋友就會吃到花生。</p><p>AI 也會說得很肯定，但是寫錯。所以，你要做的事和買餅乾時一樣：</p><div class="scroll" style="margin:0"><table><tr><th></th><th>別人怎麼說</th><th>你要打開什麼來看</th><th>看了才知道</th></tr><tr><td><b>買餅乾</b></td><td>店員說：沒有花生</td><td>包裝背面的成分表</td><td>有花生，店員說錯了</td></tr><tr><td><b>旅館網頁</b></td><td>AI 寫：末班車是 22:00</td><td>接駁車時刻表</td><td>末班車是 21:00，AI 寫錯了</td></tr></table></div></div>
+<div class="card"><h2>第 1 句已經知道寫錯了，是怎麼發現的？</h2><p class="quote"><b>AI 寫：</b>${P[0][0]}</p><p>AI 說，這句話是根據<b>接駁車時刻表</b>寫的。這種根據，就叫作<b>來源</b>。你打開時刻表來看：</p><div class="paper"><p><b>接駁車時刻表</b></p><p>${P[0][2]}</p></div><p style="margin:0">最後一班是 21:00，AI 卻寫成 22:00。<b>所以這句話有問題。</b>只看 AI 寫的話，看不出來；打開來源，和 AI 寫的話比一比，才會發現寫錯了。</p></div>
+<div class="card"><h2>換你檢查其他四句話</h2>${todo('用同樣的方法，找出還有哪幾句寫錯了。先按「打開來源」，再看來源能不能支持 AI 寫的話。每一句只選一個答案。')}${P.map((p,i)=>i?`<div class="ai"><p class="quote"><b>${i+1}. AI 寫：</b>${p[0]}</p>${src('p'+i,p[1],p[2])}<fieldset><legend>這句話有沒有問題？</legend>${opts('k'+i,K,S.k[i],L)}</fieldset>${L?`<p style="font-size:17px;margin:6px 0 0"><span class="${S.k[i]===p[3]?'good':'poor'}">${S.k[i]===p[3]?'正確。':`答案是「${K[p[3]]}」。`}</span>${p[5]}${p[4]?`這是<b>${p[4]}</b>。`:''}</p>`:''}</div>`:'').join('')}${L?`<p class="msg">連第 1 句一起算，五句話裡<b>有 3 句有問題</b>，而且三句的錯都不一樣。</p><h3>AI 常見的三種錯誤</h3><ul><li><b>事實錯誤</b>（factual error）：內容和可信的資料不符。<span class="sub">就是和原本的資料對不起來，例如 21:00 寫成 22:00。</span></li><li><b>捏造的文獻</b>（fabricated reference）：作者、題目或期刊並不存在；或是文獻存在，但是裡面沒有寫這件事。<span class="sub">就是看起來像真的文獻，但是到圖書館查，卻查不到這篇文獻，或查不到這件事。</span></li><li><b>推論過度</b>（overgeneralization）：理由只能支持比較小的結論，卻寫成比較大的結論。<span class="sub">就是只有一點點證據，卻說成全部都這樣。</span></li></ul><p class="sub">這三種分類是本工具的教學設計。</p>${S.max>2?'':'<button class="main" data-do="s3">下一步：選一個檢查的方法</button>'}`:err+'<button class="main" data-do="s2">送出，看答案</button>'}</div>`}
 
-function p3(){const L=S.lock3;return `<div class="story"><p>你想起上個月的事：有人把 AI 寫錯的房價貼到網站，客人打電話來抱怨了一整天。</p><p>這次你決定打開來源，一句一句對照。</p></div>
-<div class="card"><h2>AI 的錯誤有三種</h2><p><b>例子：</b>市立游泳池的公告寫著：「門票 100 元。星期一公休。」AI 介紹這座游泳池時，寫了三句有錯的話：</p><div class="scroll"><table><tr><th>AI 說</th><th>錯誤的種類</th><th>怎麼看出來</th></tr><tr><td>門票是 80 元。</td><td><b>事實錯誤</b></td><td>公告寫 100 元，和資料不一樣。</td></tr><tr><td>《泳池快樂期刊》的研究說，游泳的人都比較快樂。</td><td><b>捏造的文獻</b></td><td>到圖書館查，沒有這本期刊。</td></tr><tr><td>昨天下午人很少，所以每天人都很少。</td><td><b>推論過度</b></td><td>只看了一個下午，不能代表每一天。</td></tr></table></div><p class="sub">這三種分類是本工具的教學設計。</p></div>
-<div class="card"><h2>換你查核 8 句話</h2>${todo('打開每一句的來源，對照後選一個判斷。選了有錯的種類，還要寫出你在來源看到什麼。')}${AI.map((x,k)=>`<div class="ai">${line(x,k)}<fieldset style="margin-top:10px"><legend>第 ${k+1} 句的判斷</legend>${opts('m'+k,K,S.mk[k],L)}</fieldset>${S.mk[k]&&S.mk[k]!=='y'?`<label for="ev${k}"><b>我在來源看到什麼？</b></label>${ta('ev'+k,S.ev[k],L,'例如：公告寫 100 元，不是 80 元',2)}`:''}</div>`).join('')}${L?'<p class="sub">已經送出。解答會在第 4 步做完最後決定後顯示。</p>':err+'<button class="main" data-do="s3">送出查核結果</button>'}</div>
-${L?`<div class="card"><h2>怎麼知道查得好不好？</h2>${todo('先看例子，再幫小安算一次。')}<p>要看兩個比例。第一個看<b>有錯的，你找到多少</b>；第二個看<b>沒有錯的，你冤枉了多少</b>。</p><div class="eq"><b>找到的比例 =</b>${F('找到的錯誤句數','全部錯誤句數')}× 100%</div><div class="eq"><b>誤判的比例 =</b>${F('把正確的句子標成有錯的句數','全部正確句數')}× 100%</div>
-<h3>例子：檢查雞蛋</h3><p>一箱有 25 顆蛋，5 顆是壞的，20 顆是好的。阿德挑出 6 顆說是壞蛋，其中 4 顆真的是壞的，2 顆其實是好的。</p><div class="eq">${F(E(4,'找到的壞蛋'),E(5,'全部壞蛋'))}× 100% = ${E('80%','找到的比例')}</div><div class="eq">${F(E(2,'被冤枉的好蛋'),E(20,'全部好蛋'))}× 100% = ${E('10%','誤判的比例')}</div>
-<h3>換你算：小安查得好不好？</h3><p>小安查另一份 AI 答案，共 10 句：2 句有錯，8 句正確。她標了 3 句有錯，其中 1 句真的有錯，2 句其實正確。</p><div class="eq"><b>找到的比例 =</b>${F(B('a1'),B('a2'))}× 100% = ${AUTO('a',E('50%','找到的比例'))}</div><div class="eq"><b>誤判的比例 =</b>${F(B('b1'),B('b2'))}× 100% = ${AUTO('b',E('25%','誤判的比例'))}</div>
-${all('ab')?`<p>小安漏掉一半的錯誤，也冤枉了 25% 的正確句子。<b>找到的比例愈高愈好，誤判的比例愈低愈好，兩個要一起看。</b></p><p>你自己的兩個比例，會在第 4 步做完最後決定後顯示。</p>${S.max>3?'':'<button class="main" data-do="s32">前往第 4 步</button>'}`:more('ab','計算的結論，還有前往第 4 步的按鈕')}<p class="sub">這兩個比例的算法是本工具的教學設計。</p></div>`:''}`}
+function p3(){const L=S.max>3;return `<div class="story"><p class="role">你現在是：<b>潮聲旅館的櫃檯組長</b></p><p>你把網頁上的三句話改好了。可是，旅館以後還會請 AI 寫別的介紹。</p><p><b>5 月 18 日（星期二）</b>，經理美玲問你：<b>「以後 AI 寫好了，你要怎麼檢查，才不會又害客人等不到車？」</b></p></div>
+<div class="card"><h2>以後要用哪一個方法檢查？</h2>${todo('只能選 1 個方法。按一個，馬上看到結果；不滿意，可以換另一個再看。')}<p class="msg">我們拿剛才 <b>3 句有問題的話</b>來試：如果當時用這個方法，可以找到幾句？</p>${opts('m',mn,S.m,L)}${S.m?`${res(S.m)}<label for="w1"><b>你為什麼選這個方法？</b></label>${ta('w1',S.w1,L,'我選這個方法，因為可以找到……。它還是沒有找到……，因為……')}${L?LOCK:err+'<button class="main" data-do="s4">送出決定，去看研究</button>'}`:'<p class="sub">選了以後，下面會出現結果。</p>'}</div>`}
 
-function research(){const sh=S.s4>1,o=cnt(S.o2);return `<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>研究人員請 308 位美國成人回答常識題，例如：「肺和皮膚，哪一個含水的比例比較高？」每一題都會先看到一個 AI 的答案，其中一半是錯的，但是研究人員沒有說哪些有錯。</p><p>有些 AI 答案附了可以點開的來源，有些沒有附。</p><fieldset><legend>猜猜看：AI 答錯的時候，附上來源，照著 AI 答的人會變多還是變少？</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>
-${sh?`<div class="card"><h2>附上來源，照著錯的答案走的人變少了，但是還是很多</h2><p>${S.guess==='d'?'你猜對了。':`你猜的是「${GUESS[S.guess]}」。研究的結果是變少。`}</p><div class="scroll"><table><tr><th>AI 的答案</th><th>沒有附來源</th><th>有附來源</th><th>附來源以後</th></tr><tr><td>AI 答錯時，照著答的比例</td><td><b>78.2%</b></td><td><b>68.2%</b></td><td>少了 10 個百分點</td></tr><tr><td>AI 答對時，照著答的比例</td><td>67.2%</td><td>73.4%</td><td>多了 6.2 個百分點</td></tr></table></div><p class="sub">表中是沒有附解釋的 AI 答案。</p>
-<p>附來源有幫助：錯的答案，比較少人照著答；對的答案，比較多人照著答。可是附了來源以後，<b>每 100 個人裡，仍然大約有 68 個人照著錯的答案走</b>。</p>
-<div class="scroll"><table><tr><th>要判斷什麼</th><th>研究結果</th><th>判斷的準則</th><th>判定</th></tr><tr><td>附來源的影響，在 AI 答對和答錯時是不是不同？</td><td>p = .002</td><td>p 小於 .10，就判定達到統計顯著</td><td><b>達到顯著</b>，不太像巧合</td></tr></table></div>
-<h3>來源就在旁邊，有多少人打開？</h3><p>308 個人裡，有 <b>189 個人一次也沒有打開來源</b>，大約每 10 個人就有 6 個。</p><p>你呢？在第 2 步寫下第一個想法以前，你打開了 <b>${o} 種來源</b>（全部有 4 種）。</p>
-<div class="scroll"><table><tr><th>作答時有沒有打開來源</th><th>答對的比例</th></tr><tr><td>有打開</td><td><b>60.1%</b></td></tr><tr><td>沒有打開</td><td><b>49.2%</b></td></tr></table></div><p>兩者的差別也達到顯著（p &lt; .001）。不過，要不要打開是每個人自己決定的。會打開的人，可能本來就比較細心，所以<b>不能說是「打開來源」讓他們答對</b>。</p>
-<details><summary>想多了解這個研究</summary><div><p>這是論文的第二個研究，事先登記研究計畫。每個人回答 8 題，答案的對錯、有沒有解釋、有沒有來源，三個變數各有兩種情況，所以有 8 種組合。題目都是二選一。</p><p>來源和答案對錯的交互作用，用混合效果迴歸檢定：β = −0.83，SE = 0.27，p = .002。</p><p>AI 答案如果附了<b>解釋</b>，照著答的比例會提高。沒有附來源時，AI 答對的由 67.2% 變成 78.2%，答錯的由 78.2% 變成 82.8%。所以，解釋寫得完整，不代表答案正確。</p></div></details>
-<h3>可以直接用在你的報告嗎？</h3><p><b>文獻：</b>附上來源後，人們比較少照著錯的 AI 答案走，但是很多人不會打開來源。<br><b>推論：</b>你看到 AI 附了來源，也可能沒有打開就相信。<br><b>不能直接套用的地方：</b>研究用的是二選一的常識題，不是工作上的報告；受試者也被要求不要自己上網查。研究沒有測試捏造的文獻。</p>
-<p class="sub">來源：Kim, S. S. Y., Vaughan, J. W., Liao, Q. V., Lombrozo, T., &amp; Russakovsky, O. (2025). Fostering appropriate reliance on large language models: The role of explanations, sources, and inconsistencies. In <i>CHI Conference on Human Factors in Computing Systems (CHI ’25)</i>. ACM. <a href="https://doi.org/10.1145/3706598.3714020">https://doi.org/10.1145/3706598.3714020</a></p></div>
-<div class="card"><h2>換你算：10 個百分點是多少人？</h2>${todo('把研究的百分比換成人數。')}<p>假設有 1,000 個人看到錯的 AI 答案。沒有附來源和有附來源，各有幾個人會照著答？</p>
-<h3>沒有附來源</h3><div class="eq">${B('d1')}×${B('d2')}% = ${AUTO('d',E('782 人','照著錯的答案走'))}</div>
-<h3>有附來源</h3><div class="eq">${B('e1')}×${B('e2')}% = ${AUTO('e',E('682 人','照著錯的答案走'))}</div>
-${all('de')?`<h3>相差幾個人？</h3><div class="eq">${E(782,'沒有附來源')}−${E(682,'有附來源')}= ${E('100 人','相差的人數')}</div><p><b>附上來源，少了 100 個人出錯。可是還有 682 個人照著錯的答案走。</b>來源要打開來看，才有用。</p>${S.s4>2?'':'<button class="main" data-do="s42">回到我的報告</button>'}`:more('de','計算的結論，還有做最後決定的按鈕')}<p class="sub">這是用論文的百分比做的練習，不是論文的原始資料。</p></div>`:''}`}
+function research(){const sh=S.s4>1,o=opened();return `<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>先看一個假設的例子。甲和乙都要回答：<b>「肺和皮膚，哪一個含水的比例比較高？」</b>他們看到同一個 AI 的答案：「皮膚。」AI 也附了來源。</p><div class="scroll"><table><tr><th></th><th>甲</th><th>乙</th></tr><tr><td><b>看到 AI 附了來源以後，做了什麼</b></td><td>沒有打開 AI 附的來源</td><td>打開 AI 附的來源，看到裡面寫：肺的含水比例是 83%，皮膚是 64%</td></tr><tr><td><b>最後的回答</b></td><td><span class="poor">皮膚（答錯）</span></td><td><span class="good">肺（答對）</span></td></tr></table></div><p>AI 的答案一樣，來源也一樣。<b>差別只有一個：有沒有打開來源。</b></p><p>研究人員請 308 位美國成人回答這一類的常識題。每一題都會先看到一個 AI 的答案，<b>其中一半是錯的</b>。有些答案附了來源，有些沒有附。</p><p>AI 答錯，而且沒有附來源時，每 100 次作答，大約有 78 次照著錯的答案回答。</p><fieldset><legend>猜猜看：AI 答錯，但是附了來源時，每 100 次作答，大約還有幾次照著錯的答案？（選一個）</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>
+${sh?`<div class="card"><h2>附了來源，還是有 68 次照著錯的答案</h2><p>${S.guess==='c'?'<span class="good">你猜對了。</span>':`<span class="poor">你猜的是「${GUESS[S.guess]}」。</span>`}</p><div class="scroll"><table><tr><th>AI 答錯時，畫面上有什麼</th><th>每 100 次作答，有幾次照著錯的答案</th></tr><tr><td>只有答案</td><td>大約 78 次</td></tr><tr><td><b>答案，加上來源</b></td><td><b>大約 68 次</b></td></tr><tr><td>答案，加上詳細的解釋</td><td>大約 83 次</td></tr></table></div><p>附上來源有幫助，但是幫助不大。為什麼？<b>308 個人裡，有 189 個人從頭到尾都沒有打開過來源</b>，大約每 10 個人就有 6 個。</p><p>你在第 2 步檢查四句話時，打開了 <b>${o} 句</b>的來源。${o===4?'每一句的來源，你都打開來看了。':o?'還有 '+(4-o)+' 句的來源，你沒有打開。':'每一句的來源，你都沒有打開。'}</p>
+<h3>而且，來源可能是假的</h3><p>另外兩位研究人員請 AI 寫 84 篇短文，再一筆一筆去查文章後面的文獻，一共查了 636 筆。</p><div class="scroll"><table><tr><th>2023 年 4 月的 AI</th><th>每 100 筆文獻，有幾筆是捏造的</th></tr><tr><td>GPT-3.5（較舊的版本）</td><td><b>大約 55 筆</b></td></tr><tr><td>GPT-4（當時較新的版本）</td><td>大約 18 筆</td></tr></table></div><p>新的版本少很多，但是還是有。<b>這些文獻看起來像真的，要到圖書館或資料庫查，才會知道是不是捏造的。</b></p>
+<p><b>過度依賴</b>（overreliance）是指：AI 的答案是錯的，人卻照著用（Kim 等人, 2025）。<span class="sub">就是 AI 說什麼，人就相信什麼。</span></p><p>你把 AI 寫的介紹直接放上網頁，淑芬照著網頁去等車，就是這樣發生的。</p>
+<details><summary>想多了解這兩個研究</summary><div>
+<h3>第一個研究怎麼做？</h3><p>每個人回答 8 題，每一題都是二選一。AI 的答案對或錯、有沒有解釋、有沒有來源，三件事各有兩種情況，所以一共有 8 種畫面。</p>
+<h3>數字是多少？</h3><div class="scroll"><table><tr><th>沒有附解釋時</th><th>沒有來源</th><th>有來源</th></tr><tr><td>AI 答錯，人照著 AI 的答案回答</td><td>78.2%</td><td>68.2%</td></tr><tr><td>AI 答對，人照著 AI 的答案回答</td><td>67.2%</td><td>73.4%</td></tr></table></div><div class="scroll"><table><tr><th>比較什麼</th><th>結果</th><th>準則</th><th>判定</th></tr><tr><td>來源的影響，在 AI 答對和答錯時是不是不同</td><td>β = −0.83，p = .002</td><td>p 小於 .10</td><td>有明顯的差別</td></tr><tr><td>有打開來源（答對 60.1%）和沒有打開來源（答對 49.2%）</td><td>p 小於 .001</td><td>p 小於 .10</td><td>有明顯的差別</td></tr></table></div><p>AI 答錯又附上詳細解釋時，照著錯的答案回答的比例是 82.8%。論文沒有單獨報告它和 78.2% 比較的 p 值，所以這裡只列比例，不判定差別明不明顯。</p>
+<h3>第二個研究怎麼做？</h3><p>他們選了 42 個題目，讓兩個版本的 AI 各寫一篇，再到資料庫和網站查每一筆文獻。GPT-3.5 有 222 筆，GPT-4 有 414 筆。論文只算比例，沒有做統計檢定。</p><p>真的存在的文獻也可能寫錯，例如作者、年份或頁數：GPT-3.5 有 43%，GPT-4 有 24%。</p>
+<h3>這些名詞是什麼意思？</h3><p><b>AI 幻覺（hallucination）：</b>AI 產生和事實不符的回答（Walters &amp; Wilder, 2023）。捏造的文獻就是其中一種。</p><p><b>p 值（p-value）：</b>假如兩件事其實沒有差別，只是碰巧看到這麼明顯、或更明顯的差別，機會有多少。機會很小，才說有明顯的差別。</p><p class="sub">甲和乙的例子，以及 p 值的白話說明，是本工具寫的。</p></div></details>
+<p><b>這兩個研究沒有告訴我們的事：</b></p><ul><li>有打開來源的人答對比較多，但是<b>不能證明</b>是打開來源讓他們答對。會打開來源的人，可能本來就比較細心。</li><li>第一個研究用的是常識題，不是旅館的介紹。第二個研究用的是 2023 年的 AI，現在的 AI 捏造文獻的比例可能不同。</li></ul><p class="sub">Kim, S. S. Y., Vaughan, J. W., Liao, Q. V., Lombrozo, T., &amp; Russakovsky, O. (2025). Fostering appropriate reliance on large language models: The role of explanations, sources, and inconsistencies. In <i>CHI Conference on Human Factors in Computing Systems (CHI ’25)</i>. ACM. <a href="https://doi.org/10.1145/3706598.3714020">https://doi.org/10.1145/3706598.3714020</a></p><p class="sub">Walters, W. H., &amp; Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. <i>Scientific Reports, 13</i>, 14045. <a href="https://doi.org/10.1038/s41598-023-41032-5">https://doi.org/10.1038/s41598-023-41032-5</a></p></div>`:''}`}
 
-function final(){const L=S.s4>3;return `<div class="card"><h2>最後決定：哪幾句可以放進報告？</h2>${todo('每一句選一種處理方式，再寫出理由。')}<p>你一開始想「${USE[S.use]}」，覺得有 ${esc(half(S.n0))} 句有錯。查核時，你標了 ${Object.values(S.mk).filter(x=>x!=='y').length} 句有錯。</p>${AI.map((x,k)=>`<div class="ai pick"><p><b>第 ${k+1} 句</b>　${x[1]}</p><p class="sub" style="font-size:15px;margin:0 0 6px">你的判斷：${K[S.mk[k]]}${S.mk[k]!=='y'?'。'+esc(S.ev[k]):''}</p><select id="ad${k}" aria-label="第 ${k+1} 句的處理方式" ${L?'disabled':''}><option value="">請選擇</option>${Object.entries(AD).map(([v,t])=>`<option value="${v}" ${S.ad[k]===v?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}
-<label for="w2"><b>有修改或不採納的句子，請寫出理由；修改的句子，也寫出新的說法</b></label>${ta('w2',S.w2,L,'第幾句：改成什麼，為什麼',4)}<fieldset><legend>我在會議上的建議</legend>${opts('d1',D0,S.d1,L)}</fieldset>${L?'':err+'<button class="main" data-do="s43">帶著報告去開會，看結果</button>'}</div>`}
+function final(){const L=S.s4>2;return `<div class="card"><h2>傳單的三句話，要怎麼處理？</h2><p><b>5 月 20 日（星期四）</b>，旅館要印暑假的傳單。AI 寫了三句新的話，每一句都附了來源。美玲說：<b>「印出去就不能改了，請你決定每一句要不要用。」</b></p><p>打開來源時，問自己兩個問題：<b>1. 來源有沒有寫這件事？2. 來源寫的，夠不夠支持這句話？</b></p>${todo('打開來源，替每一句選一種處理方法。每一句只選一個。')}${F.map((p,i)=>`<div class="ai"><p class="quote"><b>${i+1}. </b>${p[0]}</p>${src('f'+i,p[1],p[2])}<fieldset><legend>這一句要怎麼處理？</legend>${opts('f'+i,A,S.f[i],L)}</fieldset></div>`).join('')}<label for="w2"><b>你修改或刪掉了哪幾句？請寫出修改後的句子，或刪掉的理由</b></label>${ta('w2',S.w2,L,'第……句，我會改成「……」。第……句，我會刪掉，因為……')}${L?LOCK:err+'<button class="main" data-do="fin">送出，看結果</button>'}</div>`}
+const TIP={a:'附上來源是好的開始，但是還要打開來源來看。只看到「有來源」就直接用，三句有問題的話都會留在網頁上。',b:'同一個 AI 可能堅持自己寫錯的話。要看 AI 以外的資料，例如時刻表。',c:'理由寫得多，不代表寫得對。詳細的理由也是 AI 寫的，一樣要打開來源查。',d:'這個方法可以找到寫錯的時間和查不到的研究。再多問一句「來源寫的，夠不夠支持這句話？」，就能發現推論過度。'};
+const SA={y:'採納',m:'修改後採納',n:'不採納'};
+function diag(){const r=right(),n=fr(),g=(b,y,x)=>`<span class="nw ${b?'good':'poor'}">${b?y:x}</span>`,d=S.m==='d';return `<div class="card"><h2>你的結果</h2><p class="msg${n===3?'':' bad'}">傳單的三句話，${n?`你有 <b>${n} 句</b>處理得合適`:'都還要再想一想'}。</p><div class="scroll"><table><tr><th>AI 寫的話</th><th>你的決定</th><th>為什麼</th></tr>${F.map((p,i)=>`<tr><td>${p[0]}</td><td>${g(fok(i),SA[S.f[i]],SA[S.f[i]])}${fok(i)?'<br><span class="sub">合適</span>':`<br><span class="sub">比較合適：${SA[p[3]]}</span>`}</td><td>${p[4]}${i===0&&S.f[0]==='m'?'你想把這句話改得更清楚，也可以，只要改完還是和地圖一樣。':''}</td></tr>`).join('')}</table></div><div class="scroll"><table><tr><th>檢查什麼</th><th>你的結果</th><th>準則</th><th>判定</th></tr><tr><td>第 2 步：檢查其他四句話</td><td>你判斷了 4 句，答對 ${r} 句</td><td>4 句都答對</td><td>${g(r===4,'全對',`答錯 ${4-r} 句`)}</td></tr><tr><td>第 3 步：有沒有打開來源來檢查</td><td>${d?'你會自己打開來源':'你沒有打開來源'}</td><td>要自己打開來源</td><td>${g(d,'做到了','還沒做到')}</td></tr><tr><td>第 4 步：處理傳單的三句話</td><td>${n?`有 ${n} 句合適`:'都還不合適'}</td><td>3 句都合適</td><td>${g(n===3,'全部合適',`有 ${3-n} 句要再改`)}</td></tr></table></div>${n<3?'<p>想改變傳單的決定嗎？可以回去改，再送出一次。</p><p><button data-do="redo">修改傳單的決定</button></p>':''}<p><b>第 3 步的方法，可以再想一想：</b>${TIP[S.m]}</p><p class="sub" style="margin:0">旅館的資料、四個方法的結果和判定準則，都是本工具的教學設計，不是研究結果。</p></div>
+<div class="card"><h2>四個方法，各有什麼研究</h2><div class="scroll"><table><tr><th>方法</th><th>研究發現</th></tr>
+<tr><td>請 AI 附上來源，有附來源就直接用那句話</td><td>AI 答錯時，附上來源，照著錯的答案回答的比例從 78.2% 降到 68.2%。有幫助，但是還是很多（Kim 等人, 2025）。</td></tr>
+<tr><td>再問 AI 一次：「你確定嗎？」</td><td>Walters 與 Wilder（2023）整理以前的報告指出：請 ChatGPT 檢查自己寫的內容時，它常常堅持錯的說法。<span class="sub">這是他們引用別人的報告，不是他們自己測試的。</span></td></tr>
+<tr><td>請 AI 把理由寫得更詳細</td><td>AI 答錯時，如果附上詳細的解釋，有 82.8% 的作答照著錯的答案；沒有解釋時是 78.2%（Kim 等人, 2025）。<span class="sub">論文沒有單獨報告這兩個數字比較的 p 值。</span></td></tr>
+<tr><td><b>自己打開來源，一句一句看來源有沒有寫這件事</b></td><td>有打開來源的作答，答對 60.1%；沒有打開來源的作答，答對 49.2%（Kim 等人, 2025）。<span class="sub">要不要打開來源，是每個人自己決定的，所以不能證明因果。</span></td></tr></table></div>
+<p style="margin:0"><b>要注意：</b>沒有研究在旅館比較過這四個方法。所以「打開來源」是根據研究推論出來的做法。</p></div>
+<div class="story"><p><b>這一章只要記住一句話：AI 附了來源，還要把來源打開來看。</b></p><p>以後你用 AI 寫報告，可以先問自己：<b>這句話的來源是什麼？我打開這個來源看過了嗎？</b></p></div>${S.max>4?'':'<button class="main" data-do="s5a">最後一步：回覆淑芬</button>'}`}
+function p4(){return `<div class="story"><p class="role">你現在是：<b>潮聲旅館的櫃檯組長</b></p><p><b>5 月 19 日（星期三）</b>，你把檢查的方法告訴經理美玲。美玲說：「現在的 AI 都會附上來源。<b>有來源，不就可以相信了嗎？</b>」</p><p>你找到兩篇研究，剛好可以回答她。</p></div>${research()}${S.s4>1?final():''}${S.s4>2?diag():''}`}
 
-function story(){const a=S.ad,r=[];
-r.push(a[1]==='a'?'<p>美玲說：「好，那我 11 月 30 日再決定。」到了那天，她打電話給廠商，廠商說：「通知的期限是 11 月 20 日，已經自動續租 12 個月了。」一年的租金是 12 × 6,000 = <b>72,000 元</b>，想退也退不了。</p>':a[1]==='m'?'<p>美玲把 <b>11 月 20 日（星期五）</b>寫在行事曆上：「還好你有寫，沒有通知就會自動續租 12 個月。」</p>':'<p>美玲問：「不續租的話，最晚哪一天要通知？」報告裡沒有寫，你當場翻租約，回答 11 月 20 日（星期五）。</p>');
-if(a[4]==='a')r.push('<p>一位同事問：「上星期就有客人找不到人幫忙，怎麼會全部客人都喜歡？」你答不出來。</p>');
-if(a[6]!=='n')r.push('<p>美玲對「滿意度提高 35%」很有興趣，請你把那篇研究寄給她。你找了一個下午，都找不到。</p>');
-if(a[1]!=='a'&&a[4]!=='a'&&a[6]==='n')r.push('<p>同事問了幾個問題，你都能指出答案寫在哪一份資料。</p>');
-return `<div class="story"><p><b>11 月 3 日（星期二）早上，會議開始。</b></p>${r.join('')}</div>`}
-function diag(){const f=AI.filter((x,k)=>x[2]!=='y'&&S.mk[k]!=='y').length,w=AI.filter((x,k)=>x[2]==='y'&&S.mk[k]!=='y').length,ty=AI.filter((x,k)=>x[2]!=='y'&&S.mk[k]===x[2]).length;
-const bad=AI.map((x,k)=>k).filter(k=>AI[k][2]!=='y'&&(S.ad[k]==='a'||(AI[k][2]==='r'&&S.ad[k]==='m'))),lost=AI.filter((x,k)=>x[2]==='y'&&S.ad[k]==='n').length,o2=cnt(S.o2),o3=cnt({...S.o2,...S.o3}),ok=!bad.length;
-const g=b=>b?'good':'poor';
-return story()+`<div class="card"><h2>你的診斷結果</h2><div class="msg ${ok?'':'bad'}">${ok?(lost?'有錯的句子沒有照原句放進報告。不過，你也丟掉了正確的句子，請看下面的解答。':'有錯的句子沒有照原句放進報告，正確的句子也都留下來了。'):`第 ${bad.map(k=>k+1).join('、')} 句有錯，卻還是放進了報告。請對照下面的解答。`}</div>
-<div class="scroll"><table><tr><th>診斷</th><th>你的結果</th><th>準則</th><th>判定</th></tr>
-<tr><td>找到的比例</td><td>${f} ÷ ${BADN} × 100% = ${pc(f/BADN)}</td><td>100% 是全部找到，愈高愈好</td><td><span class="${g(f===BADN)}">${f===BADN?'全部找到':`漏掉 ${BADN-f} 句`}</span></td></tr>
-<tr><td>誤判的比例</td><td>${w} ÷ ${OKN} × 100% = ${pc(w/OKN)}</td><td>0% 是沒有誤判，愈低愈好</td><td><span class="${g(!w)}">${w?`冤枉了 ${w} 句`:'沒有誤判'}</span></td></tr>
-<tr><td>錯誤的種類</td><td>${BADN} 句有錯，種類選對 ${ty} 句</td><td>${BADN} 句都對為完整</td><td><span class="${g(ty===BADN)}">${ty===BADN?'完整':'有遺漏'}</span></td></tr>
-<tr><td>打開過幾種來源</td><td>第一個想法以前 ${o2} 種，查核後共 ${o3} 種</td><td>4 種都打開，才查得完 8 句</td><td><span class="${g(o3===4)}">${o3===4?'都有打開':`少了 ${4-o3} 種`}</span></td></tr>
-<tr><td>有錯的句子有沒有放進報告</td><td>${bad.length} 句</td><td>0 句。捏造的文獻不能修改，只能刪除</td><td><span class="${g(ok)}">${ok?'沒有':'有'}</span></td></tr></table></div><p class="sub">這五項診斷，以及 8 句裡放 3 句錯誤，都是本工具的教學設計。</p></div>
-<div class="card"><h2>8 句話的解答</h2><div class="scroll"><table><tr><th>AI 說</th><th>你的判斷</th><th>解答</th></tr>${AI.map((x,k)=>`<tr><td>${k+1}. ${x[1]}</td><td><span class="${g(S.mk[k]===x[2])}">${K[S.mk[k]]}</span></td><td><b>${K[x[2]]}。</b>${x[3]}</td></tr>`).join('')}</table></div>
-<p><b>三句有錯的話，都附了來源。</b>一句抄錯來源的日期，一句把來源的內容說得太大，一句的來源根本不存在。所以附了來源，還要打開來看。</p><p style="margin-bottom:0">怎麼修改：第 2 句改成「11 月 20 日（星期五）以前」；第 5 句改成「5 組留言中，3 組稱讚機器很快，2 組說沒有人幫忙」；第 7 句直接刪掉。</p></div>
-<div class="card"><h2>你的建議</h2><p>一開始：${D0[S.d0]}<br>最後：<b>${D0[S.d1]}</b></p><p style="margin:0">這個問題沒有標準答案。機器每組客人平均快 6 分鐘，但是每個月要 6,000 元，也有客人找不到人幫忙。<b>不管建議什麼，都要用查得到的資料說明理由。</b></p></div>${S.max>4?'':'<button class="main" data-do="s4">做最後一題，這次不用 AI</button>'}`}
-function p4(){return `<div class="story"><p>你查完 8 句話，小安湊過來看：「AI 都附來源了，你怎麼還一句一句查？」</p><p>你想知道，別人看到 AI 附了來源，會怎麼做？</p></div>${research()}${S.s4>2?final():''}${S.s4>3?diag():''}`}
+const AN={a:'請 AI 附上來源，但是沒有打開來源來看，所以<b>不會發現</b>末班車寫錯了',b:'再問 AI 一次，但是 AI 還是說 22:00，所以<b>不會發現</b>末班車寫錯了',c:'請 AI 寫更多理由，但是末班車的時間還是錯的，所以<b>不會發現</b>末班車寫錯了',d:'自己打開時刻表來看，所以<b>會發現</b>末班車寫錯了'};
+const Q='我原本選的方法還不夠。';
+const REF={a:Q+'以後 AI 附了來源，我會打開來源，',b:Q+'以後我不會只問 AI，我會打開時刻表，',c:Q+'以後我不會只看 AI 的理由，我會打開時刻表，',d:'以後 AI 寫好介紹，我會打開時刻表和其他資料，'};
+function p5(){const L=S.end;return `<div class="story"><p class="role">你現在是：<b>潮聲旅館的櫃檯組長</b></p><p><b>為什麼要寫給淑芬？</b>淑芬傳訊息到旅館：<b>「網頁上的話，你們放上網頁以前，有人檢查過嗎？」</b>網頁由你負責，所以由你回答她。</p><p><b>先回想一下：</b></p><ul><li><b>5 月 14 日</b>，淑芬照著網頁寫的 22:00 去等車。末班車其實是 21:00，她多花了 600 元坐計程車。</li><li>網頁是你請 AI 寫的，你沒有檢查 AI 寫的話，就把介紹放上網頁了。</li><li><b>5 月 17 日</b>，你檢查了五句話，發現有 3 句有問題，已經把這 3 句改好了。</li><li><b>5 月 18 日</b>，你決定以後這樣檢查：${mn[S.m]}</li><li>照這個方法，你會${AN[S.m]}。</li><li>經理美玲同意，把 600 元退還給淑芬。</li></ul><p>今天是 <b>5 月 21 日（星期五）</b>，請你回覆她。</p></div>
+<div class="card"><h2>回覆淑芬：「放上網頁以前，有人檢查過嗎？」</h2>${todo('不要用 AI。用自己的話，寫 3 到 5 句話，告訴淑芬三件事：')}<ol style="margin:0 0 12px;padding-left:28px"><li>這次哪裡做錯了，末班車到底是幾點</li><li>600 元怎麼處理</li><li>以後放上網頁以前，你會怎麼檢查</li></ol>${S.m==='d'?'':'<p>看完研究以後，如果你想換檢查的方法，可以直接寫新的方法。</p>'}<label for="w5"><b>淑芬你好：</b></label>${ta('w5',S.w5,L,'這次……',6)}${L?LOCK:err+'<button class="main" data-do="s5">寫好了</button>'}</div>
+${L?`<div class="card"><h2>檢查你寫的話</h2><p>再讀一次，做到的就打勾。可以勾很多個。</p>${CK.map((t,i)=>`<label class="opt"><input type="checkbox" id="ck_${i}" data-ck="${i}" ${S.ck[i]?'checked':''}><span>${t}</span></label>`).join('')}<details style="margin-top:14px"><summary>看一個參考的寫法</summary><div><p>淑芬你好：對不起，這次放上網頁以前，沒有人檢查過。介紹是我請 AI 寫的，我沒有檢查 AI 寫的話，是我的錯。最後一班接駁車是晚上 21:00，網頁已經改好了。你多花的 600 元，我們會退還給你。${REF[S.m]}一句一句檢查 AI 寫的話，沒有問題才放上網頁。</p><p class="sub">這不是標準答案。檢查項目和參考寫法是本工具的教學設計。</p></div></details></div>
+<div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre id="rec">${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:''}`}
+function md(){return ['# 第2章 查核 AI 的答案','','## 第 1 步 如果你是淑芬',`送出時間：${S.t.s1||''}`,`感受：${SAY[S.q1]}`,`想說的話：${S.w0}`,'','## 第 2 步 檢查 AI 寫的話',...P.slice(1).map((p,j)=>{const i=j+1;return `- ${p[0]} → ${K[S.k[i]]}（${S.k[i]===p[3]?'正確':'解答是'+K[p[3]]}）`}),`打開了 ${opened()} 句的來源`,'','## 第 3 步 選一個檢查的方法',`決定：${mn[S.m]}（3 句有問題的話，找到 ${got(S.m)} 句）`,`理由：${S.w1}`,'','## 第 4 步 看研究，檢查傳單',`猜測：${GUESS[S.guess]}`,...F.map((p,i)=>`- ${p[0]} → ${SA[S.f[i]]}（${fok(i)?'合適':'比較合適的是'+SA[p[3]]}）`),`修改或刪掉：${S.w2}`,'','## 第 5 步 不用 AI，回覆淑芬',`送出時間：${S.t.s5||''}`,S.w5,'自我檢查：',...CK.map((t,i)=>`- [${S.ck[i]?'x':' '}] ${t}`)].join('\n')}
 
-const A5={f:['100','找到的比例是多少？'],w:['25','誤判的比例是多少？']};
-const T5={f:K.f,r:K.r,o:K.o};
-function p5(){const L=S.end;return `<div class="story"><p>一個月後，在隔壁民宿工作的志豪請 AI 寫了 12 句介紹。後來確認，其中 <b>4 句有錯，8 句正確</b>。</p><p>志豪標了 6 句有錯：4 句真的有錯，2 句其實正確。他把 6 句全部刪掉，對你說：「<b>有錯的我全部找到了，所以我查得很完美。</b>」</p></div>
-<div class="card"><h2>你會怎麼回答志豪？</h2>${todo('不要用 AI，自己算出兩個比例，再回答問題。這一題送出後才會核對。')}${Object.entries(A5).map(([k,[a,t]])=>`<p><label for="c_${k}">${t}</label><br><input type="text" inputmode="decimal" autocomplete="off" id="c_${k}" value="${esc(S.c5[k])}" ${L?'readonly':''} style="width:100px"> % ${L?(Number(num(S.c5[k]))===+a?'<span class="good">正確</span>':`<span class="poor">答案是 ${a}%</span>`):''}</p>`).join('')}<fieldset><legend>AI 寫的其中一句是：「上星期六有 2 位客人說早餐好吃，所以全部客人都滿意我們的早餐。」2 位客人真的這樣說過。這是哪一種錯誤？</legend>${opts('t5',T5,S.t5,L)}</fieldset><label for="w5"><b>用 2 到 3 句話回答志豪，並告訴他，下次刪掉一句話以前應該先做什麼</b></label>${ta('w5',S.w5,L)}${L?'':err+'<button class="main" data-do="s5">送出</button>'}</div>
-${L?`<div class="card"><h2>對照看看</h2><div class="eq"><b>找到的比例 =</b>${F(E(4,'找到的錯誤句數'),E(4,'全部錯誤句數'))}× 100% = ${E('100%','找到的比例')}</div><div class="eq"><b>誤判的比例 =</b>${F(E(2,'誤判的句數'),E(8,'全部正確句數'))}× 100% = ${E('25%','誤判的比例')}</div><p>志豪確實找到全部的錯誤，但是也刪掉了 2 句正確的話，所以不算完美。刪掉以前，應該先打開來源對照。</p><p>早餐那一句是<b>推論過度</b>。${S.t5==='o'?'<span class="good">你判斷對了。</span>':'<span class="poor">再想一次：2 位客人能不能代表全部客人？</span>'}2 位客人說的話是真的，但是不能代表全部客人。</p><p style="margin:0">有時候，漏掉錯誤的後果很嚴重，例如消防或過敏的資訊。這時寧可多查幾句，也不要漏掉。你可以和同學討論，還有哪些情況也是這樣。</p></div>
-<div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:''}`}
-function md(){const f=AI.filter((x,k)=>x[2]!=='y'&&S.mk[k]!=='y').length,w=AI.filter((x,k)=>x[2]==='y'&&S.mk[k]!=='y').length;return ['# 第2章 查核 AI 的答案','','## 第 1 步 自己先想',`送出時間：${S.t.s1||''}`,`要先弄清楚的事：${S.w0}`,`一開始的想法：${D0[S.d0]}`,'','## 第 2 步 看 AI 的答案',`第一個想法：${USE[S.use]}`,`覺得有錯的句數：${S.n0}`,`打開的來源：${cnt(S.o2)} 種`,'','## 第 3 步 查核每一句',...AI.map((x,k)=>`- 第 ${k+1} 句：${K[S.mk[k]]}（${S.mk[k]===x[2]?'正確':'不正確，解答是'+K[x[2]]}）${S.mk[k]!=='y'?'；我看到：'+(S.ev[k]||''):''}`),`找到的比例：${pc(f/BADN)}；誤判的比例：${pc(w/OKN)}`,'','## 第 4 步 最後決定',`猜測：${GUESS[S.guess]}`,...AI.map((x,k)=>`- 第 ${k+1} 句：${AD[S.ad[k]].split('：')[0]}`),`理由：${S.w2}`,`會議上的建議：${D0[S.d1]}`,'','## 第 5 步 不用 AI',`送出時間：${S.t.s5||''}`,`找到的比例：${S.c5.f}%；誤判的比例：${S.c5.w}%`,`錯誤的種類：${K[S.t5]}`,`回答：${S.w5}`].join('\n')}
-
-const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>旅館、人物、機器的數字和留言都是假設的，和研究無關。</li><li>8 句裡有 3 句有錯，三種錯誤各一句。「Hollis 與 Brandt（2023）」是虛構的；Meuter 等人（2000）是真的論文。</li><li>「打開來源」是頁面內的資料，不會連到外面。頁面會記下學生打開過幾種來源，第 4 步再和研究對照。</li><li>8 句的解答，在做完最後決定後才顯示。計算題則是填完馬上核對；第 5 步要自己算。</li><li>第 1、4 步的「要不要續租」沒有標準答案，不列入診斷。</li><li>會議的結果會依學生採納的句子改變。</li></ul></div></details>`;
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>沿用舊版的潮聲旅館。舊版的 8 句查核、兩個比例和計算題都拿掉了。</li><li>旅館、人物、日期、600 元和所有資料都是假設的。「Hollis 與 Brandt（2023）」和《旅遊月報》是虛構的。</li><li>第 1 句當作示範，因為學生在第 1 步已經知道答案，只需要判斷其他四句。</li><li>四個方法裡，「自己打開來源」比較合適，但是還會漏掉推論過度。第 4 步的傳單，就是練習補上這一點。</li><li>「再問 AI 一次」找到 1 句，這個結果是假設的，表示 AI 有時會改對。</li><li>第 4 步的猜題，改成猜次數，因為猜「變多還是變少」太容易。</li><li>傳單第 3 句，文章是真的，但是沒有寫那件事。這是捏造的文獻的另一種情況。</li><li>頁面會記下學生在第 2 步打開幾句來源，第 4 步再和研究對照。</li><li>退還 600 元是為了讓回覆能回應淑芬的損失，不是研究的建議。</li></ul></div></details>`;
 function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
 $('app').innerHTML=[p1,p2,p3,p4,p5][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p>${ta('note',notes[S.step],false,'例如：故事太長、這個說法看不懂',3)}<div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
 if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
@@ -184,40 +161,37 @@ const next=n=>{S.max=Math.max(S.max,n);S.step=n;draw(true)};
 const to=sel=>{draw();[...document.querySelectorAll('main h2')].find(x=>x.textContent.startsWith(sel))?.scrollIntoView({block:'start'})};
 const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
 const DO={
-s1(){if(!S.w0.trim())return say('請寫下你要先弄清楚的事。');if(!S.d0)return say('請選一個目前的想法。');S.t.s1=now();S.show={};next(2)},
-s2(){if(!S.use)return say('請選你會怎麼用這份答案。');if(!/^[0-8]$/.test(half(S.n0)))return say('請填 0 到 8 的整數。');S.show={};next(3)},
-s3(){const m=AI.findIndex((x,k)=>!S.mk[k]);if(m>=0)return say(`第 ${m+1} 句還沒有選判斷。`);const e=AI.findIndex((x,k)=>S.mk[k]!=='y'&&!(S.ev[k]||'').trim());if(e>=0)return say(`第 ${e+1} 句標了有錯，請寫出你在來源看到什麼。`);S.lock3=true;to('怎麼知道')},
-s32(){next(4)},
-guess(){if(!S.guess)return say('先猜一個答案。');S.s4=2;to('附上來源')},
-s42(){S.s4=3;to('最後決定')},
-s43(){const m=AI.findIndex((x,k)=>!S.ad[k]);if(m>=0)return say(`第 ${m+1} 句還沒有選處理方式。`);if(Object.values(S.ad).some(v=>v!=='a')&&!S.w2.trim())return say('請寫出修改或不採納的理由。');if(!S.d1)return say('請選你在會議上的建議。');S.s4=4;draw();[...document.querySelectorAll('.story')].pop().scrollIntoView({block:'start'})},
-s4(){next(5)},
-s5(){if(['f','w'].some(k=>num(S.c5[k])===''))return say('兩個比例都要填。');if(!S.t5)return say('請選錯誤的種類。');if(!S.w5.trim())return say('請寫下你的回答。');S.end=true;S.t.s5=now();to('對照看看')},
+s1(){if(!S.q1)return say('請先選一個感受。');if(!S.w0.trim())return say('請寫一句話。');S.t.s1=now();next(2)},
+s2(){const m=P.findIndex((p,i)=>i&&!S.k[i]);if(m>=0)return say(`第 ${m+1} 句還沒有判斷。`);S.s2=2;to('換你檢查')},
+s3(){next(3)},
+s4(){if(!S.w1.trim())return say('請寫下理由。');next(4)},
+guess(){if(!S.guess)return say('先猜一個答案。');S.s4=2;to('附了來源')},
+fin(){const m=F.findIndex((p,i)=>!S.f[i]);if(m>=0)return say(`第 ${m+1} 句還沒有選處理方法。`);if(F.some((p,i)=>S.f[i]!=='y')&&!S.w2.trim())return say('請寫出你要怎麼修改，或為什麼刪掉。');S.s4=3;to('你的結果')},
+redo(){S.s4=2;to('傳單的三句話')},
+s5a(){next(5)},
+s5(){if(!S.w5.trim())return say('請寫下你要告訴淑芬的話。');S.end=true;S.t.s5=now();to('檢查你寫的話')},
 cpmd(){clip(md(),'cpm')},
 copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
-$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.do)DO[b.dataset.do]();else if(b.dataset.src){const k=b.dataset.src;if(S.show[k])delete S.show[k];else{S.show[k]=1;(S.step===2?S.o2:S.o3)[AI[k][0]]=1}draw()}});
-const paint=(k,wait)=>{const el=$('q_'+k),h=$('h_'+k),t=num(S.q[k]),r=right(k),show=t!==''&&(r||!wait||t.length>=String(Q[k][0]).length);el.className=show?(r?'ok':'no'):'';h.className='h'+(r?' g':'');h.textContent=show?(r?'正確':HINT[k]):''};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]();else if(b?.dataset.src){const d=b.dataset.src;S.show[d]=!S.show[d];if(d[0]!=='p'||S.s2<2)S.o[d]=1;draw()}});
 $('app').addEventListener('input',e=>{const t=e.target,i=t.id;
-if(t.dataset.q){const k=t.dataset.q,was=all(k[0]);S.q[k]=t.value;paint(k,true);const l=$('left');if(l)l.textContent=`還剩 ${ks(l.dataset.p).filter(x=>!right(x)).length} 格`;if(all(k[0])!==was)draw()}
-else if(i==='note')notes[S.step]=t.value;
-else if(['w0','n0','w2','w5'].includes(i))S[i]=t.value;
-else if(/^ev\d$/.test(i))S.ev[i[2]]=t.value;
-else if(/^ad\d$/.test(i))S.ad[i[2]]=t.value;
-else if(i.startsWith('c_'))S.c5[i.slice(2)]=t.value;
-else if(t.type==='radio'){if(/^m\d$/.test(t.name)){S.mk[t.name[1]]=t.value;draw()}else S[t.name]=t.value}
+if(i==='note')notes[S.step]=t.value;
+else if(['w0','w1','w2','w5'].includes(i))S[i]=t.value;
+else if(t.dataset.ck){S.ck[t.dataset.ck]=t.checked;$('rec').textContent=md()}
+else if(t.type==='radio'){if(/^[kf]\d$/.test(t.name))S[t.name[0]][t.name[1]]=t.value;else S[t.name]=t.value;if(t.name==='m')draw()}
 save()});
-$('app').addEventListener('focusout',e=>{const k=e.target.dataset?.q;if(k&&e.target.isConnected)paint(k,false)});
 $('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
 $('reset').onclick=()=>{S=blank();draw(true)};
-$('go').onclick=()=>{const z=$('who').value==='z',k=+$('jump').value,fill=p=>ks(p).forEach(q=>S.q[q]=String(Q[q][0]));S=blank();S.w0='客人省下多少時間\n每個月租金多少\n不續租要在哪一天以前通知';S.d0='u';S.t.s1=now();S.max=Math.min(5,Math.floor(k));S.step=S.max;
-if(k>=3){S.use=z?'a':'b';S.n0=z?'0':'2';if(!z)S.o2={a:1}}
-if(k>=4){S.lock3=true;fill('ab');AI.forEach((x,i)=>S.mk[i]=z?'y':x[2]);if(!z){S.o3={a:1,b:1,c:1,d:1};S.ev={1:'租約寫 11 月 20 日以前',4:'只有 3 組稱讚，2 組抱怨，35 組沒有留言',6:'圖書館查詢結果是 0 筆'}}}
-if(k>4){S.guess=z?'u':'d';S.s4=3;fill('de')}
-if(k>4.3){AI.forEach((x,i)=>S.ad[i]=z||x[2]==='y'?'a':x[2]==='r'?'n':'m');S.w2=z?'':'第 2 句改成 11 月 20 日（星期五）以前。第 5 句改成 3 組稱讚、2 組抱怨。第 7 句查不到這篇文獻，所以刪掉。';S.d1=z?'y':'u';S.s4=4}
-if(k>5){S.c5={f:'100',w:'25'};S.t5='o';S.w5='你找到了全部的錯誤，但是也刪掉 2 句正確的話，誤判的比例是 25%。下次刪掉以前，先打開來源對照。';S.end=true}
-if(k===4.3)to('最後決定');else if(k===4.4)to('你的診斷結果');else draw(true)};
+$('go').onclick=()=>{const z=$('who').value==='z',k=+$('jump').value;S=blank();S.q1=z?'o':'w';S.w0=z?'下次寫清楚就好。':'我照著網頁等車，你們放上去以前應該先看過。';S.t.s1=now();S.max=S.step=Math.min(5,Math.floor(k));
+if(k>=3){P.forEach((p,i)=>{S.k[i]=z&&i>1?'y':p[3];if(!z)S.o['p'+i]=1});S.s2=2}
+if(k===3)S.m=z?'a':'d';
+if(k>=4){S.m=z?'a':'d';S.w1=z?'有附來源就很可靠，也比較快。':'我選這個方法，因為可以找到寫錯的時間和查不到的研究。它沒有找到海景房那一句，因為留言真的有寫。'}
+if(k>4){S.guess=z?'a':'c';S.s4=2}
+if(k>4.3){F.forEach((p,i)=>S.f[i]=z?'y':p[3]);S.w2=z?'':'第 2 句，我會改成「有一家人留言說，遊戲室很好玩」。第 3 句，我會刪掉，因為文章沒有寫這件事。';S.s4=3}
+if(k>5){S.w5='這次沒有人看過，是我沒有檢查。最後一班接駁車是 21:00，網頁已經改好了。600 元我們會退還給你。以後放上網頁以前，我會打開時刻表，一句一句看過。';S.end=true;S.t.s5=now()}
+if(k===4.3)to('傳單的三句話');else if(k===4.4)to('你的結果');else draw(true)};
+
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
-const start=d=>{try{d=d?.S?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+const start=d=>{try{d=d?.S?.v===4?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===4){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
 h?.ready?h.ready(start):start(h?.data);
 }
 </script>
