@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第6章 國際化與多元共融預覽</title>
+<meta name="claude:search" content="管理學工具箱第6章「國際化與多元共融」的操作預覽。學生先當火鍋店的工讀生阿玲，店長只看國籍就不請她發言；再當店長，只看資料卡猜五位員工想怎麼說出意見、選一個做法、看各國差別的研究、替三件事選要先問的問題，最後寫自己企劃書的「目標」。淺色卡片版面，分五個步驟，也可以看範例答案。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+header,main,.tool>div{max-width:980px;margin:auto;padding-inline:20px}
+h1{font-size:30px;line-height:1.3;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 8px}h3{font-size:18px;margin:14px 0 6px}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:24px}
+.sub{color:var(--sub);font-size:15px}a{color:var(--s);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 16px}
+button:hover{border-color:var(--sub)}button.main{background:var(--s);border-color:var(--s);color:var(--on);font-weight:600}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input[type=text],select,textarea{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px;max-width:100%}textarea{width:100%;display:block;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--bg)}
+.err{color:var(--p);font-weight:600}.err:empty{display:none}
+.tool{background:var(--pbg);padding-block:12px;font-size:15px}.tool button,.tool select{font-size:15px}
+header{padding-top:26px}
+nav{display:flex;gap:4px;margin:16px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;font-weight:600;color:var(--sub)}
+nav button[aria-current]{color:var(--ink);border-color:var(--s)}
+.story{font-size:18px;border-radius:12px;background:var(--sbg);color:var(--sink);padding:18px 22px;margin-bottom:18px}.story p:last-child{margin:0}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}.docs .card{margin:0}
+.num{font-size:26px!important;width:120px;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 8px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:6px 0;cursor:pointer;min-height:44px}.opt:has(input:checked){border-color:var(--s);background:var(--sbg);color:var(--sink)}.opt input{width:18px;height:18px;accent-color:var(--s);flex:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{padding:0;font-weight:600;margin-bottom:4px}
+.chk{border-top:1px solid var(--line);padding-top:16px}.say{font-size:20px;margin:4px 0;color:var(--p);font-weight:600}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:20px;margin:10px 0 16px}
+.q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;font-weight:700}.q small{font-size:14px;font-weight:400;color:var(--sub)}
+.q input{width:84px;text-align:center;font-weight:700}.q input.ok{border:2px solid var(--s);background:var(--sbg);color:var(--sink)}.q input.no{border:2px solid var(--p);background:var(--pbg)}.q .h{font-size:14px;font-weight:600;color:var(--p);max-width:150px;text-align:center}.q .h.g{color:var(--s)}
+.fr{display:inline-flex;flex-direction:column}.fr>span{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 8px}.fr>span+span{border-top:2px solid var(--ink)}
+.msg{background:var(--sbg);color:var(--sink);border-radius:10px;padding:14px 18px;font-size:19px;margin-bottom:14px}.msg.bad{background:var(--pbg);color:var(--ink)}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{cursor:pointer;padding:8px 12px;min-height:44px;font-weight:600;color:var(--s)}details>div{padding:0 14px 8px}
+.good{color:var(--s);font-weight:600}.poor{color:var(--p);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px;font:15px/1.7 inherit;max-height:420px;overflow:auto}
+.seg button[aria-pressed=true]{background:var(--s);color:var(--on);border-color:var(--s)}
+.note{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px}
+@media(max-width:600px){body{font-size:16px}h1{font-size:25px}table{font-size:14px}td,th{padding:6px}.card{padding:15px}.eq{font-size:17px}.q input{width:66px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.src{font-size:15px;color:var(--s);border-color:var(--s)}.src[aria-expanded=true]{background:var(--sbg);color:var(--sink)}
+.paper{border:1px dashed var(--sub);border-radius:8px;background:var(--bg);padding:12px 16px;margin:10px 0}.paper p:last-child{margin:0}
+.ai{border-top:1px solid var(--line);padding:14px 0}.ai>p{font-size:19px;margin:0 0 8px}
+.pick select{width:100%}
+@media(max-width:600px){.scroll td:last-child,.scroll th:last-child{min-width:4.8em}}
+.quote{font-size:17px!important;background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px!important}
+.nw{white-space:nowrap}
+.role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
+.scroll td .sub{line-height:1.5;display:inline-block}
+</style>
+</head>
+<body>
+<div class="tool"><div class="bar">
+<b>預覽工具（正式網頁不會有）</b>
+<label>用 <select id="who"><option value="z">只看國籍的選法</option><option value="j">比較合適的選法</option></select></label>
+<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3" selected>第 3 步：選做法</option><option value="4">第 4 步：研究怎麼說</option><option value="4.3">第 4 步：先問什麼</option><option value="4.4">第 4 步：結果</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
+<button id="go">跳過去</button><button id="reset">從頭開始</button>
+</div></div>
+<header><h1>第6章 多元共融：知道他是哪一國人，就夠了嗎？</h1><p class="sub">阿玲有一個好點子，店長為什麼沒有聽到？</p><nav id="nav" aria-label="步驟"></nav></header>
+<main id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FEEL={a:'生氣：他還沒有問我，就說我不想說話',s:'難過：我好像不是店裡的人',o:'還好：反正我可以少說一點話'};
+const WAY={o:'開會時，當場說',w:'先想好，寫下來再給店長',p:'私下告訴店長',r:'先看到寫好的重點，再說意見'};
+// 五位員工：名字、哪裡來、年齡、工作多久、想用的方法、自己說的話
+const P=[
+['阿玲','越南',20,'5 個月','o','我喜歡當場說。我高中是班長，常常在大家面前說話。'],
+['阿雄','越南',28,'3 年','w','我的中文沒有問題。但是我想先想清楚，再寫下來給你。'],
+['小梅','越南',22,'2 個星期','r','大家說中文說得太快，我聽不懂。先給我看越南文的重點，我就可以說意見。'],
+['佳怡','台灣',19,'1 年','p','在大家面前說話，我會很緊張。我想私下告訴你。'],
+['國華','台灣',52,'4 年','r','開會時，可以先把重點寫在白板上嗎？我看得到，就可以說意見。']];
+const PN=P.map(p=>p[0]);
+// 四個做法：名稱、怎麼做、每個人 [說得出意見嗎, 原因]、小結
+const M={
+a:['照國籍安排：越南的同事用寫的，台灣的同事當場說','店長照演講的說法，替兩國的同事各選一種方法。',[[0,'他想當場說，卻只能用寫的'],[1,'剛好可以用寫的'],[0,'還是不知道大家在討論什麼'],[0,'要在大家面前說，她很緊張'],[0,'聽不清楚重點']],'只有阿雄剛好猜對。同樣從越南來，三位想用的方法都不一樣。'],
+b:['全部都一樣：每個人都當場說','店長說：「我對大家都一樣，這樣最公平。」',[[1,'可以當場說'],[0,'還沒有想清楚，就輪到他了'],[0,'還是不知道大家在討論什麼'],[0,'要在大家面前說，她很緊張'],[0,'聽不清楚重點']],'方法都一樣，但是只有阿玲用得順手。另外四位還是說不出意見。'],
+c:['去上兩小時的「認識越南文化」課，再照課程教的做','老師建議：開會前，先把重點翻譯成越南文。店長照做，其他都不變，還是當場說。',[[1,'可以當場說'],[0,'還沒有想清楚，就輪到他了'],[1,'看得懂越南文的重點了'],[0,'要在大家面前說，她很緊張'],[0,'白板上沒有寫中文的重點，還是聽不清楚']],'小梅看得懂了，所以上課有幫助。但是課程教的是「越南人大概怎麼樣」，沒有告訴店長，阿雄、佳怡和國華各自需要什麼。'],
+d:['一個一個問：「你想用什麼方法說出意見？」','店長用中文問每一位同事，再照他們的回答安排。',[[1,'可以當場說'],[1,'可以先寫下來'],[0,'店長用中文問，她沒有聽懂，只點點頭'],[1,'可以私下告訴店長'],[1,'店長先把重點寫在白板上']],'四位說得出意見了。國華沒有說為什麼想看白板，店長也沒有追問。但是小梅聽不懂問題，所以還要先翻譯，再問她。']};
+const mn=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,m[0]])),got=k=>M[k][2].filter(x=>x[0]).length;
+const GUESS={a:'大約 80 分',b:'大約 50 分',c:'大約 20 分'};
+// 第二次決定：三件事，先問哪一個問題：事情、背景、三個問題、答案、說明
+const TH={
+x:['員工聚餐','11 月 22 日（星期一）店休，大家要一起吃飯，你要訂餐廳。',{a:'問阿玲：「越南人都喜歡吃什麼？」',b:'問每一位：「你有沒有不能吃，或不想吃的東西？」',c:'問沒有點牛肉的人：「你為什麼不吃牛肉？」'},'b','第一個問題，是請阿玲替所有越南人回答。第三個問題在追問原因，可能是對方不想說的事。'],
+y:['過年排班','過年那五天，店裡要有人上班，你要排班表。',{a:'問每一位：「那五天，你哪幾天可以上班？」',b:'問阿雄：「越南的同事過年都要回家，對不對？」',c:'問不能上班的人：「你家裡有什麼事？」'},'a','第二個問題，是先猜好答案，再請阿雄替別人回答。第三個問題在追問家裡的事。'],
+z:['AI 點餐機','店裡要用新的 AI 點餐機，每一位都要學會。',{a:'問國華：「你年紀比較大，會不會學不會？」',b:'問大家：「說明書是中文的，沒有問題吧？」',c:'問每一位：「你用過類似的機器嗎？你想看哪一種語言的說明？」'},'c','第一個問題，是看年齡猜的。第二個問題聽起來沒有選擇，小梅看不懂，也不好意思說。']};
+const TK=Object.keys(TH),fo=k=>S.f[k]===TH[k][3],hit=()=>TK.filter(fo).length;
+const NAMES=['如果你是阿玲','猜五位員工想怎麼說','選一個做法','看研究，決定先問什麼','寫大家怎麼一起參加'];
+const blank=()=>({v:1,step:1,max:1,q1:'',w0:'',k:{},s2:1,m:'',w1:'',s4:1,n:{},guess:'',f:{},pt:'',from:'',c:{goal:'',kind:''},end:false,t:{}});
+let S=blank(),notes={};
+const KEY='mgmt-ch6-preview-1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}};
+const now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>';
+const todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(name,obj,val,lock)=>`<div class="opts">${Object.entries(obj).map(([k,t])=>`<label class="opt"><input type="radio" name="${name}" id="${name}_${k}" value="${k}" ${val===k?'checked':''} ${lock?'disabled':''}><span>${t}</span></label>`).join('')}</div>`;
+const ta=(id,val,lock,ph='',rows=3)=>`<textarea id="${id}" rows="${rows}" ${lock?'readonly':''} placeholder="${ph}">${esc(val)}</textarea>`;
+const LOCK='<p class="sub">已經送出，不能修改。</p>';
+const g=(b,y,x)=>`<span class="nw ${b?'good':'poor'}">${b?y:x}</span>`;
+const right=()=>P.filter((p,i)=>S.k[i]===p[4]).length;
+const BK='Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i>. OpenStax. <a href="https://openstax.org/details/books/principles-management">https://openstax.org/details/books/principles-management</a>';
+const card=p=>`<b>${p[0]}</b>：從${p[1]==='台灣'?'小在台灣長大':'越南來'}，${p[2]} 歲，在店裡工作 ${p[3]}`;
+
+function p1(){const L=S.max>1;return `<div class="card"><h2>這一頁要做什麼？</h2><p>做完以後，你的企劃書的<b>「目標」</b>會多出一兩句話：<b>不同的人來了以後，要調整什麼，大家才能一起參加</b>。</p><ol style="margin:0;padding-left:28px"><li>先看一家火鍋店，店長只看國籍，漏掉了什麼。</li><li>學會問對問題，不用猜的。</li><li>替自己想做的事，找出一個會讓人不方便的地方，問了再調整。</li></ol></div>
+<div class="story"><p class="role">你現在是：<b>工讀生阿玲</b></p><p>你 20 歲，從越南來台灣念大學。你在一家火鍋店打工，已經做了 5 個月。</p><p>最近星期六晚上，客人都要排隊 40 分鐘。你想到一個點子：<b>客人排隊的時候，就先請他們點餐</b>，一坐下來就可以上菜。</p><p><b>2027 年 11 月 1 日（星期一）</b>開會，店長問大家怎麼縮短排隊的時間。你正要舉手，店長說：</p><p><b>「我上星期去聽演講，老師說越南員工比較安靜，不喜歡在開會時說話。越南的同事聽就好，不用發言。」</b></p><p>他只請台灣的同事說。沒有人想到好方法，會就開完了。</p></div>
+<div class="card"><h2>你現在有什麼感受？</h2>${todo('把自己當成阿玲，選一個最接近的感受，再寫一句話。')}${opts('q1',FEEL,S.q1,L)}<label for="w0" style="display:block;margin-top:10px"><b>你想對店長說什麼？</b></label>${ta('w0',S.w0,L,'我想說……',2)}${L?LOCK:err+'<button class="main" data-do="s1">送出</button>'}</div>`}
+
+function p2(){const L=S.s2>1,r=right();return `<div class="story"><p class="role">你現在是：<b>火鍋店的店長</b></p><p>現在換一個角色，你不是阿玲了。你是店長，<b>店裡怎麼開會，由你決定</b>。你沒有惡意，還特地去聽演講，想多了解越南的同事。</p><p><b>11 月 2 日（星期二）</b>，你發現星期六排隊的問題還是沒有解決。你想：是不是有人有點子，卻沒有說出來？</p></div>
+<div class="card"><h2>先看一個例子：買生日禮物</h2><p>你要送禮物給一位 20 歲的女生。店員說：「20 歲的女生都喜歡粉紅色。」你買了粉紅色的包包，她卻說：「我都用黑色的。」</p><p style="margin:0">店員只知道她幾歲，<b>不知道她喜歡什麼</b>。你看員工的資料卡時，也只看得到國籍和年齡。</p></div>
+<div class="card"><h2>只看資料卡，猜得準嗎？</h2>${todo('下面是五位員工的資料卡。猜一猜，每一位最想用什麼方法說出意見。每一位只選一個答案。')}<p class="sub">資料卡上的資料不多，用猜的就好。送出以後，就會看到他們自己怎麼說。</p>${P.map((p,i)=>`<div class="ai"><p class="quote">${card(p)}</p>${opts('k'+i,WAY,S.k[i],L)}${L?`<p style="font-size:17px;margin:6px 0 0"><span class="${S.k[i]===p[4]?'good':'poor'}">${S.k[i]===p[4]?'猜對了。':`猜錯了，他想要「${WAY[p[4]]}」。`}</span>${p[0]}說：「${p[5]}」</p>`:''}</div>`).join('')}${L?`<p class="msg">五位員工，你猜對了 <b>${r} 位</b>。${r>3?'這次猜得不錯，但是下一次不一定。':'只看資料卡，很難猜得準。'}</p><ul><li>阿玲、阿雄和小梅都從越南來，<b>三位想用的方法都不一樣</b>。</li><li>小梅和國華，一位從越南來，一位在台灣長大，<b>想用的方法卻一樣</b>。</li></ul><p>假設同一個文化裡的人，想法和做法都一樣，就是<b>文化刻板印象</b>（cultural stereotyping）（Bright 等人, 2019）。<span class="sub">就是還沒有認識這個人，就先替他貼上標籤。</span></p><h3>為什麼資料卡不夠用？</h3><p>人和人不一樣的地方，就是<b>多元</b>（diversity）。有些看得到，有些看不到（Bright 等人, 2019）：</p><div class="scroll"><table><tr><th>哪一種不同</th><th>火鍋店的例子</th><th>店長可以怎麼做</th></tr><tr><td><b>表層多元</b><br><span class="sub">一眼就看得到</span></td><td>國華 52 歲，佳怡 19 歲</td><td>不要只看外表，就猜他需要什麼。</td></tr><tr><td><b>深層多元</b><br><span class="sub">相處以後才知道</span></td><td>阿雄想先想清楚，再說意見</td><td>問他，也多聽他說。</td></tr><tr><td><b>隱藏多元</b><br><span class="sub">可以選擇要不要告訴別人</span></td><td>國華想看白板，但是沒有說為什麼</td><td>照他說的做，不要追問原因，也不要猜。</td></tr></table></div><details><summary>看出處</summary><div><p class="sub">${BK}</p><p class="sub">火鍋店的例子和店長可以怎麼做，是本工具的教學設計。</p></div></details>${S.max>2?'':'<button class="main" data-do="s3">下一步：選一個做法</button>'}`:err+'<button class="main" data-do="s2">送出，看他們怎麼說</button>'}</div>`}
+
+const res=k=>`<div aria-live="polite"><h3>結果：5 位員工，有 ${got(k)} 位說得出意見</h3><p><b>怎麼做：</b>${M[k][1]}</p><div class="scroll"><table><tr><th>員工</th><th>想用的方法</th><th>這個做法，讓他說得出意見嗎？</th></tr>${P.map((p,i)=>{const r=M[k][2][i];return `<tr><td><b>${p[0]}</b><br><span class="sub">${p[1]}</span></td><td>${WAY[p[4]]}</td><td><span class="${r[0]?'good':'poor'}">${r[0]?'○ 說得出來':'✕ 說不出來'}</span><br><span class="sub">${r[1]}</span></td></tr>`}).join('')}</table></div><p>${M[k][3]}</p></div>`;
+function p3(){const L=S.max>3;return `<div class="story"><p class="role">你現在是：<b>火鍋店的店長</b></p><p>下一次開會是 <b>11 月 8 日（星期一）</b>。你想讓五位員工都說得出意見。</p><p>店裡有越南的同事，也有台灣的同事，這是多元。但是，<b>人都來了，不等於每個人都參加得到</b>。</p></div>
+<div class="card"><h2>你要怎麼做？</h2><p><b>共融</b>（inclusion）是指：員工<b>被組織接納，並且受到公平對待</b>的程度（Bright 等人, 2019）。<span class="sub">就是不只讓他進來，還要讓他說得上話。</span></p>${todo('只能選 1 個做法。按一個，馬上看到結果；不滿意，可以換另一個再看。')}<p class="msg">好的做法，要讓員工<b>用自己方便的方法說出意見</b>。看看五位裡，有幾位做得到。</p>${opts('m',mn,S.m,L)}${S.m?`${res(S.m)}<label for="w1"><b>你為什麼選這個做法？</b></label>${ta('w1',S.w1,L,'我選這個做法，因為有幾位員工說得出意見……。它還是沒有幫到……，因為……')}${L?LOCK:err+'<button class="main" data-do="s4">送出決定，去看研究</button>'}`:'<p class="sub">選了以後，下面會出現結果。</p>'}</div>`}
+
+// 填空：兩國平均差幾分、同一國的人差幾分
+const SC=[90,40,50,30,70];
+const NQ={a:[10,'兩國的平均差幾分','用 60 減 50'],b:[50,'同樣從越南來，最高和最低差幾分','用阿玲的 90 減阿雄的 40']};
+const nv=k=>{const t=String(S.n[k]??'').trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));return t===''?null:+t},nok=k=>nv(k)===NQ[k][0],calc=()=>nok('a')&&nok('b');
+const box=k=>`<span class="q"><input type="text" inputmode="numeric" id="n_${k}" value="${esc(S.n[k])}" ${calc()?'readonly':''} class="${nv(k)===null?'':nok(k)?'ok':'no'}" aria-label="${NQ[k][1]}"><small>分</small><span class="h ${nok(k)?'g':''}" id="h_${k}">${nv(k)===null?'':nok(k)?'對了':NQ[k][2]}</span></span>`;
+const VB=[['權力距離','能不能接受主管的權力比較大',20.8],['個人主義','重視自己，還是重視團體',16.6],['陽剛傾向','重視競爭和成就，還是重視關係和照顧',18.5],['不確定性規避','遇到不清楚的事，會不會不安',18.9]];
+function research(){const sh=S.s4>1,c=calc()||sh;return `<div class="card"><h2>先算一算：哪一個差得比較多？</h2><p>你請五位員工打分數：「我喜歡在開會時當場說。」0 分是很不喜歡，100 分是很喜歡。</p><div class="scroll"><table><tr><th>從哪裡來</th><th>每個人的分數</th><th>平均</th></tr><tr><td><b>越南</b></td><td>阿玲 90、阿雄 40、小梅 50</td><td>60</td></tr><tr><td><b>台灣</b></td><td>佳怡 30、國華 70</td><td>50</td></tr></table></div>${todo('填兩個數字，比一比哪一個差得比較多。')}<div class="eq"><span>兩國的平均：60 − 50 =</span>${box('a')}</div><div class="eq"><span>越南的三位，最高減最低：90 − 40 =</span>${box('b')}</div>${c?'<p class="msg">兩國的平均只差 <b>10 分</b>，同樣從越南來的人卻差了 <b>50 分</b>。知道他從哪一國來，還是不知道他喜歡怎麼說。</p>':'<p class="sub">兩格都填對了，下面會出現研究。</p>'}<p class="sub" style="margin:0">分數是假設的。這家店只有五個人，不能代表越南人或台灣人。</p></div>
+${c?`<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>別的地方也是這樣嗎？研究人員整理了 <b>558 篇研究</b>，看各國的人在工作上重視什麼，例如能不能接受主管的權力比較大、重視自己還是重視團體。</p><p>人和人重視的事不一樣。假如把<b>全部的差別當成 100 分</b>，可以分成兩部分：<b>不同國家之間</b>的差別，和<b>同一個國家裡面</b>的差別。</p><fieldset><legend>猜猜看：100 分裡，不同國家之間的差別大約占幾分？（選一個）</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>`:''}
+${sh?`<div class="card"><h2>大部分的差別，在同一個國家裡面</h2>${S.guess==='c'?'<p class="good">你猜對了。</p>':`<p class="poor">你猜的是「${GUESS[S.guess]}」。</p>`}<div class="scroll"><table><tr><th>差別在哪裡</th><th>100 分裡，大約占幾分</th></tr><tr><td>不同國家之間</td><td>大約 <b>20 分</b></td></tr><tr><td>同一個國家裡面</td><td>大約 <b>80 分</b></td></tr></table></div><p>國家不是完全沒有關係，但是<b>只知道國籍，猜不準一個人重視什麼</b>。所以，聽演講學到的「越南員工比較安靜」，只能當成<b>要去問的問題</b>，不能當成答案。</p>
+<h3>那麼，全部都一樣對待就好嗎？</h3><p>另一篇研究請美國一家大型醫療機構的員工填問卷，比較 17 個部門。白人同事的想法，和少數族群同事對工作投不投入有關係：</p><div class="scroll"><table><tr><th>部門裡的白人同事愈覺得……</th><th>少數族群的同事</th></tr><tr><td>應該看重大家不同的地方</td><td><span class="good">對工作愈投入</span></td></tr><tr><td>應該少談大家不同的地方，請少數族群配合多數人</td><td><span class="poor">對工作愈不投入</span></td></tr></table></div><p><b>那又如何？</b>給管理者一個判斷的標準：<b>不要用國籍替他決定，也不要假裝大家都一樣。問他本人需要什麼。</b></p>
+<details><summary>想多了解這兩個研究</summary><div>
+<h3>第一個研究：各國的差別占多少？</h3><div class="scroll"><table><tr><th>在工作上重視的事</th><th>不同國家之間</th><th>同一個國家裡面</th></tr>${VB.map(v=>`<tr><td><b>${v[0]}</b><br><span class="sub">${v[1]}</span></td><td>${v[2]}%</td><td>${(100-v[2]).toFixed(1)}%</td></tr>`).join('')}</table></div><p>研究用了 32 個國家和地區的資料。職業有時候比國家更能分出差別：以權力距離來看，不同職業之間的差別占 50.1%，不同國家之間只占 20.8%。</p>
+<h3>第二個研究：數字是多少？</h3><div class="scroll"><table><tr><th>白人同事的想法，和少數族群同事的工作投入</th><th>結果</th><th>準則</th><th>判定</th></tr><tr><td>看重不同的地方</td><td>β = .57，p = .017</td><td>p &lt; .10</td><td>有明顯的正向關係</td></tr><tr><td>少談不同的地方</td><td>β = −.54，p = .025</td><td>p &lt; .10</td><td>有明顯的反向關係</td></tr></table></div><p>一共有 4,915 位員工填問卷，分析的是其中寫了族群的 3,758 位。</p>
+<h3>這兩個研究沒有告訴我們的事：</h3><ul><li>第一個研究比較的是「重視什麼」，<b>不包括語言、飲食和習俗</b>。作者說，看這些事的時候，國家可能還是很好的分法。小梅需要越南文，就是一個例子。</li><li>第一個研究用的是每篇研究的平均分數，不是每個人的分數。</li><li>第二個研究只看到「有關係」，<b>不能證明</b>是白人同事的想法造成的。它研究的是美國的族群，不是台灣的外籍員工。</li><li>兩個研究都沒有比較過「一個一個問」的效果。這個做法是推論出來的。</li></ul><p class="sub">Taras, V., Steel, P., &amp; Kirkman, B. L. (2016). Does country equate with culture? Beyond geography in the search for cultural boundaries. <i>Management International Review, 56</i>(4), 455–487. <a href="https://doi.org/10.1007/s11575-016-0283-x">https://doi.org/10.1007/s11575-016-0283-x</a></p><p class="sub">Plaut, V. C., Thomas, K. M., &amp; Goren, M. J. (2009). Is multiculturalism or color blindness better for minorities? <i>Psychological Science, 20</i>(4), 444–446. <a href="https://doi.org/10.1111/j.1467-9280.2009.02318.x">https://doi.org/10.1111/j.1467-9280.2009.02318.x</a></p></div></details></div>`:''}`}
+function final(){const L=S.s4>2;return `<div class="card"><h2>三件事，要先問哪一個問題？</h2><p>老闆聽完，說：「好，以後都先問。接下來還有三件事，你要怎麼問？」</p><p>問得不好，和用猜的一樣。好的問題，<b>兩件事都要做到</b>：</p><p class="msg">1. 問他本人，不請他替一群人回答，也不先猜好答案；2. 問他需要什麼，不追問他不想說的原因。</p>${todo('下面有三件事。每一件，選出最合適的問題。每一件只選一個。')}${TK.map((k,i)=>`<div class="ai"><p><b>第 ${i+1} 件：${TH[k][0]}</b></p><p class="quote">${TH[k][1]}</p><fieldset><legend>你要先問哪一個問題？</legend>${opts('f_'+k,TH[k][2],S.f[k],L)}</fieldset></div>`).join('')}${L?LOCK:err+'<button class="main" data-do="fin">送出，看結果</button>'}</div>`}
+const TIP={a:'照國籍安排，就是用國籍替他決定。可以把「越南員工比較安靜」改成一個問題：「你開會時想怎麼說？」',b:'大家都用同一個方法，看起來公平，但是只有習慣這個方法的人用得順手。可以多準備幾種方法，讓大家自己選。',c:'上課可以知道要準備什麼，例如翻譯。但是上完課，還是要問每一位同事。',d:'這個做法幫到最多人。還要加上一件事：先把問題翻譯成對方看得懂的語言，再問。'};
+function diag(){const r=right(),h=hit(),n=got(S.m);return `<div class="card"><h2>你的結果</h2><p class="msg${h===3?'':' bad'}">三件事裡，${h?`你有 <b>${h} 件</b>問對了問題`:'都還可以問得更好'}。</p><div class="scroll"><table><tr><th>哪一件事</th><th>你選的問題</th><th>判定</th><th>比較合適的問題和理由</th></tr>${TK.map(k=>`<tr><td><b>${TH[k][0]}</b></td><td>${TH[k][2][S.f[k]]}</td><td>${g(fo(k),'合適','再想一想')}</td><td><b>${TH[k][2][TH[k][3]]}</b><br>${TH[k][4]}</td></tr>`).join('')}</table></div>
+<h3>用 AI 點餐機以前，還要先問這四件事</h3><ol><li>大家以前用過類似的機器嗎？</li><li>說明的語言和例子，每一位都看得懂嗎？</li><li>試用的時候，有沒有不同背景的員工參加？</li><li>有問題的時候，可以找誰？</li></ol>
+<div class="scroll"><table><tr><th>檢查什麼</th><th>你的結果</th><th>準則</th><th>判定</th></tr><tr><td>第 2 步：只看資料卡猜五位員工</td><td>猜對 ${r} 位</td><td colspan="2">這一題不判對錯，只是讓你看到用猜的有多準</td></tr><tr><td>第 3 步：你的做法，讓幾位說得出意見</td><td>5 位裡有 ${n} 位</td><td>至少 4 位</td><td>${g(n>3,'合適','還可以再改')}</td></tr><tr><td>第 4 步：替三件事選問題</td><td>${h?`有 ${h} 件合適`:'都還不合適'}</td><td>3 件都合適</td><td>${g(h===3,'全部合適',`有 ${3-h} 件要再改`)}</td></tr></table></div><p><b>第 3 步的做法，可以再想一想：</b>${TIP[S.m]}</p><p class="sub" style="margin:0">好問題的兩個標準、四件要先問的事、做法的結果和判定準則，都是本工具的教學設計，不是研究結果。</p></div>
+<div class="story"><p><b>11 月 5 日（星期五）</b>，你請人把問題翻譯成越南文，一個一個問過五位員工。你也回覆阿玲：</p><p>「阿玲你好：對不起，上次開會我沒有問你，就說你不想說話，這是我不對。以後開會，你可以當場說，也可以用別的方法說。11 月 8 日開會時，請你說說你的點子，我很想聽。」</p><p><b>11 月 8 日（星期一）</b>，阿玲說出她的點子。大家決定：這個星期六，先請排隊的客人點餐，試試看能不能縮短等待的時間。</p></div>
+<div class="card"><h2>四個做法，各有什麼研究</h2><div class="scroll"><table><tr><th>做法</th><th>研究發現</th></tr><tr><td>照國籍安排</td><td>人在工作上重視的事，差別大約 80% 在同一個國家裡面，只有大約 20% 在不同國家之間（Taras 等人, 2016）。</td></tr><tr><td>全部都一樣</td><td>部門裡的白人同事愈覺得應該少談不同的地方，少數族群的同事對工作愈不投入（Plaut 等人, 2009）。</td></tr><tr><td>上兩小時的文化課</td><td>只聽講座，花的錢比較少，但是比較難學會在真實的情況裡怎麼做。要練習、要和對方互動的訓練，學得比較多，也比較貴（Bright 等人, 2019）。</td></tr><tr><td>一個一個問</td><td>這兩篇研究沒有測試過。先把聽來的說法當成問題，再問本人，最後修正自己的想法，是推論出來的做法。</td></tr></table></div><p class="sub" style="margin:0">完整出處在「想多了解這兩個研究」和第 2 步的「看出處」。</p></div>
+<div class="story"><p><b>這一章只要記住一句話：知道他從哪裡來，還不知道他需要什麼，要問他本人。</b></p><p>以後遇到不同背景的人，先問自己：<b>這是他告訴我的，還是我猜的？</b></p></div>${S.max>4?'':'<button class="main" data-do="s5a">最後一步：寫「大家怎麼一起參加」</button>'}`}
+function p4(){return `<div class="story"><p class="role">你現在是：<b>火鍋店的店長</b></p><p><b>11 月 4 日（星期四）</b>，你把做法告訴老闆。老闆說：「每個人都要問，太麻煩了吧？<b>知道他是哪一國人，不就夠了嗎？</b>」</p></div>${research()}${S.s4>1?final():''}${S.s4>2?diag():''}`}
+
+// 第 5 步：學生自己的「大家怎麼一起參加」
+const KD={l:'語言或文字：聽不懂、看不懂',e:'經驗：第一次來，不知道要做什麼',b:'身體：看不清楚、聽不清楚、走路不方便',f:'吃的東西：有些東西不能吃，或不想吃',s:'個性：不習慣在很多人面前說話或表演'};
+const KE={
+l:['例如：聽不懂主持人說中文的同學','例如：3 位國際學生，問他們「看表演時，需要什麼幫忙？」','例如：希望節目單有英文，也有圖片','例如：節目單加上英文和圖片，放在門口，想拿的人都可以拿'],
+e:['例如：第一次看熱舞表演的同學','例如：4 位沒有看過的同學，問他們「想先知道什麼？」','例如：想先知道每一支舞在跳什麼','例如：每一支舞開始以前，用一句話介紹，也寫在節目單上'],
+b:['例如：坐在後面，看不清楚舞台的同學','例如：2 位坐在最後一排的同學，問他們「怎麼坐比較方便？」','例如：希望可以先選座位','例如：報名表多一格「需要坐在前面嗎？」，每個人都可以填'],
+f:['例如：有東西不能吃的同學','例如：5 位要來慶功的社員，問他們「有沒有不能吃的東西？」','例如：希望點心寫清楚裡面有什麼','例如：每一種點心都貼上成分，也準備兩種口味'],
+s:['例如：不敢上台，但是想幫忙的社員','例如：4 位沒有報名上台的社員，問他們「你想做什麼？」','例如：想幫忙，但是不想站在大家面前','例如：工作表多列燈光、拍照和報到，讓大家自己選']};
+const V=x=>String(x||'').trim();
+// 前面幾章寫過的內容，存在同一個瀏覽器裡；學生還沒有填，才帶過來
+const old=n=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)).sort().reverse().map(k=>JSON.parse(localStorage.getItem(k))?.S).find(x=>V(x?.pt))}catch(e){}};
+const pull=()=>{const c=S.c;if(S.end||S.from||V(S.pt)||V(c.goal))return;const o=[5,4,3,2,1].map(old);S.pt=V(o.find(x=>x)?.pt);c.goal=V(o[0]?.c?.f);S.from=S.pt&&c.goal?'all':S.pt?'some':''};
+const FROM={all:'下面兩格是你在前面幾章寫過的，已經幫你帶過來。想改可以直接改。',some:'你想做的事，已經從前面幾章帶過來。第二格還是空白的，請直接寫。','':'這裡找不到你在前面幾章寫過的內容。如果你有存起來，可以貼上；沒有的話，直接在下面寫就好。'};
+const plan=()=>{const c=S.c;return [`企劃書：${S.pt}`,`目標：${V(c.goal)}`,`大家怎麼一起參加：${V(c.f)}`,`可能不方便的地方：${KD[c.kind]||''}`,`哪一種人會不方便：${V(c.who)}`,`問了誰、怎麼問：${V(c.how)}`,`他們說需要什麼：${V(c.need)}`,`怎麼調整：${V(c.fix)}`].join('\n')};
+const inp=(id,ph)=>`<input type="text" id="${id}" style="width:100%;margin:4px 0 12px" value="${esc(id==='pt'?S.pt:S.c[id.slice(2)])}" placeholder="${ph}">`;
+const lab=(id,t)=>`<label for="${id}"><b>${t}</b></label>`;
+const verdict=()=>{const c=S.c;if(!c.a||!c.b)return '<p class="sub">兩個問題都回答以後，下面會告訴你接著要做什麼。</p>';
+if(c.a==='n')return '<p class="msg bad" aria-live="polite"><b>還不能寫進企劃書。</b>看背景猜的，就像店長說「越南員工比較安靜」。請先去問他本人，再回來填。這一頁會記住你已經寫的內容。</p>';
+if(c.b==='n')return '<p class="msg bad" aria-live="polite"><b>要再改一次。</b>只把他一個人挑出來，他可能會不好意思。請改成大家都可以用，或讓每個人自己選的做法，再回答第 2 題。</p>';
+return `<p class="msg" aria-live="polite"><b>可以寫進企劃書。</b>請把它寫成一兩句話。</p>${lab('c_f','寫成「目標」（要寫出誰，也要寫出你要讓他做到什麼）')}${ta('c_f',c.f||'',false,'例如：讓聽不懂中文的同學，也看得懂每一支舞在說什麼。節目單會有英文和圖片',2)}`};
+function p5(){pull();const c=S.c,k=c.kind,e=KE[k];return `<div class="story"><p class="role">你現在是：<b>你自己</b></p><p>火鍋店的故事結束了，現在輪到你。店長讓越南的同事來開會，卻沒有讓他們說話。</p><p>你想做的事也一樣。<b>不同的人來了以後，每個人都參加得到嗎？</b></p></div>
+${S.end?`<div class="card"><h2>你的「目標」</h2><div class="paper"><p style="font-size:19px"><b>企劃書：${esc(S.pt)}</b></p><p><b>目標：</b>${esc(c.goal)}</p><p><b>大家怎麼一起參加：</b>${esc(c.f)}</p><p class="sub" style="margin:0"><b>誰會不方便：</b>${esc(c.who)}<br><b>問了誰、怎麼問：</b>${esc(c.how)}<br><b>他們說需要什麼：</b>${esc(c.need)}<br><b>怎麼調整：</b>${esc(c.fix)}</p></div><p><button class="main" data-do="cpplan">複製「目標」</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p><b>要注意：</b>你問的是幾個人，不能說「這一種人都這樣」。活動當天，還是要讓大家可以說出自己需要什麼。</p><p><b>請把它存起來。</b>到了第8章，會整理成一頁完整的企劃書。</p><p class="sub" style="margin:0">兩個問題和判定的方式，是本工具的教學設計，不是研究結果。</p></div>
+<div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre id="rec">${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`
+:`<div class="card"><h2>先看一個例子：熱舞社成果展</h2><p>有幾位國際學生要來看熱舞社的成果展。社長原本想：「外國人應該都喜歡台灣小吃，我們準備小吃就好。」</p><div class="scroll"><table><tr><th>原本猜的</th><td>準備台灣小吃。</td></tr><tr><th>問了 3 位國際學生</th><td>他們說：「主持人說中文說得很快，我們聽不懂在介紹什麼。」</td></tr><tr><th>怎麼調整</th><td>節目單加上英文和圖片，放在門口，想拿的人都可以拿。</td></tr><tr><th>寫成</th><td><span class="good">讓聽不懂中文的同學，也看得懂每一支舞在說什麼。</span></td></tr></table></div><p style="margin:0">節目單放在門口，<b>大家都可以拿</b>，不用請國際學生站出來。中文好，但是第一次看表演的同學，也用得到。<span class="sub">這個例子是假設的。</span></p></div>
+<div class="card"><h2>你想做的事</h2>${todo('看一看，或寫下這兩格。')}<p class="msg">${FROM[S.from]}</p>${lab('pt','你想做什麼事？')}${inp('pt','例如：熱舞社成果展')}${lab('c_goal','你想讓誰得到什麼？')}${ta('c_goal',c.goal,false,'例如：讓晚上要打工、想看卻來不了的同學，中午也看得到成果展',2)}</div>
+<div class="card"><h2>來了以後，哪裡會不方便？</h2>${todo('想像一個人從走進來，到活動結束。選一個最可能讓人不方便的地方。')}<fieldset><legend>最可能不方便的是哪一種？（選一個）</legend>${opts('kind',KD,k)}</fieldset>${e?`${lab('c_who','哪一種人會不方便？（不要寫名字）')}${inp('c_who',e[0])}`:'<p class="sub" style="margin:0">選了以後，下面會告訴你接著要寫什麼。</p>'}</div>
+${e?`<div class="card"><h2>去問他本人，再調整</h2>${todo('去問了以後，把結果填進來。問他需要什麼，不要追問原因。今天還沒有時間去問，可以先停在這裡，之後用同一個瀏覽器回來填。')}${lab('c_how','你問了幾個人？怎麼問？')}${inp('c_how',e[1])}${lab('c_need','他們說需要什麼？')}${inp('c_need',e[2])}${lab('c_fix','你要怎麼調整？')}${inp('c_fix',e[3])}</div>
+<div class="card"><h2>檢查你的調整</h2>${todo('回答兩個問題，看看能不能寫進企劃書。')}<fieldset><legend>1. 他需要什麼，你是怎麼知道的？（選一個）</legend>${opts('ca',{y:'問他本人的',n:'看他的背景猜的'},c.a)}</fieldset><fieldset><legend>2. 這個調整，誰可以用？（選一個）</legend>${opts('cb',{y:'大家都可以用，或每個人自己選',n:'只把他一個人挑出來'},c.b)}</fieldset>${verdict()}${err}<button class="main" data-do="s5">寫好了</button></div>`:''}`}`}
+function md(){return ['# 第6章 國際化與多元共融','','## 第 1 步 如果你是阿玲',`送出時間：${S.t.s1||''}`,`感受：${FEEL[S.q1]}`,`想對店長說的話：${S.w0}`,'','## 第 2 步 猜五位員工想怎麼說',...P.map((p,i)=>`- ${p[0]}：猜「${WAY[S.k[i]]}」（${S.k[i]===p[4]?'猜對了':'他想要「'+WAY[p[4]]+'」'}）`),'','## 第 3 步 選一個做法',`決定：${mn[S.m]}（5 位員工，${S.m?got(S.m):0} 位說得出意見）`,`理由：${S.w1}`,'','## 第 4 步 看研究，決定先問什麼',`猜測：${GUESS[S.guess]}`,...TK.map(k=>`- ${TH[k][0]}：${TH[k][2][S.f[k]]}（${fo(k)?'合適':'比較合適的是'+TH[k][2][TH[k][3]]}）`),'','## 第 5 步 寫大家怎麼一起參加',`送出時間：${S.t.s5||''}`,plan()].join('\n')}
+
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>火鍋店、五位員工、日期、分數和「越南員工比較安靜」這句話都是假設的。演講的說法是故意寫成刻板印象，不是事實。</li><li>三位越南員工想用的方法都不同，小梅和國華卻一樣，用來對照「差別大多在同一個國家裡面」。</li><li>第 2 步用猜的，不判對錯，目的是讓學生看到只看資料卡猜不準。</li><li>國華沒有說為什麼想看白板，店長也沒有追問，這是隱藏多元的例子。</li><li>「一個一個問」還是漏掉小梅，因為她聽不懂問題，要先翻譯。</li><li>國際策略、進入國外市場的方式、GLOBE 架構和 17 國的 AI 信任調查沒有放，因為和這一章的那句話比較遠。</li><li>兩篇論文的數字都已和全文核對。論文的 p 值沒有重新計算。</li><li>第 5 步的五種不方便，是本工具的教學設計。</li><li>前面幾章寫過的內容會自動帶過來，要用同一個瀏覽器。按「跳過去」看第 5 步時，用範例代替。</li><li>「下載紀錄」和「讀回紀錄」這兩個按鈕，等第3章用手機試過，再加到這一章。</li></ul></div></details>`;
+function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
+$('app').innerHTML=[p1,p2,p3,p4,p5][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p>${ta('note',notes[S.step],false,'例如：故事太長、這個說法看不懂',3)}<div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
+const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
+const next=n=>{S.max=Math.max(S.max,n);S.step=n;draw(true)};
+const to=sel=>{draw();[...document.querySelectorAll('main h2')].find(x=>x.textContent.startsWith(sel))?.scrollIntoView({block:'start'})};
+const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const DO={
+s1(){if(!S.q1)return say('請先選一個感受。');if(!S.w0.trim())return say('請寫一句話。');S.t.s1=now();next(2)},
+s2(){const m=P.findIndex((p,i)=>!S.k[i]);if(m>=0)return say(`${P[m][0]}還沒有猜。`);S.s2=2;to('只看資料卡')},
+s3(){next(3)},
+s4(){if(!S.w1.trim())return say('請寫下理由。');next(4)},
+guess(){if(!S.guess)return say('先猜一個答案。');S.s4=2;to('大部分的差別')},
+fin(){const m=TK.findIndex(k=>!S.f[k]);if(m>=0)return say(`第 ${m+1} 件還沒有選。`);S.s4=3;to('你的結果')},
+s5a(){next(5)},
+s5(){const c=S.c;if(!V(S.pt))return say('請寫下你想做什麼事。');const m=[['goal','你想讓誰得到什麼'],['who','哪一種人會不方便'],['how','你問了幾個人，怎麼問'],['need','他們說需要什麼'],['fix','你要怎麼調整']].find(x=>!V(c[x[0]]));if(m)return say(`還沒有寫「${m[1]}」。`);if(!c.a||!c.b)return say('還有問題沒有回答。');if(c.a==='n')return say('這是猜的。請先去問他本人，再回來填。');if(c.b==='n')return say('請再改一次做法，再回答第 2 題。');if(!V(c.f))return say('請寫成一兩句話。');S.end=true;S.t.s5=now();to('你的「目標」')},
+edit(){S.end=false;to('你想做的事')},
+cpplan(){clip(plan(),'cpp')},
+cpmd(){clip(md(),'cpm')},
+copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+$('app').addEventListener('input',e=>{const t=e.target,i=t.id;
+if(i==='note')notes[S.step]=t.value;
+else if(['w0','w1','pt'].includes(i))S[i]=t.value;
+else if(i==='n_a'||i==='n_b'){const k=i[2];S.n[k]=t.value;if(calc())draw();else{t.className=nv(k)===null?'':nok(k)?'ok':'no';$('h_'+k).textContent=nv(k)===null?'':nok(k)?'對了':NQ[k][2];$('h_'+k).className='h'+(nok(k)?' g':'')}}
+else if(i.startsWith('c_'))S.c[i.slice(2)]=t.value;
+else if(['kind','ca','cb'].includes(t.name)){S.c[t.name==='kind'?'kind':t.name[1]]=t.value;draw()}
+else if(t.type==='radio'){if(/^k\d$/.test(t.name))S.k[t.name[1]]=t.value;else if(t.name.startsWith('f_'))S.f[t.name[2]]=t.value;else S[t.name]=t.value;if(t.name==='m')draw()}
+save()});
+$('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
+$('reset').onclick=()=>{S=blank();draw(true)};
+$('go').onclick=()=>{const z=$('who').value==='z',k=+$('jump').value;S=blank();S.q1=z?'o':'a';S.w0='你還沒有問我，怎麼知道我不想說話？我有一個點子。';S.t.s1=now();S.max=S.step=Math.min(5,Math.floor(k));
+if(k>=3){P.forEach((p,i)=>S.k[i]=z?(p[1]==='越南'?'w':'o'):[p[4],'p','r','p','o'][i]);S.s2=2}
+if(k===3)S.m=z?'a':'d';
+if(k>=4){S.m=z?'a':'d';S.w1=z?'老師說越南員工比較安靜，用寫的比較好。':'有 4 位員工說得出意見。它還是沒有幫到小梅，因為她聽不懂中文的問題。'}
+if(k>4)S.n={a:'10',b:'50'};
+if(k>4){S.guess=z?'a':'c';S.s4=2}
+if(k>4.3){S.f=z?{x:'a',y:'b',z:'b'}:{x:'b',y:'a',z:'c'};S.s4=3}
+if(k>=5){S.pt='熱舞社成果展';S.from='all';S.c.goal='讓晚上要打工、想看卻來不了的同學，中午也看得到成果展。'}
+if(k>5){Object.assign(S.c,{kind:'l',who:'聽不懂主持人說中文的同學',how:'問了 3 位國際學生：「看表演時，需要什麼幫忙？」',need:'主持人說中文說得很快，希望節目單有英文，也有圖片。',fix:'節目單加上英文和圖片，放在門口，想拿的人都可以拿。',a:'y',b:'y',f:'讓聽不懂中文的同學，也看得懂每一支舞在說什麼。節目單會有英文和圖片。'});S.end=true;S.t.s5=now()}
+if(k===4.3)to('三件事');else if(k===4.4)to('你的結果');else draw(true)};
+
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
+const start=d=>{try{d=d?.S?.v===1?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
