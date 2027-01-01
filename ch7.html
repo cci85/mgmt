@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第7章 決策預覽</title>
-<meta name="claude:search" content="管理學工具箱第7章「決策」的操作預覽。學生先當班被減少的書店工讀生佳宜；再當店長，把五個人說的話分成以前和以後、選一個決定要不要停的方法、看承諾升高的研究、決定三件事要繼續還是停，最後替自己的企劃書寫「備案」：發生什麼情況就停止，改成怎麼做。淺色卡片版面，分五個步驟，也可以看範例答案。">
+<meta name="claude:search" content="管理學工具箱第7章「決策」的操作預覽。學生當書店店長，先選一個方案，再處理四件事：哪些事要想很久、怎麼開會才聽得到問題、賠錢的霜淇淋要不要停、AI 的建議要不要聽，最後再選一次，並替自己的活動寫「備案」。幾乎都是選擇題，按了馬上看到結果。淺色卡片版面，分六個步驟。">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -54,173 +54,202 @@ details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{c
 .nw{white-space:nowrap}
 .role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
 .scroll td .sub{line-height:1.5;display:inline-block}
-</style>
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}figure{margin:0}.pics svg{border-radius:10px;width:100%;display:block}figcaption{font-size:16px;margin-top:4px}
+.split{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;margin-bottom:8px}.grid{width:100%;max-width:320px}
+.opt .sub{display:inline-block;line-height:1.5}.opt:has(input:checked) .sub{color:inherit}.opts{align-items:stretch}.opt{height:calc(100% - 12px)}.ai .msg,.card .msg{font-size:17px}
+@media(max-width:600px){.split{grid-template-columns:1fr}.pics{gap:8px}figcaption{font-size:14px}}
+.org{width:100%;max-width:420px}.split .scroll{margin:0}@media(min-width:800px){.split:has(.org){grid-template-columns:400px 1fr}}
+.nums{display:flex;flex-wrap:wrap;gap:0 24px}.nums label{display:block;margin-bottom:12px}.nums input{display:block;margin-top:4px;width:220px}input[type=number],input[type=date]{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px}</style>
 </head>
 <body>
-<div class="tool"><div class="bar">
-<b>預覽工具（正式網頁不會有）</b>
-<label>用 <select id="who"><option value="z">捨不得停的選法</option><option value="j">比較合適的選法</option></select></label>
-<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3" selected>第 3 步：選決定的方法</option><option value="4">第 4 步：研究怎麼說</option><option value="4.3">第 4 步：決定三件事</option><option value="4.4">第 4 步：結果</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
-<button id="go">跳過去</button><button id="reset">從頭開始</button>
-</div></div>
-<header><h1>第7章 決策：已經花了很多錢，就要繼續嗎？</h1><p class="sub">書店的霜淇淋機每個月都賠錢，為什麼是佳宜的班變少？</p><nav id="nav" aria-label="步驟"></nav></header>
+<div class="tool"><div class="bar"><b>預覽工具（正式網頁不會有）</b><label>直接看 <select id="jump"><option value="1">第 1 步</option><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步</option><option value="5">第 5 步</option><option value="6">第 6 步</option><option value="7">全部完成</option></select></label><button id="go">跳過去</button><button id="reset">從頭開始</button></div></div>
+<header><h1>第7章 決策：早就有人看到問題，為什麼開會時都說好？</h1><p class="sub">五個人都同意買霜淇淋機。三個月以後，店長才知道早就有人看到問題。</p><nav id="nav" aria-label="步驟"></nav></header>
 <main id="app"></main>
 <script>
 {
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const SAY={a:'生氣：機器賠錢，為什麼是我的班變少',w:'擔心：以後我的班會不會愈來愈少',o:'還好：店裡賠錢，店長也很為難'};
-const K={f:'以後：接下來會賺或會賠',p:'以前：已經做了，不能改變'};
-// 五個人說的話：身分和名字、為什麼找他、他說的話、答案、說明
-const P=[
-['副店長阿德','他和你一起去買機器','霜淇淋機已經花了 9 萬元。','p','9 萬元已經付了。繼續賣或停賣，都拿不回來。'],
-['會計玉玲','她負責算店裡的錢','如果繼續賣，每個月會收到 6,000 元，但是要付 10,000 元的材料費和電費。','f','繼續賣，接下來每個月還會賠 4,000 元。停賣，就不會再賠。'],
-['店員小凱','他負責畫霜淇淋的海報','我畫海報，已經畫了兩個星期。','p','兩個星期已經過去了。繼續賣或停賣，時間都回不來。'],
-['常客宜庭','她每個星期都來店裡，也常去對面的便利商店','對面的便利商店 7 月 1 日也要開始賣霜淇淋，一支比你們便宜 10 元。','f','7 月 1 日以後，來買霜淇淋的客人可能會更少。'],
-['店長的朋友建宏','買機器以前，你問過他的意見','當初是你自己決定要買的，你還說一定會賺錢。','p','這是以前的決定。繼續賣，也不能把以前的決定變成對的。']];
-const FU=P.filter(p=>p[3]==='f').length;
-// 店裡三件賠錢的事：名稱、情況、比較合適的決定
-const T=[['霜淇淋','每個月都賠 4,000 元，沒有變好','停'],['免費的店刊','每個月印 100 本，花 3,000 元，只有 5 個人拿','停'],['星期六說故事','連續賠了 3 個月，但是報名的人從 5 人、10 人增加到 18 人；滿 20 人就不會賠','繼續']];
-// 四個方法：名稱、怎麼做、三件事的結果 [合適嗎, 決定, 會發生什麼]、小結
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V=s=>String(s??'').trim();
+// ===== 插圖 =====
+const X='#2b2320',man=(x,y,z,s,h,c,m='M-6 28 Q0 33 6 28')=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-26 84 L-24 58 Q-22 46 -10 44 L10 44 Q22 46 24 58 L26 84Z" fill="${c}"/><path d="M-6 34h12v10q-6 7 -12 0Z" fill="${s}"/><ellipse cy="19" rx="16" ry="19" fill="${s}"/><path d="M-17 17 Q-19 -4 0 -4 Q19 -4 17 17 Q13 6 0 6 Q-13 6 -17 17Z" fill="${h}"/><circle cx="-6" cy="19" r="1.9" fill="${X}"/><circle cx="6" cy="19" r="1.9" fill="${X}"/><path d="${m}" fill="none" stroke="${X}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const SK=['#f2cdae','#e9b98f','#edc4a0','#f2cdae'],HR=['#231512','#5a3524','#77706c','#8a5a2b'],CO=['#4a6fa5','#c98a2b','#a8536b','#5d7a3a'];
+const frame=(t,bg,g)=>`<svg viewBox="0 0 300 170" role="img" aria-label="${t}"><rect width="300" height="170" rx="10" fill="${bg}"/><rect y="146" width="300" height="24" fill="#0002"/>${g}</svg>`;
+const bk=(x,y,c)=>`<rect x="${x}" y="${y}" width="9" height="28" fill="${c}"/>`;
+const cone=(x,y,z=1)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-9 0h18l-9 24z" fill="#d99a4e"/><path d="M-11 1q-3 -9 5 -10q-1 -8 6 -12q5 5 3 11q9 2 8 11z" fill="#fff" stroke="#b9a58a"/></g>`;
+const bub=(x,y,w,t,c)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}">${t}</text>`;
+const PICS=`<div class="pics"><figure>${frame('2 月 22 日開會：店長說想買霜淇淋機，員工都說好','#dff1e9',man(44,48,.95,SK[1],HR[2],'#0f6e56')+cone(86,64,1)+[0,1,2].map(i=>man(140+i*60,64,.85,SK[i],HR[i],CO[i],'M-5 29 Q0 32 5 29')+bub(140+i*60,26,46,'好！','#0f6e56')).join('')+'<rect x="106" y="122" width="186" height="30" rx="4" fill="#9c6526"/>')}<figcaption><b>2 月 22 日開會</b>　大家都說好</figcaption></figure><figure>${frame('6 月 1 日：員工說出早就看到的問題','#f3ded6',['超商也賣','電費很貴','沒有人手'].map((t,i)=>man(52+i*98,58,.95,SK[i],HR[i],CO[i],'M-5 30 Q0 26 5 30')+bub(52+i*98,18,84,t,'#7d2219')).join(''))}<figcaption><b>6 月 1 日</b>　原來早就有人看到問題</figcaption></figure></div>`;
+// ===== 第 1、6 步 =====
 const M={
-a:['想一想：這筆錢還可以拿來做什麼','每個月看到賠錢，就想一想這筆錢可以拿來做什麼別的事。',[[0,'繼續','你想到 3 萬元的廣告費可以買新書，但是又告訴自己：「再等一個月，應該會變好。」'],[1,'停','你想到每個月 3,000 元可以買 10 本新書，決定不再印店刊'],[0,'停','你想到這筆錢拿去買新書，馬上會有收入，就把說故事停了']],'你開始想到別的用途，這是好事。但是最捨不得的霜淇淋，你還是停不下來。佳宜的班還是會變少。'],
-b:['自己訂一個停止的標準','開始以前，由你自己寫下什麼情況要停。',[[0,'繼續','你寫「賠 3 個月就停」。到了第 3 個月，你改成「賠 6 個月再停」'],[0,'繼續','你寫「沒有人看就停」。每個月有 5 個人拿，你覺得還不用停'],[1,'繼續','你看到報名的人變多，決定繼續']],'標準是你訂的，你也可以自己改。有的標準寫得不清楚，到時候就不知道要不要停。佳宜的班還是會變少。'],
-c:['先請懂的人照資料訂好標準，到了就停','開始以前，請會計玉玲照店裡以前的資料訂標準：「連續賠 3 個月，就停。」大家都同意照做。',[[1,'停','連續賠了 3 個月，5 月 31 日就停，不會再花 3 萬元做廣告'],[1,'停','連續賠了 3 個月，就不再印店刊'],[0,'停','也連續賠了 3 個月，所以停了。可是報名的人一直變多，再一個月可能就不會賠']],'霜淇淋會準時停，佳宜的班不會變少。但是標準只看賠了幾個月，沒有看報名的人變多，所以把說故事也停了。'],
-d:['請沒有參與的人來決定','請會計玉玲決定要不要停。當初要不要做這三件事，她都沒有參與。',[[1,'停','玉玲看到每個月賠 4,000 元，而且沒有變好，就決定停'],[0,'繼續','玉玲覺得店刊很漂亮，以後應該會有更多人拿，所以繼續印'],[1,'繼續','玉玲看到報名的人增加到 18 人，決定繼續']],'霜淇淋會停，佳宜的班不會變少。但是沒有參與的人也可能想得太好，所以店刊沒有停。']};
-const mn=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,m[0]])),got=k=>M[k][2].filter(r=>r[0]).length;
-const GUESS={a:'0 位',b:'大約 5 位',c:'大約 10 位'};
-// 第二次決定：名稱、以前、以後、答案、說明
-const A={y:'繼續',n:'停'};
-const F=[
-['二手書專櫃','做書架花了 4 萬元，不能退。','每個月會收到 5,000 元，但是要付 8,000 元。附近又開了一家二手書店。','n','繼續做，每個月會再賠 3,000 元。4 萬元的書架花了很多錢，但是不管停不停，都拿不回來。'],
-['網路訂書','做網站花了 6 萬元，還沒有做完。','再花 1 萬元就會做完。有 3 所學校已經簽約，每個月可以多賺 5,000 元。','y','再花 1 萬元，兩個月就賺回來。要繼續，是因為以後會賺錢，不是因為已經花了 6 萬元。'],
-['8 月的書展','去年 8 月辦過一次，賺了 5 萬元。','今年的場地費漲到 4 萬元，兩家最大的出版社都不來，預估只會收到 2 萬元。','n','今年再辦，預估會賠 2 萬元。去年賺的錢也是以前的事，不能保證今年會賺。']];
-const NAMES=['如果你是佳宜','聽五個人說話','選一個決定的方法','看研究，再決定三件事','寫自己的「備案」'];
-const blank=()=>({v:6,step:1,max:1,q1:'',w0:'',k:{},s2:1,m:'',w1:'',s4:1,guess:'',f:{},w2:'',pt:'',from:'',c:{goal:'',kind:''},end:false,t:{}});
+a:['以後都由你自己決定，不用開會','好處是最快。代價是你沒看到的問題，沒有人會告訴你。',['不用開會','2 件','「你又沒有問我們。」'],'決定很快。但是你買了一台賣不掉的文具展示架，也提早印了太多月曆。兩件事，都有員工早就看到問題。',0],
+b:['每件事都開會，全部的人同意才做','好處是每個人都參加。代價是很慢，大家也會為了趕快結束而說好。',['9 小時','1 件','「連買袋子都要開會？」'],'大事和小事花一樣多的時間。開到第三個小時，大家都說：「好啦，就這樣。」又沒有人說出問題。',0],
+c:['重要的事才開會。大家先寫下意見，你最後才說','好處是聽得到不同的意見。代價是大事會慢幾天，也會有爭論。',['1 小時','1 件，兩個星期就停了','「我寫的問題，真的有人討論。」'],'<b>比較合適。</b>還是會做錯決定，但是開始以前就說好了什麼情況要停，所以只賠了一點。小事照規則做，不用開會。',1],
+d:['把資料交給 AI，照它的答案做','好處是幾分鐘就有答案。代價是它不知道店裡沒有寫下來的事。',['不用開會','2 件','「AI 不知道下午只有我一個人。」'],'AI 很會整理數字。但是人手、附近的新店、客人的抱怨，都沒有寫在資料裡，也沒有人告訴它。',0]};
+const MR=['每星期開會多久','做錯的重要決定','員工說'];
+// ===== 第 2 步 =====
+const SP={
+a:['每件事都慢慢想',['3 件','袋子用完了，還在比較 8 家的價錢','還沒有開始想'],'每件事都很認真，但是時間用在小事上，真正重要的事反而沒有時間想。',0],
+b:['每件事都憑經驗，馬上決定',['12 件','都做完了','簽了影印機的約，才發現三年內不能退'],'小事這樣做沒有問題。但是影印機的合約你是第一次遇到，沒有經驗可以用。',0],
+c:['常常發生的事訂成規則，新的事慢慢想',['10 件','店員照規則做，不用問你','用三天看完合約，改簽一年'],'<b>比較合適。</b>把時間留給沒遇過的事。代價是要先花半天寫規則，規則舊了也要改。',1],
+d:['每件事都選第一個可以接受的',['12 件','都做完了','選了第一家影印機公司，每個月多付 800 元'],'買袋子可以這樣做，差不了多少。影印機要用好幾年，只看一家就決定，會多花很多錢。',0]};
+const SR=['一星期決定了幾件事','小事','大事：影印機的合約'];
+const PO={p:'常常發生，可以訂成規則',n:'以前沒遇過，要慢慢想'},PN={p:'程式化決策（programmed decisions）',n:'非程式化決策（nonprogrammed decisions）'};
+const PQ=[['袋子剩下 50 個，要不要再訂？','p','每個月都會發生。規則可以寫成：「剩下 50 個，就再訂 200 個。」'],['隔壁的店面要出租，要不要租下來開咖啡區？','n','你沒有開過咖啡區，要花很多錢，也不知道客人喜不喜歡。'],['客人拿著發票來換書，可不可以換？','p','每星期都有人問。寫成「七天內、沒有寫字就可以換」，店員就能自己決定。']];
+const SO={f:'馬上反應',r:'停下來，慢慢想'},SNM={f:'反應系統（reactive system）',r:'反思系統（reflective system）'};
+const SQ=[['書架快要倒了，旁邊有一個小朋友。','f','沒有時間比較。很緊急的時候，快的反應可以保護人。'],['廠商說：「這台機器今天買便宜 2 萬元。」你看了好心動。','r','太興奮的時候，很容易只靠感覺決定。買霜淇淋機那一天，你就是這樣。']];
+const HO={h:'照經驗變成的口訣做',s:'第一個可以接受的就選'},HN={h:'捷思（heuristics）',s:'滿意即可（satisficing）'};
+const HQ=[['「開學那一週，筆記本多準備兩成。」','h','這是以前幾次開學留下來的經驗，很快，但是不保證最準。'],['要買店裡用的掃把。第一家 120 元，可以用，就買了。','s','再比五家，可能只省 10 元，不值得花那些時間。']];
+// ===== 第 3 步 =====
+const GO={p:'主管先說了，別人不敢說不一樣的話',g:'怕破壞氣氛，所以趕快說好',l:'一個人說太多，別人沒有機會說'},GN={p:'壓抑不同的意見（suppression of dissent）',g:'群體迷思（groupthink）',l:'一個人的聲音太大'};
+const GQ=[['工讀生佳宜：「你一開始就說『一定會賣得好』。我才來兩個月，怎麼敢說超商也有賣？」','p','你是店長。你先說出答案，大家就只剩下「說好」。'],['會計玉玲：「那天大家好開心。我想到電費，可是不想潑冷水。」','g','大家感情好，也可能更不敢說出擔心的事。'],['店員小凱：「副店長阿德一直講他想賣什麼口味。輪到我的時候，會議就結束了。」','l','小凱知道下午沒有人手，但是沒有人問他。']];
+const MT={
+a:['你先說自己的想法，再問大家',['0 個','15 分鐘','大家都說好，和 2 月一樣'],'最快，但是你又先說了答案。大家猜得到你想聽什麼。',0],
+b:['舉手表決，人多的決定',['1 個','20 分鐘','3 票對 2 票，沒有問那兩個人為什麼反對'],'知道有人反對，但是不知道原因。那兩個人看到的問題，還是沒有說出來。',0],
+c:['每個人先寫下自己的意見，再一起討論',['4 個','60 分鐘','意見很多，要再開一次會才能決定'],'<b>比較合適。</b>還沒有聽到別人的想法，就先寫自己的，比較不會跟著別人說。代價是時間比較長，要 60 分鐘。',1],
+d:['指定小凱專門找問題',['3 個','45 分鐘','小凱說：「大家好像覺得我很討厭。」'],'<b>也可以考慮。</b>有人負責說出問題，別人也比較敢說。但是每次都找同一個人會很辛苦，可以輪流當。',1]};
+const TR=['說出來的問題（一共有 5 個）','開會多久','代價'];
+const CO2={p:'討論事情怎麼做比較好',r:'批評這個人'},CN={p:'程序衝突（process conflict）',r:'關係衝突（relationship conflict）'};
+const CQ=[['「晚上九點以後，平均只有 3 位客人，不用開到十點。」','p','說的是事情，也有數字。這種爭論可以幫你找到更好的做法。'],['「你就是懶，才不想上晚班。」','r','說的是人，不是事情。你可以說：「我們先看客人有幾位。」把大家帶回事情上。']];
+const WO={y:'找大家一起決定',n:'不用開會'};
+const WQ=[['書店每天要不要改成晚上十點才關門？','y','會影響每個人的班，需要知道客人、人手和電費，也還有時間。'],['水管破了，水快要流到書架。','n','沒有時間開會，先關水、搬書。'],['這個星期要訂幾個袋子？','n','照規則做就好。']];
+const GD={a:'意見一樣的組',b:'意見不同的組',c:'兩種差不多'};
+// ===== 第 4 步 =====
+const EO={e:'已經花了很多，捨不得停',c:'只看自己想看的',n:'有新的證據，可以再想一想'},EN={e:'承諾升高（escalation of commitment）',c:'確認偏誤（confirmation bias）',n:'以證據為基礎的決策（evidence-based decision-making）'};
+const EQ=[['「機器花了 9 萬元，現在停掉太可惜。」','e','9 萬元已經付了。繼續賣或停賣，都拿不回來。'],['「有兩位客人說很好吃！另外八張說太甜的留言，不用看了。」','c','你先相信它會成功，就只記得支持你的話。'],['「附近的國小想從 6 月 14 日（星期一）起，每星期訂 100 支，正在問價錢。」','n','這說的是以後會收到的錢，不是以前花掉的錢。先算一算賺不賺，再決定。<span class="sub">後來國小決定不訂了。</span>']];
+const ST={
+a:['再花 3 萬元做廣告',['39,000 元','8 月底還沒有停','廣告費也拿不回來'],'來的客人多了一點，每個月改成賠 3,000 元，但是又多花了 3 萬元。現在更捨不得停了。',0],
+b:['再等三個月看看',['12,000 元','8 月底還沒有停','佳宜的班繼續變少'],'8 月 31 日（星期二）你又說：「都等這麼久了，再等三個月吧。」沒有先說好什麼情況要停，就會一直等。',0],
+c:['請沒有參加 2 月會議的人來決定',['2,000 元','6 月 7 日（星期一）就停','要付 2,000 元，請外面的會計師看帳'],'<b>比較合適。</b>會計師當初沒有說過「一定會賣得好」，所以不會捨不得。代價是他要花時間了解你的店。',1],
+d:['先訂標準：6 月再賠超過 2,000 元就停，請玉玲來看',['4,000 元','6 月 30 日（星期三）停','多賠了一個月'],'<b>比較合適。</b>標準有數字、有日期，還請別人來看，你就不容易自己改掉。代價是要多等一個月。',1]};
+const RR=['6 月到 8 月，一共又花掉多少','什麼時候停','代價'];
+const XO={o:'提出多個選項',a:'分析選項',v:'評估結果'};
+const XQ=[['你只想到霜淇淋，沒有想過賣咖啡，或先租一台試一個月。','o','只有一個選項，就只能說「要」或「不要」。'],['買機器以前，你沒有問電費要多少，也沒有看附近誰在賣。','a','這些資料，當時都查得到。'],['3 月、4 月都賠錢，你到 6 月才第一次坐下來看帳。','v','<b>這一步最常被跳過</b>，因為大家做完一件事，就去忙下一件事。']];
+const GB={a:'0 位',b:'大約 5 位',c:'大約 10 位'};
+// ===== 第 5 步 =====
+const AI={
+a:['照 AI 的建議，馬上簽約開店',['新店每個月賠 2 萬元','沒有','1 天'],'AI 不知道同一條路上，9 月會開一家很大的書店。這件事沒有寫在你給它的資料裡。',0],
+b:['不看 AI 的建議，不開店',['沒有賠錢，也沒有新的客人','沒有','不用花時間'],'沒有賠錢。但是 AI 說對了一件事：考試用書賣得最好，大學旁邊真的有很多客人。你沒有看，就不會知道。',0],
+c:['先寫下自己的判斷，再查 AI 用了哪些資料',['在大學擺攤兩個星期，賺了 6,000 元','有，知道大書店要開了','4 天'],'<b>比較合適。</b>你發現 AI 只看過本店的銷售，就去現場走一趟，看到大書店的招牌。你先擺攤試試看，沒有馬上簽三年的約。',1],
+d:['請 AI 再想一次，寫詳細一點',['新店每個月賠 2 萬元','沒有','1 天'],'答案變長了，也寫得更有道理，你就更相信它。但是它用的資料一樣，還是不知道大書店的事。',0]};
+const AR=['三個月以後','有沒有發現 AI 不知道的事','做決定花了多久'];
+const UO={a:'我自己原來的判斷是什麼？',b:'AI 用了哪些資料？',c:'這件事，AI 做得好嗎？',d:'如果 AI 錯了，誰會受到影響？誰負責？'};
+const UQ=[['AI 只看過本店去年賣了哪些書，沒有大學附近的資料。','b','資料裡沒有的事，AI 不會告訴你它不知道。'],['打開 AI 以前，你在紙上寫：「我想開，但是人手不夠。」','a','先寫下來，才不會馬上跟著 AI 的答案走。'],['新店如果關門，兩位新店員會沒有工作。簽約的人是你。','d','AI 不會賠錢，也不能向店員道歉。負責的人還是你。'],['AI 很會把銷售數字做成表。但是看店面、猜對手會怎麼做，它不一定做得好。','c','兩件事看起來都是「分析」，AI 可能一件做得很好，另一件做不好。']];
+const GA={n:'沒有用 AI 的人',y:'用 AI 的人',e:'兩種差不多'};
+// ===== 第 6 步：備案 =====
+const KD={p:'人太少',m:'錢不夠',t:'來不及準備好',w:'下雨'};
+const KT={p:['報名的人不到',' 位','報名人數','例如 20'],m:['收到的錢不到',' 元','收到多少錢','例如 8000'],t:['準備好的工作不到',' 件','準備好幾件工作','例如 4'],w:['氣象預報的降雨機率到了','%','降雨機率','例如 70']};
+const WH={a:'沒有參與這個決定的同學',b:'負責算錢的人',c:'老師或學長姐',d:'我自己'};
+const AL={a:'規模變小，只做最重要的部分',b:'改到別的日期',c:'搬到線上，或錄影給大家看',d:'和別的社團或班級一起辦',e:'取消，先通知大家'};
+const NAMES=['先選一個方案','哪些事要想很久','怎麼開會','要不要停','AI 的建議要聽嗎','再選一次，寫自己的'];
+const blank=()=>({v:7,step:1,max:1,a:{},one:{},pt:'',from:'',of:'',c:{goal:''},end:false,t:{}});
 let S=blank(),notes={};
-const KEY='mgmt-ch7-preview-3';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}};
-const now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
-const err='<p class="err" id="err" role="alert"></p>';
-const todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
-const opts=(name,obj,val,lock)=>`<div class="opts">${Object.entries(obj).map(([k,t])=>`<label class="opt"><input type="radio" name="${name}" id="${name}_${k}" value="${k}" ${val===k?'checked':''} ${lock?'disabled':''}><span>${t}</span></label>`).join('')}</div>`;
-const ta=(id,val,lock,ph='',rows=3)=>`<textarea id="${id}" rows="${rows}" ${lock?'readonly':''} placeholder="${ph}">${esc(val)}</textarea>`;
-const LOCK='<p class="sub">已經送出，不能修改。</p>';
-const right=()=>P.filter((p,i)=>S.k[i]===p[3]).length,fok=i=>S.f[i]===F[i][3],fr=()=>F.filter((p,i)=>fok(i)).length,okm=()=>S.m==='c'||S.m==='d';
-const res=k=>`<div aria-live="polite"><h3>結果：3 件事，有 ${got(k)} 件決定得合適</h3><p><b>怎麼做：</b>${M[k][1]}</p><div class="scroll"><table><tr><th>賠錢的事</th><th>用這個方法，會發生什麼</th><th>決定</th></tr>${T.map((t,i)=>{const r=M[k][2][i];return `<tr><td><b>${t[0]}</b></td><td>${r[2]}</td><td><span class="nw ${r[0]?'good':'poor'}">${r[1]}</span><br><span class="sub nw">${r[0]?'合適':'不合適'}</span></td></tr>`}).join('')}</table></div><p>${M[k][3]}</p></div>`;
+const KEY='mgmt-ch7-preview-4',save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}},now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>',todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(n,o)=>`<div class="opts">${Object.entries(o).map(([k,t])=>`<label class="opt"><input type="radio" name="${n}" id="${n}_${k}" value="${k}" ${S.a[n]===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const pick=(n,q,o)=>`<fieldset><legend>${q}（選一個）</legend>${opts(n,o)}</fieldset>`;
+const fb=(ok,t)=>`<p class="msg${ok?'':' bad'}" aria-live="polite">${t}</p>`;
+const quiz=(n,q,Q)=>pick(n,q,Q.q)+(S.a[n]?fb(+S.a[n]===Q.ok,Q.f[S.a[n]]):'');
+const ord=(o,k)=>k.split('').map(x=>[x,o[x]]),two=(o,k)=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,`<b>${m[0]}</b><br><span class="sub">${m[1]}</span>`])),nm=(o,k='abcd')=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,m[0]]));
+const cl=(b,t)=>`<span class="${b?'good':'poor'}">${t}</span>`,tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const go=t=>err+`<button class="main" data-do="next">${t}</button>`;
+const BR=c=>`<p class="sub">${c?c+' ':''}Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i> (Chapter 2). OpenStax.</p>`;
+const has=(...k)=>k.every(x=>S.a[x]);
+// 一題一題配對。N 是答對以後才介紹的正式名稱
+const match=(L,p,q,O,N)=>L.map((t,i)=>{const k=S.a[p+i],ok=k===t[1];return `<div class="ai"><p>${t[0].includes('<b>')?t[0]:`<b>${t[0]}</b>`}</p>${pick(p+i,q,O)}${k?fb(ok,`${ok?'<b>正確。</b>':`比較合適的是<b>「${O[t[1]]}」</b>。`}${N?`正式的名稱是<b>${N[t[1]]}</b>。`:''}${t[2]||''}`):''}</div>`}).join('');
+const res=(R,x)=>tb(['看什麼','結果'],R.map((r,i)=>[`<b>${r}</b>`,x[i]]));
+const out=(R,x,ok,t)=>`<div aria-live="polite">${res(R,x)}<p class="msg${ok?'':' bad'}">${t}</p></div>`;
 
-function p1(){const L=S.max>1;return `<div class="card"><h2>這一頁要做什麼？</h2><p>做完以後，你的企劃書的<b>「備案」</b>會多出一兩句話：<b>發生什麼情況就停止，改成怎麼做</b>。</p><ol style="margin:0;padding-left:28px"><li>先看一家書店，已經賠錢了，為什麼還停不下來。</li><li>比較四個方法，看哪一個能幫人準時停下來。</li><li>替自己想做的事，先寫好停止的標準。</li></ol></div>
-<div class="story"><p class="role">你現在是：<b>書店工讀生佳宜</b></p><p>你在學校附近的書店打工，每星期上班 4 天，薪水用來付房租。</p><p><b>2027 年 3 月 1 日（星期一）</b>，店長花 <b>9 萬元</b>買了一台霜淇淋機。機器不能退，也賣不出去。3 月、4 月、5 月，霜淇淋<b>每個月都賠 4,000 元</b>。</p><p><b>6 月 1 日（星期二）</b>，店長對你說：<b>「機器都花了 9 萬元，現在停掉太可惜。我想再花 3 萬元做廣告。為了省錢，下星期起，你每星期只上班 2 天。」</b></p><p>你的薪水會少一半。</p></div>
-<div class="card"><h2>你現在有什麼感受？</h2>${todo('把自己當成佳宜，選一個最接近的感受，再寫一句話。')}${opts('q1',SAY,S.q1,L)}<label for="w0" style="display:block;margin-top:10px"><b>你想對店長說什麼？</b></label>${ta('w0',S.w0,L,'我想說……',2)}${L?LOCK:err+'<button class="main" data-do="s1">送出</button>'}</div>`}
+const DOI=u=>`<a href="https://doi.org/${u}">https://doi.org/${u}</a>`;
+function p1(){const m=S.a.m1;return `<div class="story"><p class="role">你現在是：<b>書店的店長</b></p><p>你在大學附近開了一家書店，賣書和文具，也辦說故事活動。店裡有五位員工：副店長阿德、會計玉玲、店員小凱、工讀生佳宜和志明。</p><p><b>2027 年 2 月 22 日（星期一）</b>，你開會時說：「我想買一台霜淇淋機，客人買完書可以吃，<b>一定會賣得好</b>。大家覺得呢？」五個人都說：「好！」</p></div>${PICS}
+<div class="story"><ul><li><b>3 月 1 日（星期一）：</b>你花 9 萬元買了機器。機器不能退，也賣不出去。</li><li><b>3 月、4 月、5 月：</b>每個月都賠 4,000 元。</li><li><b>6 月 1 日（星期二）：</b>你和大家一起看帳，才聽到這三句話。</li></ul><p>工讀生佳宜說：「隔壁超商也有賣霜淇淋，還比較便宜。」<br>會計玉玲說：「機器整天開著，電費很貴。」<br>店員小凱說：「下午只有我一個人，沒有時間做霜淇淋。」</p><p>這三件事，他們 2 月就知道了。你想不通：<b>「早就有人看到問題，為什麼開會時都說好？」</b></p></div>
+<div class="card"><h2>從明天起，店裡要怎麼做決定？</h2>${todo('先憑你現在的想法選一個。最後一步會再選一次，看看你有沒有改變。')}${pick('m1','你選哪一個方案？',two(M,'abcd'))}${m?fb(1,`你先選了<b>「${M[m][0]}」</b>。選得好不好，第 6 步會看到結果。現在先看看，你每天要做哪些決定。`):''}${go('下一步：看看每天的決定')}</div>`}
 
-function p2(){const L=S.s2>1;return `<div class="story"><p class="role">你現在是：<b>書店的店長</b></p><p>現在換一個角色，你不是佳宜了。你是店長，<b>霜淇淋機是你決定要買的</b>，佳宜的班也是你減少的。</p><p><b>6 月 2 日（星期三）</b>，廣告還沒有付錢。你想再確定一次：<b>霜淇淋要繼續賣，還是停賣？</b>你找了五個人來問。</p></div>
-<div class="card"><h2>先看一個例子：很難看的電影</h2><p>你花 300 元買電影票。看了 30 分鐘，覺得很難看，後面還有 90 分鐘。你心想：<b>「票都買了，不看完太可惜。」</b></p><p>可是，看完或離開，300 元都拿不回來。你真正要決定的，是<b>接下來的 90 分鐘要怎麼用</b>。</p><p>霜淇淋機和電影票一樣的地方是：<b>錢已經付了，繼續或停，都拿不回來。</b></p><div class="scroll" style="margin:0"><table><tr><th></th><th>以前：已經付了，拿不回來</th><th>以後：現在還可以決定</th></tr><tr><td><b>電影</b></td><td>300 元的票</td><td>接下來的 90 分鐘</td></tr><tr><td><b>霜淇淋</b></td><td>9 萬元的機器</td><td>要不要再花 3 萬元做廣告，要不要再賠下去</td></tr></table></div></div>
-<div class="card"><h2>五個人說的話，是「以前」還是「以後」？</h2><p><b>為什麼要分？</b>做決定時，「以前」和「以後」的話會混在一起，聽起來都有道理。先分開，才知道哪些話可以幫你決定要不要停。</p>${todo('每一句話只選一個答案。')}${P.map((p,i)=>`<div class="ai"><p style="font-size:17px"><b>${i+1}. ${p[0]}</b><span class="sub">（${p[1]}）</span></p><p class="quote">「${p[2]}」</p><fieldset><legend>這句話說的是以前，還是以後？</legend>${opts('k'+i,K,S.k[i],L)}</fieldset>${L?`<p style="font-size:17px;margin:6px 0 0"><span class="${S.k[i]===p[3]?'good':'poor'}">${S.k[i]===p[3]?'正確。':`答案是「${p[3]==='f'?'以後':'以前'}」。`}</span>${p[4]}</p>`:''}</div>`).join('')}${L?`<p class="msg">五句話裡，只有 ${FU} 句說的是以後：<b>玉玲和宜庭</b>。這兩句都告訴你，再賣下去還會賠錢。</p><p>其他三句都是真的，也讓人捨不得。但是不管停不停，這三件事都不會改變，所以<b>不能當作繼續賣的理由</b>。</p><p><b>承諾升高</b>（escalation of commitment）是指：原來的決定已經看得出不好，做決定的人仍然繼續投入（Bright 等人, 2019）。<span class="sub">就是「已經花了這麼多，現在停掉太可惜」，所以愈投入愈多。</span></p><p>你已經賠了三個月，還想再花 3 萬元做廣告，就是承諾升高。</p><h3>為什麼店長沒有早一點發現？</h3><p>店長可能只記得阿德、小凱和建宏的話，因為這三句都讓他想繼續賣。這樣，就會漏掉玉玲和宜庭的提醒。</p><p><b>確認偏誤</b>（confirmation bias）是指：特別注意支持自己想法的資訊，忽略或看輕相反的資訊（Bright 等人, 2019）。<span class="sub">就是只聽自己想聽的話。</span></p><p class="msg">下次捨不得停，可以先問自己：<b>「如果今天才第一次考慮這件事，我還會花這筆錢嗎？」</b></p><p class="sub">Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i> (Section 2.4). OpenStax.</p>${S.max>2?'':'<button class="main" data-do="s3">下一步：選一個決定的方法</button>'}`:err+'<button class="main" data-do="s2">送出，看答案</button>'}</div>`}
+function p2(){const x=SP[S.a.sp];return `<div class="story"><p class="role">你現在是：<b>書店的店長</b></p><p><b>6 月 2 日（星期三）</b>，你把這個星期要決定的事寫下來，一共有 12 件。有的很小，例如要訂幾個袋子；有的很大，例如影印機要換哪一家公司，合約要簽三年。</p><p>你每天只有兩個小時可以想這些事。</p></div>
+<div class="card"><h2>12 件事，時間要怎麼用？</h2><p><b>決策</b>（decision making）是指：思考各種可能的選項，再選出一個（Bright 等人, 2019）。<span class="sub">就是有好幾條路，要選一條走。</span></p>${todo('選一個方案，馬上看到一個星期後的結果。可以多比較幾個。')}${pick('sp','你選哪一個方案？',nm(SP))}${x?out(SR,x[1],x[3],x[2]):''}</div>
+<div class="card"><h2>哪些事可以訂成規則？</h2>${todo('每件事選一個。')}${match(PQ,'p','這是哪一種決定？',PO,PN)}${has('p0','p1','p2')?'<p style="margin:0">「程式化」是說<b>有固定的規則可以照著做</b>，不是要寫電腦程式。</p>':''}</div>
+<div class="card"><h2>要快，還是要慢？</h2><p>人做決定的時候，有快的方式，也有慢的方式。</p>${todo('每件事選一個。')}${match(SQ,'s','這時候要怎麼做？',SO,SNM)}</div>
+<div class="card"><h2>小事可以怎麼省時間？</h2>${todo('兩種省時間的方法，各用一次。')}${match(HQ,'h','這是哪一種方法？',HO,HN)}${has('h0','h1')?'<p class="msg"><b>怎麼選？</b>常常發生、影響不大的事，用規則或口訣。第一次遇到、影響很大的事，要慢慢想。</p><details><summary>慢慢想，就一定會對嗎？</summary><div><p>不一定。你不可能知道所有的選項，也不可能猜到每一種結果。時間不夠，資料也常常不完整。這叫做<b>有限理性（bounded rationality）</b>（Bright 等人, 2019）。</p><p>所以除了自己想，還要聽別人看到了什麼。</p></div></details>':''}</div>
+<div class="card">${BR('決策的定義、兩種決策、兩個系統、捷思、滿意即可和有限理性：')}<p class="sub">書店的故事、數字和結果是教學設計。</p>${go('下一步：怎麼開會')}</div>`}
 
-function p3(){const L=S.max>3;return `<div class="story"><p class="role">你現在是：<b>書店的店長</b></p><p><b>6 月 2 日（星期三）</b>晚上，你決定停賣霜淇淋，也不做廣告了。</p><p><b>6 月 3 日（星期四）</b>，會計玉玲問你：<b>「以後店裡還會試新的東西。下次賠錢的時候，要怎麼決定停不停，才不會又一直賠下去？」</b></p></div>
-<div class="card"><h2>為什麼要先想好方法？</h2><p>做重要的決定，可以分成六個步驟：認清需要做決定、提出多個選項、分析選項、選擇一個選項、執行，最後是<b>評估結果</b>（Bright 等人, 2019）。</p><p>最後一步常常被跳過，因為大家做完一件事，就去忙下一件事。店長也是這樣：買機器以前，沒有先說好<b>哪一天要檢查、賠多少就要停</b>，所以一直賠到第三個月。</p><p class="sub" style="margin:0">Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i> (Chapter 2). OpenStax.</p></div>
-<div class="card"><h2>以後要用哪一個方法，決定要不要停？</h2><p>先看店裡三件賠錢的事。前兩件應該停，但是<b>第三件應該繼續</b>，因為報名的人一直變多。</p><div class="scroll"><table><tr><th>賠錢的事</th><th>情況</th><th>比較合適的決定</th></tr>${T.map(t=>`<tr><td><b>${t[0]}</b></td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('')}</table></div>${todo('只能選 1 個方法。按一個，馬上看到結果；不滿意，可以換另一個再看。')}<p class="msg">如果當初用這個方法，這三件事會怎麼決定？</p>${opts('m',mn,S.m,L)}${S.m?`${res(S.m)}<label for="w1"><b>你為什麼選這個方法？</b></label>${ta('w1',S.w1,L,'我選這個方法，因為……會停下來。但是……決定得不合適，因為……')}${L?LOCK:err+'<button class="main" data-do="s4">送出決定，去看研究</button>'}`:'<p class="sub">選了以後，下面會出現結果。</p>'}</div>`}
+function p3(){const a=S.a,x=MT[a.mt],g=a.gd;return `<div class="story"><p class="role">你現在是：<b>書店的店長</b></p><p><b>6 月 3 日（星期四）</b>，你分別問三個人：「2 月開會的時候，為什麼沒有說？」</p></div>
+<div class="card"><h2>他們為什麼沒有說？</h2>${todo('每個人選一個原因。三個答案各用一次。')}${match(GQ,'g','他沒有說，是因為什麼？',GO,GN)}${has('g0','g1','g2')?'<p style="margin:0"><b>群體迷思</b>是指：一群人很快就同意，沒有真正討論（Bright 等人, 2019）。<span class="sub">就是大家都說好，可是心裡還有擔心。</span></p>':''}</div>
+<div class="card"><h2>下一次，要怎麼開會？</h2><p><b>6 月 7 日（星期一）</b>要開會，討論暑假要不要開到晚上十點。五位員工一共看到 5 個問題，但是你還不知道。</p>${todo('選一個方案，看看會聽到幾個問題。四個方案都有代價。')}${pick('mt','你選哪一個方案？',nm(MT))}${x?out(TR,x[1],x[3],x[2]):''}</div>
+<div class="card"><h2>開會時吵起來了</h2><p>大家開始說真話，也開始爭論。爭論有兩種，一種有幫助，一種會傷人。</p>${todo('每一句話選一個。')}${match(CQ,'c','這句話在做什麼？',CO2,CN)}</div>
+<div class="card"><h2>每件事都要開會嗎？</h2>${todo('每件事選一個。')}${match(WQ,'w','要不要找大家一起決定？',WO)}${has('w0','w1','w2')?'<p class="msg"><b>怎麼選？</b>事情重要、會影響很多人、需要不同的人知道的事，時間也夠，就一起決定。</p>':''}</div>
+<div class="card"><h2>研究怎麼說：意見不同，比較好嗎？</h2><p>研究人員請學生<b>每 3 個人一組</b>，從四個人裡選一位飛機駕駛員。每個人只拿到一部分的資料。<b>三個人要把自己知道的事都說出來，才看得出誰最合適。</b></p><p>有的組，開會以前三個人都想選同一位（不是最合適的那一位）。有的組，開會以前想選的人不一樣。</p>${todo('先猜，再看結果。')}${pick('gd','哪一種組，比較常選到最合適的人？',GD)}
+${g?`<div aria-live="polite">${fb(g==='b',g==='b'?'<b>你猜對了。</b>':`你猜的是「${GD[g]}」，答案是<b>${GD.b}</b>。`)}${tb(['開會以前','選到最合適的人','比例'],[['三個人想選同一位','28 組裡有 2 組',cl(0,'7%')],['想選的人不一樣，但是沒有人選對','46 組裡有 12 組','26%'],['想選的人不一樣，其中一個人選對','42 組裡有 26 組',cl(1,'62%')]])}<p>請看第二列：<b>開會以前沒有人選對，只是意見不同，也比較常找到答案。</b>因為大家想說服對方，就會說出更多資料，也討論得比較久。</p><p><b>那又如何？</b>開會時大家馬上說好，不一定是好事。你可以先問：<b>「有沒有人想的不一樣？」</b>讓每個人先寫下自己的意見，就比較容易看到不同的想法。<span class="sub">「先寫下來」是推論，這個研究沒有測試。</span></p>
+<details><summary>想多了解這個研究</summary><div>${tb(['比較什麼','結果','準則','判定'],[['意見不同、沒有人選對（26%）和意見一樣（7%）','p = .044','p &lt; .10','有明顯的差別'],['意見不同、有一個人選對（62%）和沒有人選對（26%）','p &lt; .001','p &lt; .10','有明顯的差別']])}<ul><li>意見不同的組，平均討論大約 26 分鐘；意見一樣的組，大約 15 分鐘。多花時間，就是代價。</li><li>另外有 19 組，每個人一開始就拿到全部的資料，19 組都選對。</li><li>參加的人是德國的大學生，在實驗室討論假設的案例。題目有一個清楚的答案，真正的公司常常沒有。</li><li>研究人員要看每個人原本想選誰，才能分組，所以不是完全隨機分組。</li><li>這裡的「意見不同」是真的想法不同。<b>故意指定一個人反對，不一定有一樣的效果</b>：作者提到另一個研究，那樣做會讓大家討論得更多，但是不一定更常找到答案。</li><li>作者也提醒，意見不同可能會增加衝突，讓大家比較不團結。</li></ul></div></details><p class="sub">Schulz-Hardt, S., Brodbeck, F. C., Mojzisch, A., Kerschreiter, R., &amp; Frey, D. (2006). Group decision making in hidden profile situations: Dissent as a facilitator for decision quality. <i>Journal of Personality and Social Psychology, 91</i>(6), 1080–1093. ${DOI('10.1037/0022-3514.91.6.1080')}</p></div>`:''}</div>
+<div class="card">${BR('群體迷思、其他限制、改善的做法和兩種衝突：')}<p class="sub">四個方案的結果，還有「什麼時候一起決定」，是教學設計。</p>${go('下一步：霜淇淋要不要停')}</div>`}
 
-function research(){const sh=S.s4>1;return `<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>先看一個假設的例子。甲和乙在同一家公司當主管。公司賣一個新產品，賣了兩年，結果不好。兩個人看到同一份報告：</p><div class="scroll"><table><tr><th></th><th>甲</th><th>乙</th></tr><tr><td><b>兩年前，誰決定要賣這個產品？</b></td><td>甲自己決定的</td><td>別人決定的，乙沒有參與</td></tr><tr><td><b>看完報告以後的決定</b></td><td><span class="poor">繼續賣</span>：「再努力一下，應該會變好。」</td><td><span class="good">停賣</span>：「再賣下去，賺得比停賣少。」</td></tr></table></div><p>報告一樣。<b>差別只有一個：當初是不是自己決定的。</b></p><p>研究人員請高階主管做類似的練習。主管先決定要不要賣一個新產品，再看到兩年後的結果：不如預期。研究人員也拿後來的財務資料，去問 20 位懂投資的學者，<b>20 位都說應該停</b>。</p><p>有 13 位主管自己決定要賣，後來也沒有用任何方法幫忙。</p><fieldset><legend>猜猜看：這 13 位主管裡，有幾位決定停？（選一個）</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>
-${sh?`<div class="card"><h2>13 位主管，沒有一位決定停</h2><p>${S.guess==='a'?'<span class="good">你猜對了。</span>':`<span class="poor">你猜的是「${GUESS[S.guess]}」。</span>`}這些主管平均有大約 14 年的管理經驗。有經驗的人，也會停不下來。</p><p>研究人員再請其他主管用不同的方法，看看有多少人決定停：</p><div class="scroll"><table><tr><th>用什麼方法</th><th>幾位決定停</th><th>比例</th></tr><tr><td>沒有用方法</td><td>13 位裡有 0 位</td><td>0%</td></tr><tr><td>自己訂停止的標準</td><td>13 位裡有 0 位</td><td>0%</td></tr><tr><td>告訴主管：停賣可以拿回多少錢</td><td>28 位裡有 6 位</td><td>21%</td></tr><tr><td><b>開始以前，先提供專家訂好的標準</b></td><td>30 位裡有 13 位</td><td><b>43%</b></td></tr><tr><td><b>換一個沒有參與的人決定</b></td><td>31 位裡有 17 位</td><td><b>55%</b></td></tr></table></div><p>後面兩個方法比較有用，但是<b>還是有大約一半的人停不下來</b>。</p>
-<h3>自己訂標準，為什麼沒有用？</h3><p>13 位裡有 11 位訂了標準。其中 <b>5 位沒有照自己的標準做</b>，3 位的標準寫得不清楚，另外 3 位照著做，但是標準本身就訂得不準，所以還是繼續。</p>
-<h3>另一個研究的結果不一樣</h3><p>另外兩位研究人員請大學生練習：先選一種啤酒推廣，看到結果不好以後，再決定 1,000 萬美元要分多少給原來選的啤酒。</p><div class="scroll"><table><tr><th>做法</th><th>平均再投入多少錢</th></tr><tr><td>沒有用方法</td><td>510 萬美元</td></tr><tr><td><b>先寫下最低標準，後來再拿出來和結果比</b></td><td><b>390 萬美元</b></td></tr></table></div><p>這一次，自己訂標準<b>有用</b>。兩個研究有很多地方不同，例如在這個研究裡，學生要把標準和結果寫在一起比。所以，<b>不能說自己訂標準一定有用，或一定沒有用</b>。</p>
-<details><summary>想多了解這兩個研究</summary><div>
-<h3>第一個研究怎麼做？</h3><p>一共有 209 位高階主管和 20 位學者參加。案例是一家做卡車零件的公司。每位主管只用一種方法。有的主管一開始就不想賣這個產品，練習就結束了，沒有算在上面的人數裡。</p><p>方法是一層一層加上去的：「專家訂好的標準」和「換一個人決定」這兩組，也都看到了停賣可以拿回多少錢。在「專家訂好的標準」這一組，30 位裡只有 17 位答應用專家的標準；這 17 位裡，有 9 位（53%）決定停。</p>
-<h3>差別明不明顯？</h3><div class="scroll"><table><tr><th>比較什麼</th><th>結果</th><th>準則</th><th>判定</th></tr><tr><td>告訴停賣可以拿回多少錢（21%）和沒有用方法（0%）</td><td>論文標示 .05</td><td>p &lt; .10</td><td>有明顯的差別</td></tr><tr><td>專家訂好的標準（43%）和自己訂標準（0%）</td><td>論文標示 .01</td><td>p &lt; .10</td><td>有明顯的差別</td></tr><tr><td>專家訂好的標準（43%）和告訴停賣可以拿回多少錢（21%）</td><td>論文標示 .05</td><td>p &lt; .10</td><td>有明顯的差別</td></tr><tr><td>換人決定（55%）和專家訂好的標準（43%）</td><td>論文標示 .20</td><td>p &lt; .10</td><td>沒有明顯的差別</td></tr><tr><td>第二個研究：先寫下最低標準（390 萬）和沒有用方法（510 萬）</td><td>F(1, 183) = 5.49，p &lt; .05</td><td>p &lt; .10</td><td>有明顯的差別</td></tr></table></div><p>第一篇論文只標示顯著水準，沒有列出確切的 p 值。</p>
-<h3>第二個研究怎麼做？</h3><p>一共有 193 位商學院的學生，分成 7 組，各用不同的做法。這裡只列出其中兩組。</p>
-<h3>這個名詞是什麼意思？</h3><p><b>沉沒成本謬誤（fallacy of sunk costs）：</b>做以後的決定時，把已經無關的、以前花的錢也算進去（Boulding 等人, 1997）。</p><p class="sub">甲和乙的例子，是本工具寫的。</p></div></details>
-<p><b>這兩個研究沒有告訴我們的事：</b></p><ul><li>兩個研究都是假設的案例，不是花自己公司的錢。真的賠錢時，結果可能不同。</li><li>第一個研究有兩組只有 13 位主管，人數很少。</li><li>兩個研究的案例是賣零件和賣啤酒的公司，不是小書店。</li></ul><p class="sub">Boulding, W., Morgan, R., &amp; Staelin, R. (1997). Pulling the plug to stop the new product drain. <i>Journal of Marketing Research, 34</i>(1), 164–176.</p><p class="sub">Simonson, I., &amp; Staw, B. M. (1992). Deescalation strategies: A comparison of techniques for reducing commitment to losing courses of action. <i>Journal of Applied Psychology, 77</i>(4), 419–426. <a href="https://doi.org/10.1037/0021-9010.77.4.419">https://doi.org/10.1037/0021-9010.77.4.419</a></p></div>`:''}`}
+function p4(){const a=S.a,x=ST[a.st],g=a.gb;return `<div class="story"><p class="role">你現在是：<b>書店的店長</b></p><p><b>6 月 4 日（星期五）</b>，你要決定：霜淇淋<b>繼續賣，還是停賣？</b></p><p>繼續賣，每個月會收到 6,000 元，但是要付 10,000 元的材料費和電費。</p></div>
+<div class="card"><h2>你心裡有三句話</h2>${todo('每一句話是哪一種想法？三個答案各用一次。')}${match(EQ,'e','這句話是哪一種想法？',EO,EN)}${has('e0','e1','e2')?'<p class="msg">捨不得停的時候，問自己：<b>「如果今天才第一次考慮這件事，我還會花這筆錢嗎？」</b></p>':''}</div>
+<div class="card"><h2>霜淇淋要怎麼辦？</h2>${todo('選一個方案，馬上看到三個月後的結果。四個方案都有代價。')}${pick('st','你選哪一個方案？',nm(ST))}${x?out(RR,x[1],x[3],x[2]):''}</div>
+<div class="card"><h2>買霜淇淋機這件事，你跳過了哪些步驟？</h2>${todo('每件事選一個步驟。三個答案各用一次。')}${match(XQ,'x','你跳過了哪一個步驟？',XO)}${has('x0','x1','x2')?`<p>做重要的決定，可以分成六個步驟（Bright 等人, 2019）：</p><ol style="margin:0;padding-left:28px"><li>認清需要做決定</li><li><b>提出多個選項</b></li><li><b>分析選項</b></li><li>選擇一個選項</li><li>執行</li><li><b>評估結果</b></li></ol>`:''}</div>
+<div class="card"><h2>研究怎麼說：有經驗的主管，就停得下來嗎？</h2><p>研究人員請高階主管做練習。他們先決定要不要賣一個新產品，再看到兩年後的結果：很不好。研究人員問了 20 位懂投資的學者，<b>20 位都說應該停</b>。</p>${todo('先猜，再看結果。')}${pick('gb','有 13 位主管，自己決定要賣，也沒有人幫忙。幾位決定停？',GB)}
+${g?`<div aria-live="polite">${fb(g==='a',g==='a'?'<b>你猜對了。</b>13 位裡，沒有一位決定停。':`你猜的是「${GB[g]}」，答案是<b>0 位</b>。`)}<p>研究人員再請其他主管用不同的方法：</p>${tb(['用什麼方法','決定停的人','比例'],[['沒有用方法','13 位裡有 0 位',cl(0,'0%')],['自己訂停止的標準','13 位裡有 0 位',cl(0,'0%')],['告訴主管：停賣可以拿回多少錢','28 位裡有 6 位','21%'],['<b>開始以前，先提供專家訂好的標準</b>','30 位裡有 13 位',cl(1,'43%')],['<b>換一個沒有參與的人決定</b>','31 位裡有 17 位',cl(1,'55%')]])}<p>自己訂標準的 13 位裡，有 11 位真的寫了標準，但是其中 5 位後來沒有照做。</p><p><b>那又如何？</b>開始做一件事以前，就先說好三件事：<b>看什麼數字、哪一天看、請誰來看。</b>最好找沒有參與這個決定的人。<span class="sub">用在書店，是推論。最後兩個方法比較有用，但是還有大約一半的人停不下來。</span></p>
+<details><summary>想多了解這個研究</summary><div>${tb(['比較什麼','結果','準則','判定'],[['專家訂好的標準（43%）和自己訂標準（0%）','論文標示 .01','p &lt; .10','有明顯的差別'],['換人決定（55%）和專家訂好的標準（43%）','論文標示 .20','p &lt; .10','沒有明顯的差別']])}<ul><li>論文只標示顯著水準，沒有列出確切的 p 值。</li><li>專家標準和換人決定這兩組，也都看到了停賣可以拿回多少錢。</li><li>一共有 209 位高階主管參加。這是假設的案例，不是花自己公司的錢。</li><li>有兩組只有 13 位主管，人數很少。</li></ul></div></details><p class="sub">Boulding, W., Morgan, R., &amp; Staelin, R. (1997). Pulling the plug to stop the new product drain. <i>Journal of Marketing Research, 34</i>(1), 164–176.</p></div>`:''}</div>
+<div class="card">${BR('承諾升高、確認偏誤、六個步驟和以證據為基礎的決策：')}<p class="sub">四個方案的結果是教學設計。</p>${go('下一步：AI 給你一個建議')}</div>`}
 
-function final(){const L=S.s4>2;return `<div class="card"><h2>這三件事，要繼續還是停？</h2><p><b>6 月 8 日（星期二）</b>，店裡開會。除了霜淇淋，還有三件事要決定。玉玲把每一件事的「以前」和「以後」都寫好了。</p><p>決定以前，問自己：<b>從今天開始算，繼續做，以後會賺錢還是賠錢？</b></p>${todo('替每一件事選「繼續」或「停」。每一件只選一個。')}${F.map((p,i)=>`<div class="ai"><p><b>${i+1}. ${p[0]}</b></p><div class="paper"><p><b>以前：</b>${p[1]}</p><p><b>以後：</b>${p[2]}</p></div><fieldset><legend>${p[0]}，要繼續還是停？</legend>${opts('f'+i,A,S.f[i],L)}</fieldset></div>`).join('')}<label for="w2"><b>選一件你覺得最難決定的事，寫下你的理由</b></label>${ta('w2',S.w2,L,'最難決定的是……，因為以前……。但是以後……，所以我決定……')}${L?LOCK:err+'<button class="main" data-do="fin">送出，看結果</button>'}</div>`}
-const TIP={a:'想到錢還有別的用途，有幫助，但是在研究裡，只有 21% 的主管因此決定停。可以再加上「先訂好標準」或「請沒有參與的人決定」。',b:'自己訂的標準，自己也會改。可以請懂的人照資料幫你訂，或請沒有參與的人來決定。',c:'這個方法會讓你準時停下來。標準不要只看賠了幾個月，也要看有沒有變好，才不會停掉說故事這種慢慢變好的事。',d:'這個方法會讓你停掉霜淇淋。但是沒有參與的人也可能想得太好，所以還是要請他看每個月的數字。'};
-function diag(){const r=right(),n=fr(),g=(b,y,x)=>`<span class="nw ${b?'good':'poor'}">${b?y:x}</span>`;return `<div class="card"><h2>你的結果</h2><p class="msg${n===3?'':' bad'}">會議上的三件事，${n?`你有 <b>${n} 件</b>決定得合適`:'都還要再想一想'}。</p><div class="scroll"><table><tr><th>要決定的事</th><th>你的決定</th><th>為什麼</th></tr>${F.map((p,i)=>`<tr><td><b>${p[0]}</b></td><td>${g(fok(i),A[S.f[i]],A[S.f[i]])}<br><span class="sub">${fok(i)?'合適':`比較合適：${A[p[3]]}`}</span></td><td>${p[4]}</td></tr>`).join('')}</table></div><p><b>不是花了很多錢就要停，也不是花了很多錢就要繼續。</b>書架花了 4 萬元，要停；網站花了 6 萬元，要繼續。看的都是以後。</p><div class="scroll"><table><tr><th>檢查什麼</th><th>你的結果</th><th>準則</th><th>判定</th></tr><tr><td>第 2 步：分出「以前」和「以後」</td><td>你判斷了 5 句話，答對 ${r} 句</td><td>5 句都答對</td><td>${g(r===5,'全對',`答錯 ${5-r} 句`)}</td></tr><tr><td>第 3 步：選的方法，會不會停掉霜淇淋</td><td>${okm()?'你選的方法會停掉霜淇淋':'你選的方法不會停掉霜淇淋'}</td><td>要能停掉霜淇淋</td><td>${g(okm(),'做到了','還沒做到')}</td></tr><tr><td>第 4 步：決定會議上的三件事</td><td>${n?`有 ${n} 件合適`:'都還不合適'}</td><td>3 件都合適</td><td>${g(n===3,'全部合適',`有 ${3-n} 件要再想`)}</td></tr></table></div>${n<3?'<p>想改變會議上的決定嗎？可以回去改，再送出一次。</p><p><button data-do="redo">修改三件事的決定</button></p>':''}<p><b>第 3 步的方法，可以再想一想：</b>${TIP[S.m]}</p><p class="sub" style="margin:0">書店的資料、四個方法的結果和判定準則，都是本工具的教學設計，不是研究結果。</p></div>
-<div class="card"><h2>四個方法，各有什麼研究</h2><div class="scroll"><table><tr><th>方法</th><th>研究發現</th></tr>
-<tr><td>想一想：這筆錢還可以拿來做什麼</td><td>告訴主管停賣可以拿回多少錢，有 21% 決定停；沒有用方法時是 0%（Boulding 等人, 1997）。<span class="sub">研究是直接把數字算好給主管看，不是請主管自己想。</span></td></tr>
-<tr><td>自己訂一個停止的標準</td><td>兩個研究的結果不同。主管自己訂標準，沒有一位決定停（Boulding 等人, 1997）。學生先寫下最低標準，再投入的錢比較少（Simonson &amp; Staw, 1992）。</td></tr>
-<tr><td><b>先請懂的人照資料訂好標準，到了就停</b></td><td>有 43% 決定停。但是答應用專家標準的 17 位主管裡，有 8 位後來沒有照做（Boulding 等人, 1997）。</td></tr>
-<tr><td><b>請沒有參與的人來決定</b></td><td>有 55% 決定停，和 43% 比，沒有明顯的差別（Boulding 等人, 1997）。<span class="sub">作者比較建議先訂標準，因為換人決定時，要有兩個人花時間了解同一件事。</span></td></tr></table></div>
-<p style="margin:0"><b>要注意：</b>沒有研究在書店比較過這四個方法。把研究的方法用在書店，是本工具的推論。</p></div>
-<div class="story"><p><b>這一章只要記住一句話：已經花掉的錢，不是繼續的理由。</b></p><p>以後你捨不得停下來，可以先問自己：<b>我是因為以後會變好，還是因為以前已經花了很多？</b></p></div>
-<div class="card"><h2>佳宜後來怎麼了？</h2><p><b>6 月 11 日（星期五）</b>，佳宜問你：「以後店裡再試新的東西，如果又賠錢，我的班會不會又變少？」你回覆她：</p><p class="quote" style="margin:0!important">「這次減少你的班，是我做錯了決定。我一直想著機器已經花了 9 萬元，沒有先看以後還會再賠多少。霜淇淋已經停賣了，從 6 月 14 日（星期一）起，你恢復每星期上班 4 天。${REF[S.m]}我不能保證新的東西一定會賺錢，但是我不會再因為捨不得，就一直賠下去。」</p></div>${S.max>4?'':'<button class="main" data-do="s5a">最後一步：寫自己的「備案」</button>'}`}
-function p4(){return `<div class="story"><p class="role">你現在是：<b>書店的店長</b></p><p><b>6 月 4 日（星期五）</b>，你把選好的方法告訴會計玉玲。玉玲說：「你是第一次遇到這種事。<b>高階主管很有經驗，應該不會捨不得停吧？</b>」</p><p>你找到兩篇研究，剛好可以回答她。</p></div>${research()}${S.s4>1?final():''}${S.s4>2?diag():''}`}
+function p5(){const a=S.a,x=AI[a.ai],g=a.ga;return `<div class="story"><p class="role">你現在是：<b>書店的店長</b></p><p><b>8 月 2 日（星期一）</b>，霜淇淋已經停賣了。你把本店去年的銷售資料交給 AI，問它：「接下來可以做什麼？」</p><p>AI 說：<b>「考試用書賣得最好。建議 9 月在另一所大學旁邊，開第二家店。」</b>房東要你一次簽三年的約。</p></div>
+<div class="card"><h2>AI 的建議，你要聽嗎？</h2>${todo('選一個方案，馬上看到三個月後的結果。')}${pick('ai','你選哪一個方案？',nm(AI))}${x?out(AR,x[1],x[3],x[2]):''}</div>
+<div class="card"><h2>聽 AI 的建議以前，先問四個問題</h2>${todo('每一句話，回答的是哪一個問題？四個答案各用一次。')}${match(UQ,'u','這句話回答哪一個問題？',UO)}</div>
+<div class="card"><h2>研究怎麼說：用 AI，會答得比較對嗎？</h2><p>研究人員請一家顧問公司的顧問做練習：讀訪談紀錄和財務數字，<b>判斷哪一個品牌最有機會成長</b>。研究人員故意選了一題 AI 不擅長的。一部分的人可以用 AI（GPT-4），一部分的人不能用。</p>${todo('先猜，再看結果。')}${pick('ga','在這一題，誰答對的比較多？',GA)}
+${g?`<div aria-live="polite">${fb(g==='n',g==='n'?'<b>你猜對了。</b>':`你猜的是「${GA[g]}」，答案是<b>${GA.n}</b>。`)}${tb(['誰','答對的比例'],[['<b>沒有用 AI</b>',cl(1,'84.5%')],['用 AI','70.6%'],['用 AI，也先學過怎麼問 AI',cl(0,'60%')]])}<p>另一半的顧問，做的是 AI 擅長的工作，例如想新產品的點子。這時候用 AI 比較好：平均多完成 12.2% 的工作，也快了 25.1%。</p><p><b>那又如何？</b>不是每件事都要聽 AI，也不是都不要聽。先問：<b>這件事，AI 做得好嗎？</b>整理數字、想點子，可以多請它幫忙。要看現場、猜對手會怎麼做的事，你要自己再查一次。<span class="sub">用在書店，是推論。</span></p>
+<details><summary>想多了解這個研究</summary><div>${tb(['和沒有用 AI 的人比','結果','準則','判定'],[['用 AI','p &lt; .01','p &lt; .10','答對的明顯比較少'],['用 AI，也先學過怎麼問 AI','p &lt; .01','p &lt; .10','答對的明顯比較少']])}<ul><li>一共有 758 位顧問，隨機分組。這一題有 373 位參加。</li><li>AI 不擅長的工作，這個研究只測了一題。</li><li>用的是 2023 年的 GPT-4。現在的 AI，擅長的事可能不一樣了。</li><li>看起來一樣難的兩件事，AI 可能一件做得好，一件做不好。作者把這條界線叫做<b>鋸齒狀的技術邊界（jagged technological frontier）</b>。</li></ul></div></details><p class="sub">Dell’Acqua, F., McFowland, E., III, Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., &amp; Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. <i>Organization Science, 37</i>(2), 403–423. ${DOI('10.1287/orsc.2025.21838')}</p></div>`:''}</div>
+<div class="card"><p class="sub">四個方案的結果和四個問題是教學設計。</p>${go('最後一步：再選一次')}</div>`}
 
-const REF={a:'我原本選的方法還不夠。以後試新的東西以前，我會先請會計玉玲訂好停止的標準，到了就停。',b:'我原本選的方法還不夠。以後我不會自己訂標準又自己改，我會請會計玉玲先訂好標準，到了就停。',c:'以後試新的東西以前，我會先請會計玉玲照店裡的資料訂好停止的標準，到了就停。',d:'以後新的東西賠錢時，我會請沒有參與的人看每個月的數字，由他決定要不要停。'};
-// 第 5 步：學生自己的備案。每一種情況有四格的例子：看什麼數字、哪一天看、由誰看、改成怎麼做
-const KD={p:'人太少：幫忙的人或參加的人不夠',m:'錢不夠：花的錢比預算多，或收到的錢太少',t:'來不及：事情沒有在約好的日期前做完',w:'天氣或場地：下雨，或場地不能用',o:'其他情況'};
-const KE={
-p:['例如：答應中午加演的社員不到 6 位，就不加演','例如：3 月 12 日（星期五）','例如：系學會的小哲，他沒有上台表演','例如：把晚上的表演錄影，放到系上群組'],
-m:['例如：贊助和社費加起來不到 8,000 元，就不租燈光','例如：3 月 12 日（星期五）','例如：總務小芳，租燈光不是她提議的','例如：改用活動中心原有的燈'],
-t:['例如：5 支舞裡，練好的不到 4 支，就不演第 5 支','例如：3 月 12 日（星期五）','例如：去年的社長，他今年沒有上台','例如：只演練好的舞，中間加上社員介紹'],
-w:['例如：氣象預報的降雨機率是 70% 以上，就不在戶外表演','例如：3 月 25 日（星期四），表演前一天','例如：負責器材的小哲','例如：移到已經借好的活動中心一樓'],
-o:['例如：某個數字少於多少，就停止','例如：3 月 12 日（星期五）','例如：沒有參與這個決定的同學','例如：改成規模比較小的做法']};
-const V=x=>String(x||'').trim();
-// 前面幾章寫過的內容，存在同一個瀏覽器裡；學生還沒有填，才帶過來。有一筆壞掉，也繼續看其他筆
-const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S;if(V(x?.pt))return x}catch(e){}}};
-const pull=()=>{const c=S.c;if(S.end||S.from||V(S.pt)||V(c.goal))return;const o=[6,5,4,3,2,1].map(old);S.pt=V(o.find(x=>x)?.pt);c.goal=V(o[0]?.c?.goal)||V(o[1]?.c?.f);S.from=S.pt&&c.goal?'all':S.pt?'some':''};
-const FROM={all:'下面兩格是你在前面幾章寫過的，已經幫你帶過來。想改可以直接改。',some:'你想做的事，已經從前面幾章帶過來。第二格還是空白的，請直接寫。',ex:'<b>這是範例，不是你自己的企劃書。</b>先用熱舞社的例子練習，以後再換成自己想做的事。','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。如果你有存企劃書，可以貼上；沒有的話，直接在下面寫就可以。'};
-const plan=()=>{const c=S.c;return [...(S.from==='ex'?['（這是範例練習，不是自己的企劃書）']:[]),`企劃書：${V(S.pt)}`,`目標：${V(c.goal)}`,`備案：${V(c.f)}`,`最擔心的情況：${KD[c.kind]||''}`,`停止的標準：${V(c.num)}`,`哪一天看：${V(c.day)}`,`由誰看：${V(c.by)}`,`改成怎麼做：${V(c.alt)}`].join('\n')};
-const inp=(id,ph)=>`<input type="text" id="${id}" style="width:100%;margin:4px 0 12px" value="${esc(id==='pt'?S.pt:S.c[id.slice(2)])}" placeholder="${ph}">`;
-const lab=(id,t)=>`<label for="${id}"><b>${t}</b></label>`;
-const verdict=()=>{const c=S.c;if(!c.a||!c.b)return '<p class="sub">兩個問題都回答以後，下面會告訴你接著要做什麼。</p>';
-if(c.a==='n')return '<p class="msg bad" aria-live="polite"><b>還不能寫進企劃書。</b>標準寫得不清楚，到時候就不知道要不要停。請在上面補上數字，寫出「少於多少」或「超過多少」，再回答第 1 題。</p>';
-if(c.b==='n')return '<p class="msg bad" aria-live="polite"><b>日期要再提早。</b>到了那一天才改，已經來不及了。請在上面換一個更早的日期，再回答第 2 題。</p>';
-return `<p class="msg" aria-live="polite"><b>可以寫進企劃書。</b>請把四格的內容寫成一兩句話。</p>${lab('c_f','寫成「備案」（要寫出哪一天、什麼情況就停止，也要寫出改成怎麼做）')}${ta('c_f',c.f||'',false,'例如：3 月 12 日（星期五）以前，答應中午加演的社員不到 6 位，就不加演，改成把晚上的表演錄影，放到系上群組。人數由沒有上台的小哲來看。',4)}`};
-function p5(){pull();const c=S.c,k=c.kind,e=KE[k];return `<div class="story"><p class="role">你現在是：<b>你自己</b></p><p>書店的故事結束了，現在輪到你。店長沒有先訂好標準，所以一直賠到第三個月。</p><p>你想做的事，還沒有開始花錢，也還沒有捨不得。<b>現在，就是訂標準最好的時候。</b></p></div>
-${S.end?`<div class="card"><h2>你的「備案」</h2><div class="paper">${S.from==='ex'?'<p class="poor">這是範例練習，不是你自己的企劃書。</p>':''}<p style="font-size:19px"><b>企劃書：${esc(S.pt)}</b></p><p><b>目標：</b>${esc(c.goal)}</p><p><b>備案：</b>${esc(c.f)}</p><p class="sub" style="margin:0"><b>停止的標準：</b>${esc(c.num)}<br><b>哪一天看：</b>${esc(c.day)}<br><b>由誰看：</b>${esc(c.by)}<br><b>改成怎麼做：</b>${esc(c.alt)}</p></div><p><button class="main" data-do="cpplan">複製「備案」</button> <button data-do="edit">回去修改</button> ${S.from==='ex'?'<button data-do="own">換成自己想做的事</button>':''} <span id="cpp" class="sub" role="status"></span></p><p><b>接著要做一件事：</b>把這個標準告訴「${esc(c.by)}」和一起做事的人，請大家先同意。到了那一天，就照標準做。</p><p><b>請把它存起來。</b>到了第8章，會整理成一頁完整的企劃書。</p><p class="sub" style="margin:0">兩個問題和判定的方式，是本工具的教學設計，不是研究結果。</p></div>
-<div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre id="rec">${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`
-:`<div class="card"><h2>先看一個例子：熱舞社成果展</h2><p>熱舞社想在中午加演一場，讓晚上要打工的同學也看得到。社長最擔心：中午有課的社員太多，湊不到人。</p><div class="scroll"><table><tr><th>原本寫的</th><td><span class="poor">人太少，就再看看。</span></td></tr><tr><th>看什麼數字</th><td>答應中午加演的社員不到 6 位，就不加演。</td></tr><tr><th>哪一天看</th><td>3 月 12 日（星期五）。離加演還有兩個星期，來得及改。</td></tr><tr><th>由誰看</th><td>系學會的小哲。他沒有上台，也不是他提議加演的。</td></tr><tr><th>改成怎麼做</th><td>把晚上的表演錄影，放到系上群組。</td></tr></table></div><p style="margin:0">原本的寫法沒有數字，也沒有日期，到時候大家會一直等下去。改好以後，<b>不加演，還是能讓打工的同學看到表演</b>。<span class="sub">這個例子是假設的。</span></p></div>
-<div class="card"><h2>你想做的事</h2>${todo('看一看，或寫下這兩格。')}<p class="msg">${FROM[S.from]}</p>${lab('pt',S.from?'你想做什麼事？':'你最近想辦什麼活動，或想完成什麼事？')}${inp('pt','例如：熱舞社成果展')}${lab('c_goal','你想讓誰得到什麼？')}${ta('c_goal',c.goal,false,'例如：讓晚上要打工、想看卻來不了的同學，中午也看得到成果展',2)}${S.from==='ex'?'<button data-do="own">換成自己想做的事</button>':S.from?'':'<p style="margin:0"><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}</div>
-<div class="card"><h2>你最擔心發生什麼情況？</h2>${todo('想像事情進行到一半，沒有照你想的那樣。選一個最可能發生，也最麻煩的情況。')}<fieldset><legend>最擔心的是哪一種？（選一個）</legend>${opts('kind',KD,k)}</fieldset>${e?'':'<p class="sub" style="margin:0">選了以後，下面會告訴你接著要寫什麼。</p>'}</div>
-${e?`<div class="card"><h2>現在就訂好停止的標準</h2><p>在研究裡，有 11 位主管自己訂了標準，其中 5 位沒有照做，3 位的標準寫得不清楚（Boulding 等人, 1997）。所以標準要寫清楚，也要請別人幫你看。</p>${todo('寫下面四格。停止的可以是整件事，也可以只是其中一部分。')}${lab('c_num','看什麼數字？到多少就停？')}${inp('c_num',e[0])}${lab('c_day','哪一天看？（寫出日期和星期）')}${inp('c_day',e[1])}${lab('c_by','由誰看？（最好找沒有參與這個決定的人）')}${inp('c_by',e[2])}${lab('c_alt','停止以後，改成怎麼做？')}${inp('c_alt',e[3])}</div>
-<div class="card"><h2>檢查你的標準</h2>${todo('回答兩個問題，看看能不能寫進企劃書。')}<fieldset><legend>1. 別人只看你寫的標準，會做出和你一樣的決定嗎？（選一個）</legend>${opts('ca',{y:'會，有寫清楚的數字',n:'不一定，要看當時的感覺'},c.a)}</fieldset><fieldset><legend>2. 到了那一天才改，還來得及嗎？（選一個）</legend>${opts('cb',{y:'來得及',n:'來不及，或不確定'},c.b)}</fieldset>${verdict()}${err}<button class="main" data-do="s5">寫好了</button></div>`:''}`}`}
-function md(){return ['# 第7章 決策','','## 第 1 步 如果你是佳宜',`送出時間：${S.t.s1||''}`,`感受：${SAY[S.q1]}`,`想說的話：${S.w0}`,'','## 第 2 步 聽五個人說話',...P.map((p,i)=>`- ${p[0]}：${p[2]} → ${K[S.k[i]]}（${S.k[i]===p[3]?'正確':'解答是'+K[p[3]]}）`),'','## 第 3 步 選一個決定的方法',`決定：${mn[S.m]}（3 件事，有 ${got(S.m)} 件決定得合適）`,`理由：${S.w1}`,'','## 第 4 步 看研究，再決定三件事',`猜測：${GUESS[S.guess]}`,...F.map((p,i)=>`- ${p[0]} → ${A[S.f[i]]}（${fok(i)?'合適':'比較合適的是'+A[p[3]]}）`),`理由：${S.w2}`,'','## 第 5 步 寫自己的「備案」',`送出時間：${S.t.s5||''}`,plan()].join('\n')}
+// ===== 帶入前面幾章，也帶入第7章舊版寫過的備案 =====
+const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)&&k!==KEY).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(x?.pt);if(!pt||x.from==='ex')continue;return {pt,goal:V(n===5?x.c?.f:n>5?x.c?.goal:''),f:n===7?V(x.c?.f):''}}catch(e){}}};
+const pull=()=>{if(S.end||S.from||V(S.pt)||V(S.c.goal))return;const o=[7,6,5,4,3,2,1].map(old).filter(Boolean);if(!o.length)return;S.pt=o[0].pt;S.c.goal=o.find(x=>x.pt===S.pt&&x.goal)?.goal||'';S.of=o[0].f||'';S.from=S.c.goal?'all':'some'};
+const FROM={all:'你想做的事，已經從前面寫過的內容帶過來。想改可以直接改。',some:'你想做的事，已經從前面幾章帶過來。想改可以直接改。',ex:'<b>這是範例，不是你自己的備案。</b>','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係，寫下活動名稱就可以。'};
+const dt=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return '';const d=new Date(+m[1],m[2]-1,+m[3]);return `${+m[2]} 月 ${+m[3]} 日（星期${'日一二三四五六'[d.getDay()]}）`};
+const late=()=>{const n=new Date(),t=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;return S.from!=='ex'&&S.c.dt&&S.c.dt<t};
+// 用選的內容合成備案。num、day、by、alt、f 和舊版的欄位相同
+const comp=()=>{const c=S.c,a=S.a,t=KT[a.kd],n=V(c.n);c.kind=a.kd||'';c.num=t&&n?`${t[0]} ${(+n).toLocaleString('en-US')}${t[1]}${a.kd==='w'?'以上':''}`:'';c.day=dt(c.dt);c.by=WH[a.wh]||'';c.alt=AL[a.al]||'';c.f=c.num&&c.day&&c.by&&c.alt?`${c.day}，由${c.by.replace('我自己','我')}看${t[2]}。如果${c.num}，就不照原來的做法，改成：${c.alt}。`:''};
+const sent=()=>{comp();const c=S.c;return c.f?`<p class="msg"><b>你的備案：</b>${esc(c.f)}</p>${late()?'<p class="err">這一天已經過了，請換一個日期。</p>':''}`:'<p class="sub">選好、填好以後，這裡會自動出現你的備案。</p>'};
+const plan=()=>{const c=S.c;return [...(S.from==='ex'?['（這是範例練習，不是自己的備案）']:[]),`企劃書：${V(S.pt)}`,...(V(c.goal)?[`目標：${V(c.goal)}`]:[]),`備案：${c.f}`].join('\n')};
+const QS=[[PQ,'p',PO],[SQ,'s',SO],[HQ,'h',HO],[GQ,'g',GO],[CQ,'c',CO2],[WQ,'w',WO],[EQ,'e',EO],[XQ,'x',XO],[UQ,'u',UO]];
+const SCORE=()=>{const L=QS.flatMap(([Q,p])=>Q.map((t,i)=>[p+i,t[1]]));return [L.filter(([k,v])=>S.one[k]===v).length,L.length]};
+function p6(){pull();comp();const a=S.a,c=S.c,m=a.m2,sc=SCORE(),t=KT[a.kd];return `<div class="story"><p class="role">你現在是：<b>書店的店長</b></p><p>現在，<b>回到 6 月 1 日（星期二）</b>，你剛聽到那三句話的那一天。如果可以再選一次，你會怎麼做？</p></div>
+<div class="card"><h2>再選一次</h2><p>第 1 步，你選的是<b>「${M[a.m1]?.[0]||''}」</b>。</p>${pick('m2','這一次，從明天起，店裡要怎麼做決定？',two(M,'abcd'))}${m?`<div aria-live="polite"><h3>12 月 1 日（星期三），半年以後</h3>${res(MR,M[m][2])}<p class="msg${M[m][4]?'':' bad'}">${M[m][3]}</p><p>${a.m1===m?'你兩次選一樣的方案。':`你從「${M[a.m1]?.[0]}」改成「${M[m][0]}」。`}想一想：前面哪一件事，最影響你這次的決定？</p></div>
+<details><summary>比較四個方案</summary><div>${tb(['方案',...MR],Object.values(M).map(x=>[`<b>${x[0]}</b>`,...x[2]]))}<p>如果事情很緊急，或只有你一個人知道怎麼做，自己決定也可以。</p><p class="sub">半年以後的結果是教學設計。</p></div></details>
+<p>這一章有 ${sc[1]} 題有合適的答案，你第一次就選對 <b>${sc[0]}</b> 題。</p>`:''}</div>
+${m?`<div class="story"><p><b>這一章只要記住一句話：重要的事，先聽不一樣的意見；開始以前，先說好什麼情況就停。</b></p></div>
+${S.end?`<div class="card"><h2>你的「備案」</h2><div class="paper">${S.from==='ex'?'<p class="poor">這是範例練習，不是你自己的備案。</p>':''}<p><b>${esc(V(S.pt))}</b></p>${V(c.goal)?`<p><b>目標：</b>${esc(V(c.goal))}</p>`:''}<p><b>備案：</b>${esc(c.f)}</p></div><p><button class="main" data-do="cpplan">複製「備案」</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p style="margin:0"><b>接著要做一件事：</b>把這個標準告訴一起做事的人，請大家先同意。到了那一天，就照標準做。寫第8章的一頁企劃書時，也會用到它。</p></div><div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`
+:`<div class="card"><h2>換你：什麼情況就停</h2><p>你想做的事還沒有開始，也還沒有捨不得。<b>現在，就是訂標準最好的時候。</b></p><p class="msg">${FROM[S.from]}</p><label for="pt"><b>你想做什麼事？</b></label><input type="text" id="pt" style="width:100%;margin:4px 0 12px" value="${esc(S.pt)}" placeholder="例如：熱舞社成果展">${S.from==='ex'?'<p><button data-do="own">換成自己想做的事</button></p>':S.from?'':'<p><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}${S.of?`<div class="paper"><p><b>你以前寫過的備案：</b>${esc(S.of)}</p></div>`:''}
+${pick('kd','你最擔心哪一種情況？',KD)}
+${t?`<div class="nums"><label for="c_n"><b>${t[0]}多少，就要改？</b><input type="number" id="c_n" min="1" inputmode="numeric" value="${esc(c.n)}" placeholder="${t[3]}"><span class="sub">單位：${t[1].trim()}</span></label><label for="c_dt"><b>哪一天看？</b><input type="date" id="c_dt" value="${esc(c.dt)}"><span class="sub">選一個還來得及改的日子</span></label></div>
+${pick('wh','請誰來看？',WH)}${a.wh==='d'?fb(0,'可以，但是要小心：研究裡自己訂標準的 13 位主管，沒有一位停下來（Boulding 等人, 1997）。請再找一個人，到那一天提醒你。'):''}
+${pick('al','如果真的發生了，要改成怎麼做？',AL)}
+<div id="sent" aria-live="polite">${sent()}</div>
+${pick('ok','到了那一天才改，還來得及嗎？',{y:'來得及',n:'來不及，或不確定'})}${a.ok?fb(a.ok==='y',a.ok==='y'?'很好。到那一天，不用再想要不要停，照標準做就好。':'請在上面換一個更早的日期，再選一次「來得及」。'):''}`:''}${err}<button class="main" data-do="fin">完成我的備案</button><p class="sub" style="margin:10px 0 0">備案的選項是教學設計。</p></div>`}`:''}`}
+function md(){const a=S.a,L=([Q,p,O])=>Q.map((t,i)=>`- ${t[0].replace(/<[^>]+>/g,'')} → ${O[t[1]]}（${S.one[p+i]===t[1]?'第一次就選對':'第一次選的是別的答案'}）`),q=(...n)=>n.flatMap(i=>L(QS[i]));return ['# 第7章 決策',`完成時間：${S.t.end||''}`,'','## 兩次選擇',`- 第一次：${M[a.m1]?.[0]||''}`,`- 第二次：${M[a.m2]?.[0]||''}`,'','## 哪些事要想很久',`- ${SP[a.sp]?.[0]||''}`,...q(0,1,2),'','## 怎麼開會',`- ${MT[a.mt]?.[0]||''}`,...q(3,4,5),'','## 要不要停',`- ${ST[a.st]?.[0]||''}`,...q(6,7),'','## AI 的建議',`- ${AI[a.ai]?.[0]||''}`,...q(8),'','## 備案',plan()].join('\n')}
 
-const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>舊版的烘焙店、採納程度和計算題都拿掉了，論文也換成這兩篇。</li><li>書店、人物、日期和所有金額都是假設的。日期避開了 6 月 9 日端午節。</li><li>寫明機器不能退，也賣不出去，這樣 9 萬元才完全是「以前」的錢。</li><li>四個方法裡，「先請懂的人訂好標準」和「請沒有參與的人決定」都是 3 件對 2 件，缺點不同，都算合適。</li><li>第 3 步放了一件應該繼續的事（說故事），第 4 步也有一件（網路訂書），學生才不會以為賠錢就一定要停。</li><li>第一篇論文的「專家」，在故事裡換成會計玉玲。</li><li>回覆佳宜改成直接看，不用寫；第 5 步改成寫自己的「備案」。</li><li>第 5 步會自動帶入第1到6章寫過的內容，要用同一個瀏覽器。只帶進一部分，就寫缺的那一格；完全帶不進來，可以貼上、直接寫，或先用範例練習。</li><li>「標準」那一格沒有數字，或「哪一天看」沒有寫日期，就不能送出。</li><li>五種擔心的情況，是本工具的教學設計。</li><li>群體決策、聽 AI 的建議、採納程度的計算沒有放，因為和這一章的那句話比較遠。</li></ul></div></details>`;
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>書店、人物、日期和結果都是假設的。日期避開了 6 月 9 日端午節。</li><li>三篇論文的數字都和全文核對過。Simonson 和 Staw（1992）這一版沒有用。</li><li>「先寫下意見」比較合適，「指定一個人專門找問題」標成也可以考慮，因為論文提醒故意反對不一定有用。</li><li>霜淇淋有兩個合適的方案：換人決定、先訂標準。</li><li>「國小想訂霜淇淋」是用來說明：有新的證據，可以再想一想，不是一看到賠錢就停。</li><li>可以一直換答案，計分只看第一次選的。三個研究的猜題不算分。</li><li>第 6 步自動帶入第1到6章的內容，也會顯示第7章舊版寫過的備案。範例練習不會帶過來。</li><li>沒有放：採納程度的計算、邏輯謬誤、真實公司的案例。</li></ul></div></details>`;
 function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
-$('app').innerHTML=[p1,p2,p3,p4,p5][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p>${ta('note',notes[S.step],false,'例如：故事太長、這個說法看不懂',3)}<div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+$('app').innerHTML=[p1,p2,p3,p4,p5,p6][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p><textarea id="note" rows="3" placeholder="例如：故事太長、這個說法看不懂">${esc(notes[S.step])}</textarea><div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
 if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
 const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
-const next=n=>{S.max=Math.max(S.max,n);S.step=n;draw(true)};
-const to=sel=>{draw();[...document.querySelectorAll('main h2')].find(x=>x.textContent.startsWith(sel))?.scrollIntoView({block:'start'})};
 const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const ALLQ=p=>QS.find(x=>x[1]===p)[0].map((_,i)=>p+i);
+const NEED=[[],['m1'],['sp',...ALLQ('p'),...ALLQ('s'),...ALLQ('h')],[...ALLQ('g'),'mt',...ALLQ('c'),...ALLQ('w'),'gd'],[...ALLQ('e'),'st',...ALLQ('x'),'gb'],['ai',...ALLQ('u'),'ga']];
+const miss=ks=>{const k=ks.find(x=>!S.a[x]);if(!k)return 0;const l=document.querySelector(`input[name="${k}"]`)?.closest('fieldset');say(`還有題目沒有選：${l?.querySelector('legend').textContent.replace('（選一個）','')||''}`);l?.scrollIntoView({block:'center'});l?.querySelector('input').focus({preventScroll:true});return 1};
 const DO={
-s1(){if(!S.q1)return say('請先選一個感受。');if(!S.w0.trim())return say('請寫一句話。');S.t.s1=now();next(2)},
-s2(){const m=P.findIndex((p,i)=>!S.k[i]);if(m>=0)return say(`第 ${m+1} 句還沒有判斷。`);S.s2=2;to('五個人說的話')},
-s3(){next(3)},
-s4(){if(!S.w1.trim())return say('請寫下理由。');next(4)},
-guess(){if(!S.guess)return say('先猜一個答案。');S.s4=2;to('13 位主管')},
-fin(){const m=F.findIndex((p,i)=>!S.f[i]);if(m>=0)return say(`第 ${m+1} 件事還沒有決定。`);if(!S.w2.trim())return say('請寫下理由。');S.s4=3;to('你的結果')},
-redo(){S.s4=2;to('這三件事')},
-s5a(){next(5)},
-s5(){const c=S.c,N=/[0-9０-９一二三四五六七八九十兩半]/;if(!V(S.pt))return say('請寫下你想做什麼事。');const m=[['goal','你想讓誰得到什麼'],['num','看什麼數字，到多少就停'],['day','哪一天看'],['by','由誰看'],['alt','停止以後，改成怎麼做']].find(x=>!V(c[x[0]]));if(m)return say(`還沒有寫「${m[1]}」。`);if(!N.test(c.num))return say('「看什麼數字」還沒有數字。請寫出少於多少，或超過多少。');if(!N.test(c.day))return say('「哪一天看」還沒有日期。請寫出幾月幾日。');if(!c.a||!c.b)return say('還有問題沒有回答。');if(c.a==='n')return say('請先把標準寫清楚，再回答第 1 題。');if(c.b==='n')return say('請先把日期提早，再回答第 2 題。');if(!V(c.f))return say('請寫成一兩句話。');S.end=true;S.t.s5=now();to('你的「備案」')},
-ex(){S.pt='熱舞社成果展';S.c.goal='讓晚上要打工、想看卻來不了的同學，中午也看得到成果展。';S.from='ex';to('你想做的事')},
-own(){S.pt='';S.from='';S.c={goal:'',kind:''};S.end=false;to('你想做的事')},
-edit(){S.end=false;to('你想做的事')},
-cpplan(){clip(plan(),'cpp')},
-cpmd(){clip(md(),'cpm')},
+next(){if(miss(NEED[S.step]))return;S.step++;S.max=Math.max(S.max,S.step);draw(true)},
+fin(){if(!V(S.pt)){say('請寫下你想做什麼事。');return $('pt').focus()}if(miss(['kd']))return;
+const n=+S.c.n;if(!V(S.c.n)||!(n>0)||(S.a.kd==='w'&&n>100)){say(S.a.kd==='w'?'請寫 1 到 100 的數字。':'請寫一個大於 0 的數字。');return $('c_n').focus()}
+if(!dt(S.c.dt)||late()){say(late()?'這一天已經過了，請換一個日期。':'請選哪一天看。');return $('c_dt').focus()}
+if(miss(['wh','al','ok']))return;if(S.a.ok==='n'){say('請先換一個更早的日期，再選「來得及」。');return $('c_dt').focus()}
+comp();S.end=true;S.t.end=now();draw();[...document.querySelectorAll('h2')].find(x=>x.textContent==='你的「備案」')?.scrollIntoView()},
+ex(){S.pt='熱舞社成果展';S.from='ex';S.of='';S.c={goal:'讓晚上要打工的同學，中午也看得到成果展',n:'20',dt:'2027-03-12'};S.a.kd='p';draw()},
+own(){S.pt='';S.from='';S.c={goal:''};['kd','wh','al','ok'].forEach(k=>delete S.a[k]);draw()},
+edit(){S.end=false;draw()},cpplan(){clip(plan(),'cpp')},cpmd(){clip(md(),'cpm')},
 copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
-$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]();});
-$('app').addEventListener('input',e=>{const t=e.target,i=t.id;
-if(i==='note')notes[S.step]=t.value;
-else if(['w0','w1','w2','pt'].includes(i))S[i]=t.value;
-else if(i.startsWith('c_'))S.c[i.slice(2)]=t.value;
-else if(['kind','ca','cb'].includes(t.name)){S.c[t.name==='kind'?'kind':t.name[1]]=t.value;draw()}
-else if(t.type==='radio'){if(/^[kf]\d$/.test(t.name))S[t.name[0]][t.name[1]]=t.value;else S[t.name]=t.value;if(t.name==='m')draw()}
-save()});
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+$('app').addEventListener('input',e=>{const t=e.target;if(t.id==='note')notes[S.step]=t.value;else if(t.id==='pt')S.pt=t.value;else if(t.id==='c_n'||t.id==='c_dt'){S.c[t.id.slice(2)]=t.value;$('sent').innerHTML=sent()}else if(t.type==='radio'){const y=t.getBoundingClientRect().top;if(t.name==='kd'&&S.a.kd&&S.a.kd!==t.value)S.c.n='';S.a[t.name]=t.value;S.one[t.name]??=t.value;draw();const n=$(t.id);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}save()});
 $('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
 $('reset').onclick=()=>{S=blank();draw(true)};
-$('go').onclick=()=>{const z=$('who').value==='z',k=+$('jump').value;S=blank();S.q1=z?'o':'a';S.w0=z?'希望廣告有用。':'機器是你決定要買的，為什麼是我的班變少？';S.t.s1=now();S.max=S.step=Math.min(5,Math.floor(k));
-if(k>=3){P.forEach((p,i)=>S.k[i]=z&&i!==1?'f':p[3]);S.s2=2}
-if(k>=3)S.m=z?'b':'c';
-if(k>=4)S.w1=z?'標準是我自己訂的，我最了解店裡的情況。':'我選這個方法，因為霜淇淋和店刊會停下來。但是說故事決定得不合適，因為標準沒有看報名的人變多。';
-if(k>4){S.guess=z?'c':'a';S.s4=2}
-if(k>4.3){F.forEach((p,i)=>S.f[i]=z?'y':p[3]);S.w2=z?'書架花了 4 萬元，停掉太可惜。':'最難決定的是書展，因為去年賺了 5 萬元。但是今年預估會賠 2 萬元，所以我決定停。';S.s4=3}
-if(k>=5){S.pt='熱舞社成果展';S.from='all';S.c.goal='讓晚上要打工、想看卻來不了的同學，中午也看得到成果展。'}
-if(k>5){Object.assign(S.c,{kind:'p',num:'答應中午加演的社員不到 6 位，就不加演。',day:'3 月 12 日（星期五）',by:'系學會的小哲',alt:'把晚上的表演錄影，放到系上群組。',a:'y',b:'y',f:'3 月 12 日（星期五）以前，答應中午加演的社員不到 6 位，就不加演，改成把晚上的表演錄影，放到系上群組。人數由沒有上台的小哲來看。'});S.end=true;S.t.s5=now()}
-if(k===4.3)to('這三件事');else if(k===4.4)to('你的結果');else draw(true)};
-
+$('go').onclick=()=>{const k=+$('jump').value;S=blank();const A={m1:'a',sp:'c',mt:'c',gd:'b',st:'d',gb:'a',ai:'c',ga:'n'};QS.forEach(([Q,p])=>Q.forEach((t,i)=>A[p+i]=t[1]));
+NEED.slice(1,Math.min(k,6)).flat().forEach(x=>S.a[x]=S.one[x]=A[x]);if(k>6){S.a.m2='c';DO.ex();Object.assign(S.a,{wh:'a',al:'c',ok:'y'});comp();S.end=true;S.t.end=now()}S.step=S.max=Math.min(k,6);draw(true)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
-const start=d=>{try{d=d?.S?.v===6?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===6){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+const start=d=>{try{d=d?.S?.v===7?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===7){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
 h?.ready?h.ready(start):start(h?.data);
 }
 </script>
