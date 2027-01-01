@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第14章 團隊與溝通預覽</title>
+<meta name="claude:search" content="管理學工具箱第14章「團隊與溝通」的操作預覽。學生當洗衣店的店長，每個人都把自己的工作做完了，毛衣還是縮水。先選一個方案，再處理四件事：我們是不是一個團隊、說過了為什麼還是做錯、弄錯了敢不敢馬上說、有了 AI 還要不要一起討論，最後再選一次，並寫下自己的活動什麼時候開會、怎麼回報。幾乎都是選擇題，按了馬上看到結果。淺色卡片版面，分六個步驟。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+header,main,.tool>div{max-width:980px;margin:auto;padding-inline:20px}
+h1{font-size:30px;line-height:1.3;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 8px}h3{font-size:18px;margin:14px 0 6px}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:24px}
+.sub{color:var(--sub);font-size:15px}a{color:var(--s);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 16px}
+button:hover{border-color:var(--sub)}button.main{background:var(--s);border-color:var(--s);color:var(--on);font-weight:600}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input[type=text],select,textarea{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px;max-width:100%}textarea{width:100%;display:block;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--bg)}
+.err{color:var(--p);font-weight:600}.err:empty{display:none}
+.tool{background:var(--pbg);padding-block:12px;font-size:15px}.tool button,.tool select{font-size:15px}
+header{padding-top:26px}
+nav{display:flex;gap:4px;margin:16px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;font-weight:600;color:var(--sub)}
+nav button[aria-current]{color:var(--ink);border-color:var(--s)}
+.story{font-size:18px;border-radius:12px;background:var(--sbg);color:var(--sink);padding:18px 22px;margin-bottom:18px}.story p:last-child{margin:0}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}.docs .card{margin:0}
+.num{font-size:26px!important;width:120px;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 8px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:6px 0;cursor:pointer;min-height:44px}.opt:has(input:checked){border-color:var(--s);background:var(--sbg);color:var(--sink)}.opt input{width:18px;height:18px;accent-color:var(--s);flex:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{padding:0;font-weight:600;margin-bottom:4px}
+.chk{border-top:1px solid var(--line);padding-top:16px}.say{font-size:20px;margin:4px 0;color:var(--p);font-weight:600}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:20px;margin:10px 0 16px}
+.q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;font-weight:700}.q small{font-size:14px;font-weight:400;color:var(--sub)}
+.q input{width:84px;text-align:center;font-weight:700}.q input.ok{border:2px solid var(--s);background:var(--sbg);color:var(--sink)}.q input.no{border:2px solid var(--p);background:var(--pbg)}.q .h{font-size:14px;font-weight:600;color:var(--p);max-width:150px;text-align:center}.q .h.g{color:var(--s)}
+.fr{display:inline-flex;flex-direction:column}.fr>span{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 8px}.fr>span+span{border-top:2px solid var(--ink)}
+.msg{background:var(--sbg);color:var(--sink);border-radius:10px;padding:14px 18px;font-size:19px;margin-bottom:14px}.msg.bad{background:var(--pbg);color:var(--ink)}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{cursor:pointer;padding:8px 12px;min-height:44px;font-weight:600;color:var(--s)}details>div{padding:0 14px 8px}
+.good{color:var(--s);font-weight:600}.poor{color:var(--p);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px;font:15px/1.7 inherit;max-height:420px;overflow:auto}
+.seg button[aria-pressed=true]{background:var(--s);color:var(--on);border-color:var(--s)}
+.note{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px}
+@media(max-width:600px){body{font-size:16px}h1{font-size:25px}table{font-size:14px}td,th{padding:6px}.card{padding:15px}.eq{font-size:17px}.q input{width:66px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.src{font-size:15px;color:var(--s);border-color:var(--s)}.src[aria-expanded=true]{background:var(--sbg);color:var(--sink)}
+.paper{border:1px dashed var(--sub);border-radius:8px;background:var(--bg);padding:12px 16px;margin:10px 0}.paper p:last-child{margin:0}
+.ai{border-top:1px solid var(--line);padding:14px 0}.ai>p{font-size:19px;margin:0 0 8px}
+.pick select{width:100%}
+@media(max-width:600px){.scroll td:last-child,.scroll th:last-child{min-width:4.8em}}
+.quote{font-size:17px!important;background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px!important}
+.nw{white-space:nowrap}
+.role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
+.scroll td .sub{line-height:1.5;display:inline-block}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}figure{margin:0}.pics svg{border-radius:10px;width:100%;display:block}figcaption{font-size:16px;margin-top:4px}
+.split{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;margin-bottom:8px}.grid{width:100%;max-width:320px}
+.opt .sub{display:inline-block;line-height:1.5}.opt:has(input:checked) .sub{color:inherit}.opts{align-items:stretch}.opt{height:calc(100% - 12px)}.ai .msg,.card .msg{font-size:17px}
+@media(max-width:600px){.split{grid-template-columns:1fr}.pics{gap:8px}figcaption{font-size:14px}}
+.org{width:100%;max-width:420px}.split .scroll{margin:0}@media(min-width:800px){.split:has(.org){grid-template-columns:400px 1fr}}
+.nums{display:flex;flex-wrap:wrap;gap:0 24px}.nums label{display:block;margin-bottom:12px}.nums input{display:block;margin-top:4px;width:220px}input[type=number],input[type=date]{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px}.tri{border-top:1px dashed var(--line);padding-top:10px}.tri label{flex:1 1 200px}.tri input{width:100%}</style>
+</head>
+<body>
+<div class="tool"><div class="bar"><b>預覽工具（正式網頁不會有）</b><label>直接看 <select id="jump"><option value="1">第 1 步</option><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步</option><option value="5">第 5 步</option><option value="6">第 6 步</option><option value="7">全部完成</option></select></label><button id="go">跳過去</button><button id="reset">從頭開始</button></div></div>
+<header><h1>第14章 團隊與溝通：每個人都把自己的工作做完了，為什麼毛衣還是縮水？</h1><p class="sub">洗衣店開始新的服務三個星期以後，弄錯的衣服從一星期 4 件變成 14 件。</p><nav id="nav" aria-label="步驟"></nav></header>
+<main id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V=s=>String(s??'').trim();
+// ===== 插圖 =====
+const X='#2b2320',man=(x,y,z,s,h,c,m='M-6 28 Q0 33 6 28')=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-26 84 L-24 58 Q-22 46 -10 44 L10 44 Q22 46 24 58 L26 84Z" fill="${c}"/><path d="M-6 34h12v10q-6 7 -12 0Z" fill="${s}"/><ellipse cy="19" rx="16" ry="19" fill="${s}"/><path d="M-17 17 Q-19 -4 0 -4 Q19 -4 17 17 Q13 6 0 6 Q-13 6 -17 17Z" fill="${h}"/><circle cx="-6" cy="19" r="1.9" fill="${X}"/><circle cx="6" cy="19" r="1.9" fill="${X}"/><path d="${m}" fill="none" stroke="${X}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const SK=['#f2cdae','#e9b98f','#edc4a0','#f2cdae'],HR=['#231512','#5a3524','#77706c','#8a5a2b'],CO=['#4a6fa5','#c98a2b','#a8536b','#5d7a3a'];
+const frame=(t,bg,g)=>`<svg viewBox="0 0 300 170" role="img" aria-label="${t}"><rect width="300" height="170" rx="10" fill="${bg}"/><rect y="146" width="300" height="24" fill="#0002"/>${g}</svg>`;
+const bub=(x,y,w,t,c)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}">${t}</text>`;
+// ===== 插圖：開始新服務那天、毛衣縮水那天 =====
+const HAIR=['#3a2620','#231512','#4a2d20','#5a3524'],shirt=(x,y,c,z=1)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M-8 -14 L-20 -8 L-16 2 L-11 0 L-11 16 H11 L11 0 L16 2 L20 -8 L8 -14 Q0 -8 -8 -14Z" fill="${c}" stroke="#0003"/>`,desk='<rect y="122" width="300" height="30" fill="#8fa9b5"/>',mini=(x,i,m,l)=>(l?`<path d="M${x-15} 64 Q${x-17} 50 ${x} 50 Q${x+17} 50 ${x+15} 64 L${x+17} 98 H${x-17}Z" fill="${HAIR[i]}"/>`:'')+man(x,56,.78,SK[i],HAIR[i],CO[i],m);
+const P4=[42,114,186,258],LG=[1,0,1,0],SAD='M-6 31 Q0 26 6 31',FLAT='M-5 29 H5';
+const PICS=`<div class="pics"><figure>${frame('11 月 1 日：四位店員站在桌子後面，牆上寫著今天送洗，隔天就能拿','#dff0f3',bub(150,12,230,'今天送洗，隔天就能拿','#0f5a6e')+P4.map((x,i)=>mini(x,i,undefined,LG[i])).join('')+desk+P4.map((x,i)=>shirt(x,134,['#e7c46a','#d98a7a','#86b58a','#9aa8d6'][i],.8)).join(''))}<figcaption><b>11 月 1 日（星期一）</b>　開始新的服務</figcaption></figure><figure>${frame('11 月 24 日：大人的毛衣縮得很小，四位店員都不開心','#f3ded6',bub(150,12,230,'毛衣變得這麼小！','#7d2219')+P4.map((x,i)=>mini(x,i,[SAD,SAD,FLAT,FLAT][i],LG[i])).join('')+desk+shirt(150,135,'#c96a5a',.5)+'<path d="M112 120 H188 M112 116 V124 M188 116 V124" stroke="#7d2219" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>')}<figcaption><b>11 月 24 日（星期三）</b>　毛衣縮水了</figcaption></figure></div>`;
+// ===== 第 1、6 步 =====
+const M={
+a:['每天早上開會一小時，每個人輪流報告','好處是每個人都聽得到。代價是每天少一小時洗衣服。',['12 件','可能會。毛衣是下午才送來的，早上的會議沒有談到','志豪說：「我聽了四十分鐘，都是和我沒有關係的事。」','每天少洗 10 件衣服'],'會議很長，可是最重要的那句「不能用熱水」，要在交衣服的時候說。',0],
+b:['開一個群組，什麼事都傳','好處是有紀錄。代價是訊息會非常多。',['11 件','可能會。怡君有寫「不能用熱水」，但是志豪沒有看到那一則訊息','一天 80 則訊息。秀玲把通知關掉了','每個人每天要花 40 分鐘看訊息'],'寫下來是對的。可是什麼都傳，重要的事就被蓋過去了。',0],
+c:['一件衣服，由同一個人從頭做到尾','好處是不用交給別人。代價是每個人都要學會全部的工作。',['10 件','比較不會。但是家銘燙壞了兩件襯衫','秀玲說：「我燙衣服十年了，為什麼要去送貨？」','一星期只洗得完 150 件'],'不用交接，就不會說錯。可是每個人的專長都用不到，也做不完。',0],
+d:['交接時說清楚、請對方說一遍重點、寫在單子上，每星期一再一起討論 20 分鐘','好處是弄錯的事，當場就會發現。代價是大家要改變習慣。',['5 件','比較不會。志豪聽完會說一遍：「冷水洗，不能烘。」','家銘開始會問問題。志豪弄錯一件，當天就說了','前兩個星期大家常常忘記，你要一直提醒'],'<b>比較合適。</b>重要的事，在交接的時候說清楚；弄錯的事，每星期一起想辦法。不過還是會弄錯，不會變成 0 件。',1]};
+const MR=['全店一星期弄錯幾件','毛衣這樣的事，還會發生嗎','四個人怎麼樣','代價'],MO='cadb';
+// ===== 第 2 步：團隊、發展階段、任務互依 =====
+const GO={g:'各做各的一群人',t:'一個團隊'},GN={g:'工作群體（working group）',t:'團隊（team）'};
+const GQ=[['志豪：「我把衣服洗乾淨就好。燙得好不好，是秀玲的事。」','g','每個人只對自己的工作負責。'],['四個人說好：「12 月，我們一起把弄錯的降到一星期 5 件。」','t','他們有自己的目標，成果也一起負責。'],['怡君：「要怎麼做，都等店長決定。」','g','只有一個人帶領。'],['怡君請假那天，秀玲主動帶大家重新分工。','t','帶領的工作，大家一起分擔。']];
+const TO={f:'剛認識，很客氣',s:'開始吵架、覺得煩',n:'說好規則，互相幫忙',p:'不用主管說，也做得好'},TN={f:'形成期（forming）',s:'風暴期（storming）',n:'規範期（norming）',p:'績效期（performing）'};
+const TQ=[['家銘第一天上班。大家對他笑一笑，什麼事都來問你。','f',''],['第三個星期，志豪和家銘大聲說：「還沒有乾的衣服，到底誰要處理？」','s','這就是亮白洗衣店現在的樣子。'],['大家說好：單子上沒有打勾的衣服，不能交給下一個人。','n',''],['你休假那天，來了三件急件。四個人自己分好工作，準時送到。','p','']];
+const DO_={p:'各做各的，最後合起來',s:'我做完，交給下一個人',r:'一起做，一邊做一邊改'},DN={p:'匯集式互依（pooled interdependence）',s:'順序式互依（sequential interdependence）',r:'交互式互依（reciprocal interdependence）'};
+const DQ=[['下班以前，每個人打掃自己的位置。','p','開始以前說好怎麼做就可以，不用一直開會。'],['怡君收毛衣，交給志豪洗，再交給秀玲燙。','s','最怕的是<b>交給下一個人</b>的時候，少說了一句話。'],['有一件結婚禮服很難處理。四個人圍在一起，試一下，改一下。','r','這種工作最需要一直說話，也最需要一起討論。']];
+const S2={
+a:['星期五請大家吃飯',['「很好吃！」「家銘很好笑。」','會聊天了，但是衣服要交給誰，還是不知道','花 2,400 元'],'大家變熟了，很好。可是感情好，不等於知道怎麼一起工作。',0],
+b:['請每個人把自己的工作做好，不要管別人',['「好。」','不會。他說：「不是我的事。」','沒有人發現別人弄錯了'],'每個人都做好自己的工作，毛衣還是縮水了。問題在兩個人中間。',0],
+c:['請家銘先看一個月，不要說話',['「他什麼時候才會幫忙？」','不會，他怕說錯話','三個人要做四個人的工作'],'家銘學得到怎麼做，但是沒有人知道他哪裡不懂。',0],
+d:['四個人一起訂一個目標，也說好衣服怎麼交給下一個人',['「一星期弄錯不要超過 5 件，我們試試看。」','會。他問：「單子上沒有寫地址，怎麼辦？」','花一個小時討論，中間還吵了一次'],'<b>比較合適。</b>有共同的目標，也有大家同意的做法。會吵一下很正常，這是變成團隊的過程。',1]};
+const R2=['大家怎麼說','家銘有問題時，會問嗎','代價'];
+// ===== 第 3 步：溝通程序、回饋、方式 =====
+const EO={e:'把想法變成一句話',d:'聽的人自己解讀',n:'有東西干擾',f:'聽的人回應'},EN={e:'編碼（encoding）',d:'解碼（decoding）',n:'雜訊（noise）',f:'回饋（feedback）'};
+const EQ=[['怡君心裡想的是「不能用熱水」。她說出來的是「這件要小心」。','e','意思在這裡少了一半。她以為大家都懂。'],['洗衣機很大聲，怡君還一邊接電話。','n','不只是聲音。心情急、心裡想別的事，也會干擾。'],['志豪想：「小心，就是不要和別的衣服一起洗。」','d','他用自己的經驗去猜。上次說「小心」，是怕衣服染到顏色。'],['志豪點點頭說：「好。」怡君就走了。','f','有回應，可是怡君聽不出來，他懂的是哪一種「小心」。']];
+const BO={i:'告訴她現在的情況',c:'提出疑問',r:'讓她知道我真的聽懂了'},BN={i:'資訊性回饋（informational feedback）',c:'修正性回饋（corrective feedback）',r:'強化性回饋（reinforcing feedback）'};
+const BQ=[['「用冷水的洗衣機，現在還有兩台是空的。」','i',''],['「好，用冷水洗，不能烘，平放晾乾。」','r','他說出了重點，怡君馬上知道他有沒有聽錯。'],['「單子上寫的是一般洗，是不是寫錯了？」','c','這不是找麻煩，是在衣服壞掉以前，先發現問題。']];
+const WO={o:'用說的',w:'要寫下來'},WN={o:'口頭溝通（oral communication）',w:'書面溝通（written communication）'};
+const WQ=[['「水管漏水了，快來幫忙！」','o','很急，要馬上有人來。'],['這件禮服用冷水洗，不能烘，11 月 30 日（星期二）以前要送到。','w','有好幾個重點，也會經過三個人的手。先說，再寫在單子上。'],['12 月 1 日（星期三）開始，洗外套改成 250 元。','w','規定改了，要清楚，以後也查得到。'],['怡君問：「大件的棉被，現在可以洗嗎？」','o','一句話就能回答，不用寫。']];
+const S3={
+a:['請怡君說大聲一點',['「這件要小心！」','還是用熱水洗','不用花錢'],'聲音變大了，意思還是一樣不清楚。',0],
+b:['請怡君多說幾次「要小心」',['「知道了，知道了。」','還是用熱水洗，志豪也有一點不高興','每件多花一分鐘'],'同一句話說三次，還是同一句話。',0],
+c:['不用說，寫在單子上就好',['他看到了：「冷水，不能烘。」','用冷水洗。但是另一件寫的字太小，他看成「可以烘」','不能馬上問，看不懂只能猜'],'寫下來很好，可是怡君不知道他有沒有看懂。',0],
+d:['說出「冷水洗、不能烘」，請志豪說一遍重點，再寫在單子上',['「冷水洗，不能烘。那要平放嗎？」「對，要平放。」','用冷水洗，平放晾乾，大小沒有變','一開始有一點不習慣，像在考試'],'<b>比較合適。</b>說得具體，當場知道他有沒有聽懂，以後也查得到。',1]};
+const R3=['志豪聽到什麼、說什麼','下一件毛衣怎麼樣','代價'];
+const HG={m:'變多',n:'差不多',l:'變少'},HT={l:'變長很多',n:'差不多',s:'變短很多'};
+// ===== 第 4 步：衝突、一起檢討 =====
+const CO_={a:'說出來，一起想辦法',b:'說出來，但是傷害別人',c:'先不說，讓自己冷靜',d:'先不說，問題一直都在'},CN={a:'主動、有建設性',b:'主動、有破壞性',c:'被動、有建設性',d:'被動、有破壞性'};
+const CQ=[['志豪：「你根本不會燙衣服，不要說了。」','b','他只想吵贏。'],['秀玲：「我現在很生氣。先讓我想一下，下午三點再談。」','c','不是不談，是晚一點再好好談。'],['志豪說「隨便你」，心裡很氣，一整天都不和秀玲說話。','d','看起來沒有吵架，可是問題沒有解決。'],['秀玲：「兩種方法都試十件，看哪一種比較快，好不好？」','a','她想的是怎麼把事情做好。']];
+const LO={a:'大家自己想、自己說',n:'為了學習，不是為了處罰',s:'談一件具體的事',m:'聽不只一個人的說法'},LN={a:'主動的自我學習（active self-learning）',n:'以發展為目的（developmental intent）',s:'具體的事件（specific events）',m:'多個資訊來源（multiple information sources）'};
+const LQ=[['你站在前面說了 20 分鐘，四個人只有聽。','a','換成問他們：「你看到了什麼？」'],['你說：「今天談完，弄錯的人扣 500 元。」','n','會被扣錢，就沒有人要說真話了。'],['你說：「大家最近表現都不太好，要加油。」','s','換成：「11 月 23 日那件毛衣，是怎麼變小的？」'],['你請志豪自己回家想一想，明天改進。','m','他不知道怡君當時想說的是什麼。']];
+const S4={
+a:['找出是誰的錯，扣 500 元',['不會。家銘看到一個釦子掉了，偷偷放在口袋裡','16 件，有 3 件是客人自己發現的','大家開始互相怪來怪去'],'大家學到的不是「要小心」，是「不要被發現」。',0],
+b:['告訴大家沒關係，這件事不用再談',['會，說了也不會被罵','14 件，和以前一樣','同樣的錯，下個星期又來一次'],'不罵人是好的。可是沒有人知道，下次要怎麼做才不會弄錯。',0],
+c:['把志豪叫到後面，罵他一頓',['不會。志豪說：「下次我也不說了。」','13 件','怡君不知道，自己那句話也有問題'],'志豪不是唯一弄錯的人。這件毛衣，經過了兩個人。',0],
+d:['四個人一起談 20 分鐘：那天發生什麼事、為什麼、下次怎麼做',['會。家銘說：「其實我昨天也送錯一件。」','9 件','每星期一要晚 20 分鐘開門'],'<b>比較合適。</b>大家都說得出自己看到的，也一起決定下次怎麼做。',1]};
+const R4=['以後弄錯了，大家會馬上說嗎','下個星期弄錯幾件','代價'];
+const HD={n:'差不多',s:'好一點，大約 5%',b:'好很多，大約 25%'},HL={a:'大約 18 分鐘',b:'大約 1 小時',c:'大約半天'};
+// ===== 第 5 步：AI =====
+const UO={f:'這件事，適合當面說嗎？',e:'有沒有寫錯人、時間或數字？',m:'這是我真正想說的嗎？',k:'要不要讓他知道，我用了 AI？'};
+const UQ=[['AI 寫：「您的<b>外套</b>縮水了。」但是客人送來的是毛衣。','e',''],['AI 寫了五行很客氣的話，沒有寫你要賠多少錢、哪一天給。','m','你真正要說的是賠償，不是客氣話。'],['毛衣是客人的奶奶織的，她哭了。你想把 AI 寫的訊息傳給她就好。','f','這種時候，打電話或見面比較好。'],['客人回：「謝謝，這是你自己寫的嗎？」','k','先想好要怎麼回答，不要騙他。']];
+const S5={
+a:['有問題都問 AI，四個人不用再討論',['「AI 說用溫水就可以。」可是單子上寫的是「客人說會縮水」','3 件弄錯，沒有人發現','省下討論的時間，但是弄錯了不知道要問誰'],'AI 不知道客人說過什麼，只有怡君知道。',0],
+b:['不要用 AI，和以前一樣',['「我沒有洗過這種布，只好猜。」','2 件弄錯','沒有看過的布料，要花半小時查'],'可以這樣做。但是 AI 可以告訴你們沒有想到的事，不用有一點可惜。',0],
+c:['AI 寫好給客人的訊息，直接傳出去',['「訊息寫得好漂亮，可是我送的是毛衣，不是外套。」','客人更生氣了，在網路上給一顆星','省 10 分鐘，再花兩天道歉'],'訊息寫得漂亮，不代表寫得對，也不代表是你想說的。',0],
+d:['AI 先寫洗法和訊息，怡君和志豪一起看過，才可以用',['「AI 提醒我們看釦子，這個我沒有想到。」','0 件弄錯。怡君改了一個 AI 寫錯的地方','每件多花 2 分鐘'],'<b>比較合適。</b>AI 補上大家沒有想到的，人補上 AI 不知道的。',1]};
+const R5=['大家怎麼說','特別的衣服，這個星期怎麼樣','代價'];
+const HA={d:'兩個人比較好',n:'差不多',u:'一個人加 AI 好很多'},HB={i:'一個人加 AI',t:'兩個人一起，也用 AI',n:'差不多'};
+const NAMES=['先選一個方案','我們是一個團隊嗎','說過了，為什麼還是做錯','弄錯了，敢馬上說嗎','有了 AI，還要一起討論嗎','再選一次，寫自己的'];
+const blank=()=>({v:1,step:1,max:1,a:{},one:{},pt:'',xp:'',from:'',j:[],i:{},c:{},end:false,t:{}});
+let S=blank(),notes={};
+const KEY='mgmt-ch14-preview-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}},now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>',todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(n,o)=>`<div class="opts">${Object.entries(o).map(([k,t])=>`<label class="opt"><input type="radio" name="${n}" id="${n}_${k}" value="${k}" ${S.a[n]===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const pick=(n,q,o)=>`<fieldset><legend>${q}（選一個）</legend>${opts(n,o)}</fieldset>`;
+const fb=(ok,t)=>`<p class="msg${ok?'':' bad'}" aria-live="polite">${t}</p>`;
+const quiz=(n,q,Q)=>pick(n,q,Q.q)+(S.a[n]?fb(+S.a[n]===Q.ok,Q.f[S.a[n]]):'');
+const ord=(o,k)=>[...k].map(x=>[x,o[x]]),two=(o,k)=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,`<b>${m[0]}</b><br><span class="sub">${m[1]}</span>`])),nm=(o,k='abcd')=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,m[0]]));
+const cl=(b,t)=>`<span class="${b?'good':'poor'}">${t}</span>`,tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const go=t=>err+`<button class="main" data-do="next">${t}</button>`;
+const hasL=(L,p)=>L.every((_,i)=>S.a[p+i]);
+// 一題一題配對。N 是答對以後才介紹的正式名稱
+const match=(L,p,q,O,N)=>L.map((t,i)=>{const k=S.a[p+i],ok=k===t[1];return `<div class="ai"><p>${t[0].includes('<b>')?t[0]:`<b>${t[0]}</b>`}</p>${pick(p+i,q,O)}${k?fb(ok,`${ok?'<b>正確。</b>':`比較合適的是<b>「${O[t[1]]}」</b>。`}${N?`正式的名稱是<b>${N[t[1]]}</b>。`:''}${t[2]||''}`):''}</div>`}).join('');
+const res=(R,x)=>tb(['看什麼','結果'],R.map((r,i)=>[`<b>${r}</b>`,x[i]]));
+const out=(R,x,ok,t)=>`<div aria-live="polite">${res(R,x)}<p class="msg${ok?'':' bad'}">${t}</p></div>`;
+const DOI=u=>`<a href="https://doi.org/${u}">https://doi.org/${u}</a>`;
+const sc=()=>'<p class="role">你現在是：<b>「亮白洗衣店」的店長</b></p>';
+const stage=(n,q,T,R,o)=>{const x=T[S.a[n]];return pick(n,q,nm(T,o))+(x?out(R,x[1],x[3],x[2]):'')};
+const BR='<p class="sub">Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i>. OpenStax.</p>';
+
+function p1(){const m=S.a.m1;return `<div class="story">${sc()}<p>「亮白洗衣店」替客人洗衣服、燙衣服，再送回客人家。<b>你是店長，帶四位店員。</b>一件衣服，會照順序經過四個人：</p><ol style="margin:0 0 12px;padding-left:26px"><li><b>怡君</b>，在櫃檯收衣服，和客人說話。</li><li><b>志豪</b>，負責洗衣服和烘乾。</li><li><b>秀玲</b>，負責燙衣服和包裝，做了十年。</li><li><b>家銘</b>，負責送貨。他是新人，11 月 1 日才來上班。</li></ol></div>${PICS}
+<div class="story"><ul><li><b>2027 年 10 月：</b>全店一星期洗 200 件衣服，弄錯的有 4 件。弄錯，就是洗壞、送錯人，或沒有準時送到。</li><li><b>11 月 1 日（星期一）：</b>開始新的服務：<b>今天送洗，隔天就能拿。</b>家銘也在這一天來上班。</li><li><b>11 月 22 日（星期一）：</b>你算了上星期的數字。一樣洗 200 件，弄錯的變成 <b>14 件</b>。</li><li><b>11 月 24 日（星期三）：</b>一位客人來拿毛衣。毛衣變得很小，已經不能穿了。</li></ul><ul><li>怡君說：「我有告訴志豪，<b>這件要小心</b>。」</li><li>志豪說：「我很小心啊，我<b>單獨洗</b>了這一件。」</li></ul><p>怡君想說的，其實是「不能用熱水」。你想不通：<b>「每個人都把自己的工作做完了，為什麼毛衣還是縮水？」</b></p></div>
+<div class="card"><h2>接下來，你要怎麼做？</h2><p>你只能先選一個做法，做到 <b>12 月 20 日（星期一）</b>。</p>${todo('先憑你現在的想法選一個。最後一步會再選一次，看看你有沒有改變。')}${pick('m1','你選哪一個方案？',two(M,MO))}${m?fb(1,`你先選了<b>「${M[m][0]}」</b>。選得好不好，第 6 步會看到結果。現在先看看，這四個人是不是一個團隊。`):''}${go('下一步：我們是一個團隊嗎')}</div>`}
+
+function p2(){return `<div class="story">${sc()}<p><b>11 月 25 日（星期四）</b>，你問四位店員同一個問題：「你這個星期，最重要的工作是什麼？」</p><ul><li>怡君說：「收衣服要快。」</li><li>志豪說：「洗乾淨。」</li><li>秀玲說：「燙平。」</li><li>家銘說：「準時送到。」</li></ul><p>四個人都很認真。但是<b>沒有一個人說：「把對的衣服，好好地送回給客人。」</b></p></div>
+<div class="card"><h2>一起上班，就是團隊嗎？</h2>${todo('每件事選一個。兩個答案各用兩次。')}${match(GQ,'g','這比較像哪一種？',GO,GN)}${hasL(GQ,'g')?`${tb(['看什麼','工作群體','團隊'],[['<b>誰帶領</b>','一位主要的領導者','大家分擔'],['<b>誰負責</b>','每個人負責自己的','自己和彼此都要負責'],['<b>目的</b>','和公司的使命一樣','有自己的具體目的'],['<b>成果</b>','每個人自己的成果','一起完成的成果']])}<p>工作群體沒有比較差。工作不用交給別人的時候，這樣就夠了（Bright 等人, 2019）。<span class="sub">但是這家店的每一件衣服，都要經過四個人。</span></p><details><summary>團隊要有哪五樣東西？</summary><div>${tb(['要有什麼','在洗衣店'],[['共同的承諾與目的','把對的衣服，好好地送回給客人'],['具體的績效目標','一星期弄錯不超過 5 件'],['互補的技能','有人會洗，有人會燙，有人會和客人說話'],['對做事方法的承諾','大家都同意衣服要怎麼交給下一個人'],['互相負責','看到別人弄錯，會一起處理']])}<p>五個要素來自 Bright 等人（2019），右邊的例子是教學設計。</p></div></details>`:''}</div>
+<div class="card"><h2>為什麼新人來了以後，大家開始吵架？</h2><p>一群人變成團隊，通常會經過四個階段。</p>${todo('每件事選一個。四個答案各用一次。')}${match(TQ,'t','這是哪一個階段？',TO,TN)}${hasL(TQ,'t')?`<p>這是 Tuckman 的<b>團隊發展階段</b>（stages of team development）。四個階段<b>不會一直往前走</b>。有新人加入，或多了新的工作，團隊可能會退回前面的階段（Bright 等人, 2019）。工作結束、團隊解散，叫做<b>解散期</b>（adjourning）。<span class="sub">11 月 1 日，家銘來了，也開始新的服務。兩件事一起發生，所以會吵架很正常。</span></p>`:''}${BR}</div>
+<div class="card"><h2>哪些工作，最需要把話說清楚？</h2>${todo('每件工作選一個。三個答案各用一次。')}${match(DQ,'d','這件工作，四個人怎麼配合？',DO_,DN)}${hasL(DQ,'d')?`<p>大家要靠彼此，才能把工作做好的程度，叫做<b>任務互依</b>（task interdependence）。愈需要靠彼此的工作，愈需要有效的溝通（Ashouri 等人, 2025）。</p><p class="msg"><b>怎麼判斷要不要開會？</b>先問：<b>「我做完以後，別人要接著做嗎？」</b>不用，開始以前說好就可以。要，每次交給別人都要說清楚。要一起做，就固定時間一起討論。<span class="sub">後面這三種安排，是從互依的程度推論的。</span></p><p class="sub">Ashouri, N., Cuconato, G., Ehasz, S. F., Moreno, F. J., Perkins, B. G., Alley, L., De La Haye, D. C., Feddeck, M. V., Gupta, A., Hite-Womack, S., May, K., &amp; Smith, S. G. (2025). Picture perfect: A task interdependence and communication experiential activity for teams. <i>Management Teaching Review, 10</i>(4), 559–575. ${DOI('10.1177/23792981241283733')}</p>`:''}</div>
+<div class="card"><h2>怎麼讓四個人變成一個團隊？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價，可以多比較幾個。')}${stage('s2','你選哪一個方案？',S2,R2,'bdac')}</div>
+<div class="card"><p class="sub">店裡的事、數字和四個方案的結果，都是教學設計。</p>${go('下一步：說過了，為什麼還是做錯')}</div>`}
+
+function p3(){const a=S.a,g=a.hg&&a.ht;return `<div class="story">${sc()}<p><b>11 月 26 日（星期五）</b>，你請怡君和志豪一起，把 11 月 23 日（星期二）交毛衣的那一分鐘，重新演一次。</p><p class="paper" style="color:var(--ink)">怡君一邊接電話，一邊把毛衣放在桌上：「志豪，這件要小心。」<br>志豪點點頭：「好。」</p></div>
+<div class="card"><h2>這句話，在哪裡變了？</h2>${todo('每件事選一個。四個答案各用一次。')}${match(EQ,'e','這是哪一個步驟？',EO,EN)}${hasL(EQ,'e')?`<p>一個人把訊息傳給另一個人，會經過這些步驟，叫做<b>人際溝通程序</b>（interpersonal communication process；Bright 等人, 2019）。每一個步驟，意思都可能改變。<span class="sub">所以「我說過了」，不等於「他聽懂了」。</span></p>`:''}</div>
+<div class="card"><h2>聽的人，可以怎麼回應？</h2><p>這一次，怡君說清楚了：「這件毛衣用冷水洗，不能烘，要平放晾乾。」志豪有三種回應。</p>${todo('每句話選一個。三個答案各用一次。')}${match(BQ,'b','志豪在做什麼？',BO,BN)}${hasL(BQ,'b')?'<p>三種回應都有用，都比只說「好」更清楚。分類來自 Bright 等人（2019）。</p>':''}</div>
+<div class="card"><h2>用說的，還是寫下來？</h2>${todo('每件事選一個。兩個答案各用兩次。')}${match(WQ,'w','這件事，要用哪一種方式？',WO,WN)}${hasL(WQ,'w')?'<p>用說的快，也可以馬上問。寫下來清楚，以後也查得到。表情和動作也會傳達意思，叫做<b>非口語溝通</b>（nonverbal communication；Bright 等人, 2019）。<span class="sub">店長說「沒關係」，可是皺著眉頭，大家會相信你的臉。</span></p>':''}${BR}</div>
+<div class="card"><h2>下一件毛衣，要怎麼交給志豪？</h2>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${stage('s3','你選哪一個方案？',S3,R3,'cbda')}</div>
+<div class="card"><h2>研究怎麼說：交接時說清楚，有用嗎？</h2><p>醫院也要交接。白天的醫師下班以前，要把每一位病人的情況，告訴晚上的醫師。少說一句，可能就會出事。</p><p>研究人員請美國和加拿大的<b>九家醫院</b>，改用同一套交接的方法：照固定的順序說，用說的也用寫的，最後<b>請接手的人說一遍重點</b>。他們也上課、練習，並有人在旁邊給意見。研究一共看了 <b>10,740 次住院</b>。</p>${todo('先猜，再看結果。')}${pick('hg','改用新方法以後，醫療錯誤怎麼樣？',HG)}${pick('ht','用說的交接，花的時間怎麼樣？',HT)}
+${g?`<div aria-live="polite">${fb(a.hg==='l'&&a.ht==='n',a.hg==='l'&&a.ht==='n'?'<b>兩題都猜對了。</b>錯誤變少，時間差不多。':`你猜的是「${HG[a.hg]}」和「${HT[a.ht]}」。答案是<b>錯誤「變少」，時間「差不多」</b>。`)}${tb(['看什麼','以前','以後','p 值'],[['<b>每 100 次住院，有幾件醫療錯誤</b>','24.5 件',cl(1,'18.8 件'),'p &lt; .001'],['<b>接手的人，有說一遍重點</b>','4.6%',cl(1,'46.3%'),'p &lt; .001'],['<b>交接一位病人，要說多久</b>','2.4 分鐘','2.5 分鐘','p = .55']])}<p>準則是 p &lt; .10。前兩項有顯著的改變，第三項沒有。</p>
+<p class="msg"><b>那又如何？</b>有人說「太忙了，沒有時間再說一遍」。你可以請他先試一個星期。交給別人以前，先問自己：<b>「他說得出重點嗎？」</b>說不出來，就還沒有交接完。</p>
+<details><summary>接手的人要說多少？要說哪些事？</summary><div><p>說重點就好，不用全部重複。這套方法有五個部分：情況有多嚴重、病人的摘要、接下來要做的事、可能發生什麼事和怎麼辦、接手的人說一遍重點。</p><p>第 6 步把它簡化成三句話，讓你用在自己的活動。</p></div></details>
+<details><summary>想多了解這個研究</summary><div><ul><li>病人因為錯誤受到傷害的情形，也從每 100 次住院 4.7 件變成 3.3 件（p &lt; .001）。</li><li>九家醫院裡，六家的錯誤明顯變少，三家沒有明顯的改變。</li><li>它是比較以前和以後，作者說不能確定一定是新方法造成的。</li><li>九家醫院同時改了好幾件事，所以不知道哪一件最有用，也不能說只靠「說一遍重點」就有效。</li><li>它研究的是兒科的醫師。用在洗衣店是推論。</li></ul></div></details>
+<p class="sub">Starmer, A. J., Spector, N. D., Srivastava, R., West, D. C., Rosenbluth, G., Allen, A. D., et al. (2014). Changes in medical errors after implementation of a handoff program. <i>The New England Journal of Medicine, 371</i>(19), 1803–1812. ${DOI('10.1056/NEJMsa1405556')}</p></div>`:''}</div>
+<div class="card"><p class="sub">毛衣的故事和四個方案的結果，都是教學設計。</p>${go('下一步：弄錯了，敢馬上說嗎')}</div>`}
+
+function p4(){const a=S.a,g=a.hd&&a.hl;return `<div class="story">${sc()}<p><b>11 月 29 日（星期一）</b>早上，志豪來找你。他小聲說：</p><p><b>「其實 23 日晚上，我就發現毛衣變小了。可是上次家銘送錯地址，你在大家面前罵了他十分鐘。我不敢說。」</b></p><p>如果志豪那天晚上就說，你可以先打電話給客人，不用等她自己發現。</p></div>
+<div class="card"><h2>意見不一樣，要怎麼說？</h2><p>同一天，秀玲和志豪也吵起來了。秀玲想等衣服全乾了再燙，志豪想趁還有一點濕就燙。</p>${todo('每句話選一個。四個答案各用一次。')}${match(CQ,'c','這是哪一種反應？',CO_,CN)}${hasL(CQ,'c')?`<p>意見不一樣，叫做<b>衝突</b>（conflict）。處理得不好，大家會不信任，也會影響工作。處理得好，可以帶出新的想法（Bright 等人, 2019）。<span class="sub">所以不用怕大家意見不一樣，要看他們怎麼說。也不是吵得愈多愈好。</span></p>${BR}`:''}</div>
+<div class="card"><h2>怎樣才算「一起檢討」？</h2><p>做完一件事以後，大家一起看發生了什麼、學到什麼，叫做<b>事後檢討</b>（debrief）。要有四個條件。下面四種做法，都<b>少了一個</b>。</p>${todo('每種做法選一個。四個答案各用一次。')}${match(LQ,'l','這種做法，少了哪一個條件？',LO,LN)}${hasL(LQ,'l')?'<p>四個條件來自 Tannenbaum &amp; Cerasoli（2013）。例子是教學設計。</p>':''}</div>
+<div class="card"><h2>毛衣這件事，你要怎麼處理？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價。')}${stage('s4','你選哪一個方案？',S4,R4,'dbac')}</div>
+<div class="card"><h2>研究怎麼說：一起檢討，真的有用嗎？</h2><p>研究人員把以前的研究合在一起看，一共有 <b>46 組資料、2,136 個人或團隊</b>。很多是醫療和軍隊的團隊。他們比較「做完以後一起檢討」和「沒有檢討」，哪一種表現比較好。</p>${todo('先猜，再看結果。')}${pick('hd','有檢討的，表現比沒有檢討的好多少？',HD)}${pick('hl','平均來說，檢討一次要多久？',HL)}
+${g?`<div aria-live="polite">${fb(a.hd==='b'&&a.hl==='a',a.hd==='b'&&a.hl==='a'?'<b>兩題都猜對了。</b>表現好大約 25%，一次大約 18 分鐘。':`你猜的是「${HD[a.hd]}」和「${HL[a.hl]}」。答案是<b>「好很多，大約 25%」和「大約 18 分鐘」</b>。`)}${tb(['看哪些資料','有檢討的，表現好多少','效果量'],[['<b>全部的資料</b>',cl(1,'25%'),'d = .67'],['<b>拿掉三個特別高的結果</b>',cl(1,'21%'),'d = .54'],['<b>只看真實的工作</b>',cl(1,'21%'),'d = .56']])}<p>檢討的時間比較長，效果也沒有明顯比較好（r = .08，不顯著）。</p>
+<p class="msg"><b>那又如何？</b>不用開很久的會。開會以前，先問四件事：<b>「談哪一件事？每個人都會說嗎？聽得到不同的說法嗎？說了會不會被罰？」</b></p>
+<details><summary>想多了解這個研究</summary><div><ul><li>46 組資料裡，40 組是模擬的練習，只有 6 組是真實的工作。</li><li>很多研究不是隨機分組，所以不能確定表現變好，全部都是因為檢討。</li><li>團隊檢討時，談的是「團隊怎麼一起做」，看的也是團隊的表現，效果比較大。</li><li>它沒有研究「每星期一 20 分鐘」，這個安排是推論。</li></ul></div></details>
+<p class="sub">Tannenbaum, S. I., &amp; Cerasoli, C. P. (2013). Do team and individual debriefs enhance performance? A meta-analysis. <i>Human Factors, 55</i>(1), 231–245. ${DOI('10.1177/0018720812448394')}</p></div>`:''}</div>
+<div class="card"><h2>為什麼志豪不敢說？</h2><p>團隊裡的人都相信，在這裡提出問題、承認錯誤是安全的，叫做團隊的<b>心理安全</b>（psychological safety；Edmondson, 1999）。<span class="sub">它不是感情好，也不是做錯了都沒關係。</span></p><p>一項研究看了一家製造公司的 51 個團隊：心理安全愈高的團隊，愈常請教別人、討論錯誤，而這些行為又和比較好的表現有關。這是一家公司的資料，只能說有關，不能說一定會變好。</p><p class="msg">大家會看你怎麼對待<b>第一個</b>說出錯誤的人。志豪今天說了，你的第一句話可以是：<b>「謝謝你告訴我。那天晚上發生什麼事？」</b><span class="sub">這句話是教學設計。</span></p><p class="sub">Edmondson, A. (1999). Psychological safety and learning behavior in work teams. <i>Administrative Science Quarterly, 44</i>(2), 350–383. ${DOI('10.2307/2666999')}</p></div>
+<div class="card"><p class="sub">店裡的事、件數和四個方案的結果，都是教學設計。</p>${go('下一步：有了 AI，還要一起討論嗎')}</div>`}
+
+function p5(){const a=S.a,g=a.ha&&a.hb;return `<div class="story">${sc()}<p><b>11 月 30 日（星期二）</b>，總公司送來一套 AI。拍一張衣服的照片，它會告訴你怎麼洗，也會替你寫訊息給客人。</p><p>總公司說：<b>「以後有問題，一個人問 AI 就好，不用再找同事討論。」</b></p></div>
+<div class="card"><h2>研究怎麼說：一個人加 AI，比得上兩個人嗎？</h2><p>研究人員請寶僑公司（Procter &amp; Gamble）的 <b>791 位</b>員工，花一天替公司想新產品。他們用抽籤分成四組：</p><ul><li>一個人，不用 AI</li><li>兩個人，不用 AI</li><li>一個人，用 AI</li><li>兩個人，也用 AI</li></ul><p>兩個人一組時，一位懂技術，一位懂市場。</p>${todo('先猜，再看結果。')}${pick('ha','「一個人加 AI」和「兩個人，不用 AI」，哪一個想出來的產品比較好？',HA)}${pick('hb','哪一組最容易想出<b>最好的前 10%</b>？',HB)}
+${g?`<div aria-live="polite">${fb(a.ha==='n',`${a.ha==='n'?'<b>第一題你猜對了。</b>':`第一題，你猜的是「${HA[a.ha]}」。`}答案是<b>「差不多」</b>。`)}${fb(a.hb==='t',`${a.hb==='t'?'<b>第二題你猜對了。</b>':`第二題，你猜的是「${HB[a.hb]}」。`}答案是<b>「兩個人一起，也用 AI」</b>。`)}${tb(['和「一個人，不用 AI」比','品質高多少','進入前 10% 的機會，多多少'],[['<b>兩個人，不用 AI</b>','0.24 個標準差（p &lt; .05）','多 3.7 個百分點（不顯著）'],['<b>一個人，用 AI</b>',cl(1,'0.37 個標準差（p &lt; .01）'),'多 1.9 個百分點（不顯著）'],['<b>兩個人，也用 AI</b>',cl(1,'0.39 個標準差（p &lt; .01）'),cl(1,'多 9.2 個百分點（p &lt; .05）')]])}<p>看平均，一個人加 AI 就差不多了。但是要做到<b>最好的前 10%</b>，兩個人一起用 AI，機會比一個人用 AI 高（p = .061；準則是 p &lt; .10，達到顯著）。</p>
+<p class="msg"><b>那又如何？</b>先問：<b>「這件事做到普通好就可以，還是一定要做到很好？」</b>普通的事，一個人問 AI 就可以。很重要的事，例如奶奶織的毛衣，找另一個懂的人一起看。</p>
+<details><summary>想多了解這個研究</summary><div><ul><li>沒有 AI 時，懂技術的人多想技術，懂市場的人多想市場。用了 AI，兩種人都想得比較平衡。</li><li>「兩個人，也用 AI」和「兩個人，不用 AI」比，進入前 10% 的機會沒有顯著的差別（p = .190）。</li><li>只有一家公司、一天，而且是線上合作，兩個人大多不認識。天天一起上班的團隊，不一定一樣。</li><li>它研究的是想新產品，不是洗衣服。用在這家店是推論。</li></ul></div></details>
+<p class="sub">Dell’Acqua, F., et al. (2026). The cybernetic teammate: A field experiment on generative AI and teamwork. <i>Organization Science, 37</i>(4), 1217–1242. ${DOI('10.1287/orsc.2025.20702')}</p></div>`:''}</div>
+<div class="card"><h2>AI 寫的訊息，可以直接傳嗎？</h2><p>你請 AI 寫訊息給毛衣縮水的客人。傳出去以前，有四個問題要先想。</p>${todo('每件事選一個。四個答案各用一次。')}${match(UQ,'u','這時候，應該先問哪一個問題？',UO,0)}${hasL(UQ,'u')?'<p>以後用 AI 寫訊息，都可以先問這四個問題。<span class="sub">四個問題是教學設計。</span></p>':''}</div>
+<div class="card"><h2>這套 AI，你要怎麼用？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價。')}${stage('s5','你選哪一個方案？',S5,R5,'acdb')}</div>
+<div class="card"><p class="sub">店裡的事和四個方案的結果，都是教學設計。</p>${go('最後一步：再選一次')}</div>`}
+// ===== 第 6 步：帶入前面幾章的工作，寫自己的「什麼時候開會、怎麼回報」 =====
+// 給第15章以後用：pt 題目；j 工作（n、w）；c.job、who、to、when、now、next、iff、how、back、where、err、day、f（合成的一句話）。from 是 ex 就是範例，不要帶；範例的題目放在 xp。
+const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)&&k!==KEY).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;const l=n>=10?x.j:n===1?x.pj:[];return {pt,js:(Array.isArray(l)?l:[]).filter(j=>V(j?.n)).map(j=>({n:V(j.n),w:n>=10?V(j.w):''}))}}catch(e){}}};
+const pull=()=>{if(S.end||S.from||V(S.pt))return;const o=[13,12,11,10,9,8,7,6,5,4,3,2,1].map(old).filter(Boolean);if(!o.length)return;S.pt=o[0].pt;S.j=(o.find(x=>x.pt===S.pt&&x.js.length)?.js||[]).slice(0,6);S.from=S.j.length?'all':'some'};
+const HJ=['借場地','做海報','準備器材','收錢和記帳','活動結束以後打掃'];
+const jobs=()=>S.j.length?S.j:HJ.map(n=>({n,w:''}));
+const FROM={all:'你想做的事和工作，已經從前面幾章帶過來。其他用選的，再寫幾句話。',some:'你想做的事，已經從前面幾章帶過來。下面的工作是常見的例子，選最接近的一個。',ex:'<b>這是範例，不是你自己的執行表。</b>','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。寫下活動名稱，其他用選的，再寫幾句話。'};
+const T=()=>S.from==='ex'?S.xp:V(S.pt);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())},pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null},dt=s=>{const d=pd(s);return d?`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（星期${'日一二三四五六'[d.getDay()]}）`:''};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+// 三種配合的方式：說明、什麼時候一起說話
+const KD={p:['各做各的，最後合起來','開始以前說好怎麼做，全部做完時再說一次'],s:['我做完，交給下一個人','每次交給下一個人的時候，都要說清楚'],r:['一起做，一邊做一邊改','每星期固定一天，一起討論 20 分鐘']};
+const RB={a:'「請你說一遍，接下來你要做什麼？」',b:'「聽懂了嗎？」',c:'「有問題再問我。」'},RF={a:'他說得出重點，你才知道他真的聽懂了。',b:'大部分的人都會說「懂了」，像志豪一樣。請換一句。',c:'他不知道自己聽錯了，就不會來問你。請換一句。'};
+const WR={a:'大家都看得到的工作表',b:'群組裡釘選的訊息',c:'貼在東西上面的紙條'};
+const ER={a:'「那時候發生什麼事？我們下次怎麼做？」',b:'「是誰弄錯的？」',c:'「沒關係，不用談了。」'},EF={a:'大家說得出發生什麼事，也會一起想下次怎麼做。',b:'大家會怕被罵，下次就不說了。請換一句。',c:'沒有人被罵，但是下次還是會弄錯。請換一句。'};
+// 接手的人：其他工作的負責人
+const tos=()=>jobs().map((j,i)=>[String(i),j]).filter(([i])=>i!==S.a.jk).map(([i,j])=>[i,j.w?`${j.w}（${j.n}）`:`負責「${j.n}」的人`]).concat([['all','所有一起做的人']]);
+const comp=()=>{const a=S.a,i=S.i,j=jobs()[a.jk],to=tos().find(x=>x[0]===a.to)?.[1]||'',k=KD[a.dp],x3=V(i.now)&&V(i.next)&&V(i.iff)&&V(i.how),ok=j&&to&&k&&x3&&a.rb==='a'&&a.wr&&a.er==='a'&&dt(i.d);S.c={job:j?.n||'',who:j?.w||'',to,when:k?k[1]:'',now:V(i.now),next:V(i.next),iff:V(i.iff),how:V(i.how),back:a.rb==='a'?RB.a:'',where:WR[a.wr]||'',err:a.er==='a'?ER.a:'',day:dt(i.d),f:ok?`「${j.n}」做完以後，要告訴${to}：現在做到${V(i.now)}；接下來請${V(i.next)}；如果${V(i.iff)}，就${V(i.how)}。再請對方說一遍重點。`:''}};
+const gap='<span class="sub">還沒有寫</span>';
+const rows=()=>{const c=S.c;return [['要交給別人的工作',c.job+(c.who?`（${c.who}負責）`:'')],['交給誰',c.to],['什麼時候要說',c.when],['現在的情況',c.now?`現在做到${c.now}`:''],['接下來要做的事',c.next?`接下來請${c.next}`:''],['如果有問題',c.iff&&c.how?`如果${c.iff}，就${c.how}`:''],['請對方說一遍',c.back],['寫在哪裡',c.where],['弄錯的時候，先說',c.err],['第一次一起討論',c.day?`${c.day}，20 分鐘`:'']]};
+const sheet=()=>`<div class="paper"><p style="font-size:19px"><b>執行表：${esc(T())||'（還沒有名稱）'}</b></p><p>什麼時候開會、怎麼回報</p>${S.from==='ex'?'<p class="poor">這是範例練習，不是你自己的執行表。</p>':''}<div class="scroll" style="margin:0"><table>${rows().map(r=>`<tr><th style="width:9em">${r[0]}</th><td>${esc(r[1])||gap}</td></tr>`).join('')}</table></div></div>`;
+const plan=()=>[...(S.from==='ex'?['（這是範例練習，不是自己的執行表）']:[]),`執行表：${T()}`,'什麼時候開會、怎麼回報',...rows().map(r=>`${r[0]}：${r[1]||''}`)].join('\n');
+const QS=[[GQ,'g',GO],[TQ,'t',TO],[DQ,'d',DO_],[EQ,'e',EO],[BQ,'b',BO],[WQ,'w',WO],[CQ,'c',CO_],[LQ,'l',LO],[UQ,'u',UO]];
+const SCORE=()=>{const L=QS.flatMap(([Q,p])=>Q.map((t,i)=>[p+i,t[1]]));return [L.filter(([k,v])=>S.one[k]===v).length,L.length]};
+const sec=(i,q,h)=>`<div class="chk"><h3 style="margin-top:0">${i}. ${q}</h3>${h}</div>`;
+const tx=(k,l,p)=>`<label for="i_${k}" style="display:block;margin-bottom:10px"><b>${l}</b><input type="text" id="i_${k}" style="width:100%;margin-top:4px" value="${esc(S.i[k])}" placeholder="例如：${p}"></label>`;
+const form=()=>{const a=S.a,j=jobs()[a.jk];return `<div class="card"><h2>換你：什麼時候開會、怎麼回報？</h2><p>毛衣會縮水，是因為交給別人的時候少說了一句話。你要辦的活動，也有工作要交給別人。<b>現在先把要說的話寫好。</b></p><p class="msg">${FROM[S.from]}</p>${S.from==='ex'?`<p><b>想做的事：</b>${esc(S.xp)}</p><p><button data-do="own">換成自己想做的事</button></p>`:`<label for="pt"><b>你想做什麼事？</b></label><input type="text" id="pt" style="width:100%;margin:4px 0 12px" value="${esc(S.pt)}" placeholder="例如：熱舞社成果展">${S.from?'':'<p><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}`}
+${sec(1,'哪一件工作做完以後，別人要接著用？',pick('jk','選一件工作',Object.fromEntries(jobs().map((j,i)=>[i,esc(j.n)+(j.w?`<br><span class="sub">${esc(j.w)}負責</span>`:'')]))))}
+${j?sec(2,`「${esc(j.n)}」做完以後，要告訴誰？`,pick('to','選一個人',Object.fromEntries(tos().map(([k,t])=>[k,esc(t)]))))+sec(3,'他們的工作，怎麼配合？',pick('dp','選最像的一種',Object.fromEntries(Object.entries(KD).map(([k,v])=>[k,v[0]])))+(a.dp?fb(1,`所以，<b>${KD[a.dp][1]}</b>。`):''))+sec(4,'交給對方的時候，要說哪三件事？',`<p>把句子接著寫完。不要寫「快好了」「小心一點」，要寫出數量、時間或地點。</p>${tx('now','現在做到……','三樓的教室已經借好，還沒有付錢')}${tx('next','接下來請……','小美在 5 月 3 日以前，把地點寫在海報上')}<div class="nums tri">${tx('iff','如果……','教室臨時不能用')}${tx('how','就……','馬上打電話給我，改用一樓的教室')}</div>`)+sec(5,'怎麼知道對方聽懂了？',pick('rb','選一句話',RB)+(a.rb?fb(a.rb==='a',RF[a.rb]):''))+sec(6,'這三件事，另外寫在哪裡？',pick('wr','選一個地方，三個都可以',WR))+sec(7,'有人弄錯了，你的第一句話是什麼？',pick('er','選一句話',ER)+(a.er?fb(a.er==='a',EF[a.er]):''))+sec(8,'哪一天，大家第一次一起討論 20 分鐘？',`<div class="nums"><label for="i_d"><b>選一天</b><input type="date" id="i_d" min="${iso(today())}" value="${esc(S.i.d)}"></label></div>`):''}
+<div class="chk"><h3 style="margin-top:0">你的執行表</h3><div id="sent">${sheet()}</div></div>
+${err}<button class="main" data-do="fin">完成我的執行表</button><p class="sub" style="margin:10px 0 0">三句話是從 Starmer 等人（2014）的五個部分簡化的。開會的時間和其他問句，是依照這一章的內容設計的練習。</p></div>`};
+
+function p6(){pull();comp();const a=S.a,m=a.m2,s=SCORE();return `<div class="story">${sc()}<p>現在，<b>回到 11 月 24 日（星期三）</b>，毛衣縮水的那一天。如果可以再選一次，你會怎麼做？</p></div>
+<div class="card"><h2>再選一次</h2><p>第 1 步，你選的是<b>「${M[a.m1]?.[0]||''}」</b>。</p>${pick('m2','這一次，你要怎麼做？',two(M,MO))}${m?`<div aria-live="polite"><h3>12 月 20 日（星期一）的結果</h3><p class="sub">10 月，一星期弄錯 4 件。開始新的服務以後，弄錯 14 件。</p>${res(MR,M[m][2])}<p class="msg${M[m][4]?'':' bad'}">${M[m][3]}</p><p>${a.m1===m?'你兩次選一樣的方案。':`你從「${M[a.m1]?.[0]}」改成「${M[m][0]}」。`}想一想：前面哪一件事，最影響你這次的決定？</p></div>
+<details><summary>比較四個方案</summary><div>${tb(['方案',...MR],[...MO].map(k=>M[k]).map(x=>[`<b>${x[0]}</b>`,...x[2]]))}<p>開會和群組不是沒有用。這次的問題是：重要的那句話，沒有在交給下一個人的時候說清楚。</p><p class="sub">結果是教學設計。</p></div></details>
+<p>這一章有 ${s[1]} 題配對題，你第一次就選對 <b>${s[0]}</b> 題。</p>`:''}</div>
+${m?`<div class="story"><p><b>這一章只要記住一句話：說了不算，對方聽懂了才算。</b></p></div>
+${S.end?`<div class="card"><h2>你的執行表</h2>${sheet()}<p><button class="main" data-do="cpplan">複製執行表</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p><b>要注意：</b>寫好以後，真的說給對方聽，再請他說一遍重點。他說不出來的地方，就是要改的地方。</p><p style="margin:0">第15章會接著想：哪一天檢查什麼，沒有達到怎麼辦？</p></div><div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:form()}`:''}`}
+function md(){const a=S.a,q=(...n)=>n.flatMap(i=>{const [Q,p,O]=QS[i];return Q.map((t,i)=>`- ${t[0].replace(/<[^>]+>/g,'')} → ${O[t[1]]}（${S.one[p+i]===t[1]?'第一次就選對':'第一次選的是別的答案'}）`)});return ['# 第14章 團隊與溝通',`完成時間：${S.t.end||''}`,'','## 兩次選擇',`- 第一次：${M[a.m1]?.[0]||''}`,`- 第二次：${M[a.m2]?.[0]||''}`,'','## 我們是一個團隊嗎',`- ${S2[a.s2]?.[0]||''}`,...q(0,1,2),'','## 說過了，為什麼還是做錯',`- ${S3[a.s3]?.[0]||''}`,...q(3,4,5),'','## 弄錯了，敢馬上說嗎',`- ${S4[a.s4]?.[0]||''}`,...q(6,7),'','## 有了 AI，還要一起討論嗎',`- ${S5[a.s5]?.[0]||''}`,...q(8),'','## 自己的執行表',plan()].join('\n')}
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>亮白洗衣店、人物、日期、數字和結果，都是假設的。</li><li>三篇論文的數字都和全文核對過。</li><li>「每星期一一起討論 20 分鐘」研究沒有測試過，是推論。</li><li>每一題都可以一直換答案，計分只看第一次選的。</li><li>第 6 步自動帶入第13章的工作；沒有第13章，就用第12、11、10或1章的工作。範例練習不會帶到後面的章。</li><li>沒有放：溝通正確率和心理安全分數的計算、團隊多元性、看圖溝通活動、真實公司的案例。</li></ul></div></details>`;
+function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
+$('app').innerHTML=[p1,p2,p3,p4,p5,p6][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p><textarea id="note" rows="3" placeholder="例如：故事太長、這個說法看不懂">${esc(notes[S.step])}</textarea><div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
+const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
+const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const ALLQ=p=>QS.find(x=>x[1]===p)[0].map((_,i)=>p+i);
+const NEED=[[],['m1'],[...ALLQ('g'),...ALLQ('t'),...ALLQ('d'),'s2'],[...ALLQ('e'),...ALLQ('b'),...ALLQ('w'),'s3','hg','ht'],[...ALLQ('c'),...ALLQ('l'),'s4','hd','hl'],['ha','hb',...ALLQ('u'),'s5']];
+const miss=ks=>{const k=ks.find(x=>!S.a[x]);if(!k)return 0;const l=document.querySelector(`input[name="${k}"]`)?.closest('fieldset');say(`還有題目沒有選：${l?.querySelector('legend').textContent.replace('（選一個）','')||''}`);l?.scrollIntoView({block:'center'});l?.querySelector('input').focus({preventScroll:true});return 1};
+const bad=(id,t)=>{say(t);const e=$(id);e?.scrollIntoView({block:'center'});e?.focus({preventScroll:true});return 1};
+const DO={
+next(){if(miss(NEED[S.step]))return;S.step++;S.max=Math.max(S.max,S.step);draw(true)},
+fin(){const a=S.a;if(!T())return bad('pt','請寫下你想做什麼事。');if(miss(['jk','to','dp']))return;
+for(const [k,l] of [['now','現在做到……'],['next','接下來請……'],['iff','如果……'],['how','就……']])if(!V(S.i[k]))return bad('i_'+k,`第 4 題，「${l}」還沒有寫。`);
+if(miss(['rb']))return;if(a.rb!=='a')return bad('rb_a','第 5 題，請換成可以知道他有沒有聽懂的話。');if(miss(['wr','er']))return;if(a.er!=='a')return bad('er_a','第 7 題，請換成可以一起想辦法的話。');
+if(!dt(S.i.d))return bad('i_d','第 8 題，請選哪一天一起討論。');if(pd(S.i.d)<today())return bad('i_d','第 8 題，這一天已經過了，請選今天或以後的日期。');
+comp();S.end=true;S.t.end=now();draw();[...document.querySelectorAll('h2')].find(x=>x.textContent==='你的執行表')?.scrollIntoView()},
+ex(){DO.clr();S.pt='';S.xp='熱舞社成果展';S.from='ex';S.j=[{n:'借場地',w:'小美'},{n:'做海報',w:'大明'},{n:'活動結束以後打掃',w:'阿凱'}];const d=today();d.setDate(d.getDate()+7);S.i={now:'三樓的教室已經借好，還沒有付錢',next:'大明在星期五以前，把地點和時間寫在海報上',iff:'教室臨時不能用',how:'馬上打電話給大明，先不要印海報',d:iso(d)};Object.assign(S.a,{jk:'0',to:'1',dp:'s',rb:'a',wr:'a',er:'a'});draw()},
+clr(){['jk','to','dp','rb','wr','er'].forEach(k=>delete S.a[k]);S.i={};S.j=[];S.end=false},
+own(){DO.clr();S.pt=S.xp=S.from='';draw()},
+edit(){S.end=false;draw()},cpplan(){clip(plan(),'cpp')},cpmd(){clip(md(),'cpm')},
+copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+$('app').addEventListener('input',e=>{const t=e.target;if(t.id==='note')notes[S.step]=t.value;else if(t.id==='pt'||t.id.startsWith('i_')){if(t.id==='pt')S.pt=t.value;else S.i[t.id.slice(2)]=t.value;comp();$('sent').innerHTML=sheet()}else if(t.type==='radio'){const y=t.getBoundingClientRect().top;S.a[t.name]=t.value;S.one[t.name]??=t.value;if(t.name==='jk')delete S.a.to;draw();const n=$(t.id);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}save()});
+$('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
+$('reset').onclick=()=>{S=blank();draw(true)};
+$('go').onclick=()=>{const k=+$('jump').value;S=blank();const A={m1:'a',s2:'d',s3:'d',s4:'d',s5:'d',hg:'l',ht:'n',hd:'b',hl:'a',ha:'n',hb:'t'};QS.forEach(([Q,p])=>Q.forEach((t,i)=>A[p+i]=t[1]));
+NEED.slice(1,Math.min(k,6)).flat().forEach(x=>S.a[x]=S.one[x]=A[x]);if(k>6){S.a.m2='d';DO.ex();comp();S.end=true;S.t.end=now()}S.step=S.max=Math.min(k,6);draw(true)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
+const start=d=>{try{d=d?.S?.v===1?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
