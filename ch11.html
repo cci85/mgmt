@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第11章 人力資源預覽</title>
-<meta name="claude:search" content="管理學工具箱第11章「人力資源」的操作預覽。學生先當沒有被營隊選上的怡君，再當隊長，判斷五個選人的理由、選一個選隊員的做法、看面談方法的研究、決定三件缺人的事要怎麼補，最後替自己的執行表寫出還缺什麼樣的人：要會做什麼、要問他哪一句話。淺色卡片版面，分五個步驟，也可以看範例答案。">
+<meta name="claude:search" content="管理學工具箱第11章「人力資源」的操作預覽。學生當親子餐廳店長，先選一個方案，再處理四件事：找人要問什麼、有人做不好怎麼說、怎麼留住人、AI 可以打考績嗎，最後再選一次，並用選的寫出自己的活動還缺什麼樣的人。幾乎都是選擇題，按了馬上看到結果。淺色卡片版面，分六個步驟。">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -54,184 +54,219 @@ details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{c
 .nw{white-space:nowrap}
 .role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
 .scroll td .sub{line-height:1.5;display:inline-block}
-</style>
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}figure{margin:0}.pics svg{border-radius:10px;width:100%;display:block}figcaption{font-size:16px;margin-top:4px}
+.split{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;margin-bottom:8px}.grid{width:100%;max-width:320px}
+.opt .sub{display:inline-block;line-height:1.5}.opt:has(input:checked) .sub{color:inherit}.opts{align-items:stretch}.opt{height:calc(100% - 12px)}.ai .msg,.card .msg{font-size:17px}
+@media(max-width:600px){.split{grid-template-columns:1fr}.pics{gap:8px}figcaption{font-size:14px}}
+.org{width:100%;max-width:420px}.split .scroll{margin:0}@media(min-width:800px){.split:has(.org){grid-template-columns:400px 1fr}}
+.nums{display:flex;flex-wrap:wrap;gap:0 24px}.nums label{display:block;margin-bottom:12px}.nums input{display:block;margin-top:4px;width:220px}input[type=number],input[type=date]{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px}.tri{border-top:1px dashed var(--line);padding-top:10px}.tri label{flex:1 1 200px}.tri input{width:100%}</style>
 </head>
 <body>
-<div class="tool"><div class="bar">
-<b>預覽工具（正式網頁不會有）</b>
-<label>用 <select id="who"><option value="z">只憑感覺的選法</option><option value="j">比較合適的選法</option></select></label>
-<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3" selected>第 3 步：選一個做法</option><option value="4">第 4 步：研究怎麼說</option><option value="4.3">第 4 步：決定三件事</option><option value="4.4">第 4 步：結果</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
-<button id="go">跳過去</button><button id="reset">從頭開始</button>
-</div></div>
-<header><h1>第11章 人力資源：還缺什麼樣的人？</h1><p class="sub">帶過小朋友的人，為什麼沒有選上？</p><nav id="nav" aria-label="步驟"></nav></header>
+<div class="tool"><div class="bar"><b>預覽工具（正式網頁不會有）</b><label>直接看 <select id="jump"><option value="1">第 1 步</option><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步</option><option value="5">第 5 步</option><option value="6">第 6 步</option><option value="7">全部完成</option></select></label><button id="go">跳過去</button><button id="reset">從頭開始</button></div></div>
+<header><h1>第11章 人力資源：都加薪了，為什麼人還是一直走？</h1><p class="sub">親子餐廳替每個人加薪，新人兩個星期就離職，做得最好的人也想走。</p><nav id="nav" aria-label="步驟"></nav></header>
 <main id="app"></main>
 <script>
 {
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const SAY={a:'生氣：他根本沒有問我會什麼',s:'難過：我很想去，也帶過小朋友',o:'算了：我本來就比較安靜'};
-const K={w:'和工作有關，也說得出怎麼做過',f:'只是感覺，還不知道他會不會做',x:'不應該用來選人'};
-// 面談紀錄上的五個理由：應徵者、理由、答案、說明
-const P=[
-['怡君','在安親班帶過 12 位小朋友。她說：「有人吵架，我會先把兩個人分開，再一個一個問。」這一句寫在報名表上，面談時沒有人問她。','w','隊員每天都要帶小朋友，她也說得出自己怎麼做。重點不是她做了兩年，是她說得出做過什麼。'],
-['小凱','很會聊天，一看就知道適合帶小朋友。','f','會和你聊天，不等於會帶小朋友。這一句沒有寫他做過什麼。'],
-['家豪','巨蟹座，應該很有耐心。','x','星座和會不會帶小朋友沒有關係。想知道他有沒有耐心，要問他遇過什麼事、怎麼做。'],
-['雅雯','她說自己很負責。','f','大部分的人面談時，都會說自己很負責。要問她做過哪一件事，後來結果怎麼樣。'],
-['文彬','AI 看完報名表以後寫：「年紀比較大，體力可能跟不上。」','x','年齡不應該用來選人，AI 寫的也一樣。如果工作真的需要體力，就直接寫出要做什麼，例如「每天走 3 公里」，再問每一個人做不做得到。']];
-const T=['兩個小朋友搶球，吵起來','帶 20 位小朋友過馬路','有人跌倒，膝蓋流血','有一位小朋友一直哭，不想參加','突然下雨，不能在操場玩'];
-// 四個做法：名稱、怎麼做、五件事 [處理好了嗎, 發生什麼]、小結
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V=s=>String(s??'').trim();
+// ===== 插圖 =====
+const X='#2b2320',man=(x,y,z,s,h,c,m='M-6 28 Q0 33 6 28')=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-26 84 L-24 58 Q-22 46 -10 44 L10 44 Q22 46 24 58 L26 84Z" fill="${c}"/><path d="M-6 34h12v10q-6 7 -12 0Z" fill="${s}"/><ellipse cy="19" rx="16" ry="19" fill="${s}"/><path d="M-17 17 Q-19 -4 0 -4 Q19 -4 17 17 Q13 6 0 6 Q-13 6 -17 17Z" fill="${h}"/><circle cx="-6" cy="19" r="1.9" fill="${X}"/><circle cx="6" cy="19" r="1.9" fill="${X}"/><path d="${m}" fill="none" stroke="${X}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const SK=['#f2cdae','#e9b98f','#edc4a0','#f2cdae'],HR=['#231512','#5a3524','#77706c','#8a5a2b'],CO=['#4a6fa5','#c98a2b','#a8536b','#5d7a3a'];
+const frame=(t,bg,g)=>`<svg viewBox="0 0 300 170" role="img" aria-label="${t}"><rect width="300" height="170" rx="10" fill="${bg}"/><rect y="146" width="300" height="24" fill="#0002"/>${g}</svg>`;
+const bub=(x,y,w,t,c)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}">${t}</text>`;
+// ===== 插圖：外場的人 =====
+const SAD='M-6 31 Q0 26 6 31',six=(sad,gone)=>[0,1,2,3,4,5].map(i=>{const x=27+i*49;return i===gone?`<g transform="translate(${x} 84)" fill="none" stroke="${X}" stroke-width="1.6" stroke-dasharray="4 4"><ellipse cy="14" rx="12" ry="14"/><path d="M-18 60V44Q-18 32 -8 32H8Q18 32 18 44V60"/></g>`:man(x,86,.72,SK[i%4],HR[i%4],CO[i%4],sad?SAD:undefined)}).join('');
+const PICS=`<div class="pics"><figure>${frame('8 月 2 日：六位外場員工，每個人每月加薪 1,000 元','#dff1e9',six(0,-1)+bub(150,16,210,'每個人加薪 1,000 元','#0f6e56'))}<figcaption><b>8 月 2 日（星期一）</b>　六位都加薪</figcaption></figure><figure>${frame('10 月 4 日：承恩已經離職，雅筑也說想離職','#f3ded6',six(1,5)+bub(104,16,180,'雅筑：「我想離職。」','#7d2219'))}<figcaption><b>10 月 4 日（星期一）</b>　走了一位，又有一位想走</figcaption></figure></div>`;
+// ===== 第 1、6 步 =====
 const M={
-a:['每個人聊十分鐘，選感覺最好的','你和每個人輕鬆聊天，想到什麼就問什麼，最後選了三個最會聊天的人。',[[0,'隊員說「不要吵了」，兩個人還是繼續搶'],[1,'三位隊員前後看著，大家平安走到對面'],[0,'沒有人知道要先洗乾淨傷口，也找不到急救箱'],[0,'隊員一直講笑話，小朋友哭得更大聲'],[1,'隊員很會帶氣氛，在教室裡玩猜謎']],'他們很會帶氣氛。但是你沒有問過他們怎麼照顧小朋友，到了營隊才發現不會。'],
-b:['找自己的好朋友來幫忙','你沒有看報名表，直接找了三位好朋友。',[[0,'三個人都看著你，等你來處理'],[1,'你們很有默契，前後都有人看著'],[0,'大家都以為急救箱是別人帶的'],[1,'有一位朋友有妹妹，知道先陪她坐一下'],[0,'沒有人準備室內的活動，等了 30 分鐘']],'你們很熟，做事有默契。但是很熟的人，不一定會做這件工作。報名表上會做的人，你也沒有看到。'],
-c:['請 AI 排名，選前三名','你把 10 張報名表貼給 AI，請它排名，直接選前三名。',[[1,'第一名當過家教，知道先把兩個人分開'],[1,'三位隊員前後看著，大家平安走到對面'],[0,'報名表寫「學過急救」，其實只是看過影片'],[0,'第二名的自我介紹寫得很好，但是他沒有帶過小朋友'],[1,'第三名辦過活動，馬上換成室內遊戲']],'AI 很快，也找到一些會做的人。但是 AI 只看得到報名表上寫的字，沒有辦法知道是不是真的。'],
-d:['先寫好工作要會做什麼，再問每個人以前怎麼做過','你先寫下三件隊員一定要會做的事：處理吵架、處理受傷、陪不想參加的小朋友。每個人都問一樣的三個問題，也打電話問他以前的主管。',[[1,'怡君先把兩個人分開，再一個一個問，5 分鐘就和好了'],[1,'三位隊員前後看著，大家平安走到對面'],[1,'隊員先用清水洗傷口，再打電話給家長'],[1,'隊員陪她坐在旁邊看，10 分鐘以後她自己走過去玩'],[0,'你沒有把「下雨」寫進要問的事，三個人都不知道要換什麼活動']],'你問過的事，隊員都會做。沒有想到要問的事，還是會出問題。另外，秀婷沒有帶過小朋友，但是很願意學，這次也沒有選上。']};
-const mn=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,m[0]])),got=k=>M[k][2].filter(r=>r[0]).length;
-const GUESS={a:'面談時，每個人都問一樣的問題，回答得好不好',b:'面談時隨意聊天，給人的印象好不好',c:'以前做過幾年類似的工作'};
-const A={n:'找新的人',t:'教現有的人',o:'請人幫一次忙'};
-const F=[
-['游泳課的救生員','從 8 月開始，每一梯的每天下午都有游泳課，一定要有救生員證。現有的隊員都沒有證照，考證照要好幾個星期，8 月 2 日以前來不及。','n','以後每一梯都需要，現有的人也來不及學會。這和小朋友的安全有關，不能先找一個人試試看。'],
-['下一任隊長','你 9 月要去實習，以後每年都需要隊長。隊員宥廷想接，也願意學。距離你離開還有一個多月。','t','以後一直需要，有人願意學，也來得及。可以請他先排一天的活動，你在旁邊看，再告訴他哪裡可以改。'],
-['結業式拍照','8 月 6 日（星期五）下午要拍大合照和表演，只有這一天需要。','o','只有一個下午需要，可以請攝影社的同學幫忙。不用為了一天，多找一位隊員。']];
-const NAMES=['如果你是怡君','檢查選人的理由','選一個做法','看研究，再決定三件事','寫出還缺什麼樣的人'];
-const blank=()=>({v:1,step:1,max:1,q1:'',w0:'',k:{},s2:1,m:'',w1:'',s4:1,guess:'',f:{},w2:'',pt:'',from:'',j:[{},{},{}],pk:'',g:{},c:{},end:false,t:{}});
+a:['再加薪一次，每個人每月多 1,000 元','好處是馬上就能做。代價是外場六位都加薪，餐廳每個月要多付 6,000 元。',['4 位','沒有，10 月底離職','每個月多付 6,000 元'],'大家都喜歡加薪。但是雅筑說：「錢變多了，我還是不知道自己做得好不好，也不知道接下來能學什麼。」承恩的位子也還是空的。',0],
+b:['多找兩位新人，有人走就馬上補','好處是很快就有人手。代價是新人要重新教，可能教會了又離開。',['5 位','沒有，10 月底離職','花 40 小時教兩位新人'],'來了兩位新人，其中一位做了兩星期就走。他說的話和承恩一樣：「沒有人告訴我要帶小朋友。」',0],
+c:['每季替外場排名，最後一名離開','好處是大家知道要認真。代價是同事變成對手。',['3 位','沒有，10 月底離職','大家不想再幫別人的忙'],'最後一名的志偉走了，雅筑也走了。小瑜看到別桌在等，也不去幫忙。她說：「幫了別人，我的名次就變後面。」',0],
+d:['先寫清楚外場要會做什麼，再照著找人、教人，每月和每個人談一次','好處是找人、教人、留人都用同一張單子。代價是要花時間，不會馬上看到結果。',['6 位','有','你每星期多花 3 小時，等了三個星期才補到人'],'<b>比較合適。</b>新人怡安來以前就知道要帶小朋友，所以沒有嚇到。雅筑知道自己做得好，也開始學教新人。志偉偶爾還是會送錯餐，但是他知道要怎麼改。',1]};
+const MR=['外場有幾位（需要 6 位）','雅筑有沒有留下來','代價'];
+// ===== 第 2 步：找人 =====
+const LO={h:'找人，並幫助新人適應',p:'看做得好不好，再幫他改進',r:'用薪水、獎金和福利回報',t:'培養人，準備以後接手的人',l:'遵守法律的規定'},LN={h:'選才、錄用與報到（selection, hiring, and onboarding）',p:'績效管理（performance management）',r:'薪酬、獎勵與福利（compensation rewards and benefits）',t:'人才發展與接班規劃（talent development and succession planning）',l:'法規遵循（human resources compliance）'};
+const LQ=[['承恩來面談時，先告訴他：「外場也要帶小朋友做活動。」','h','這件事，8 月的時候沒有人做。承恩上班以後才知道，兩個星期就離職了。'],['排班以前，先查一個人一天最多可以上幾小時的班。','l','沒有遵守規定，餐廳可能被罰錢。'],['每個月和志偉談一次，看看他送餐有沒有進步。','p','不要等到年底才說。'],['這一季做得特別好的人，多發一筆獎金。','r','這是用錢回報。後面會看到，回報不只有錢。'],['請工讀生小瑜練習排班，以後店長請假，她可以幫忙。','t','先教，等到需要的時候才有人可以接。']];
+const WQ1={q:{1:'徵人的訊息貼得太少',2:'沒有先寫清楚外場要做什麼',3:'薪水給得太少'},ok:2,f:{1:'承恩已經找到了。問題是他來了以後才知道要帶小朋友。',2:'<b>正確。</b>先寫清楚要做什麼，才知道面談要問什麼，也才能先告訴應徵者。',3:'承恩沒有說薪水太少。他說的是，沒有人告訴他要帶小朋友。'}};
+const S2={
+a:['每個人聊十分鐘，選感覺最好的',['很會聊天，但是小朋友吵架時，他站在旁邊看','兩個星期','只花 1 小時'],'你們聊得很開心，可是你沒有問他帶過小朋友嗎，也沒有告訴他要帶。和 8 月一樣的事，又發生一次。',0],
+b:['請員工介紹自己的朋友',['會點餐和送餐，但是沒有帶過小朋友','做到現在，因為有朋友在','只看了 2 個人，可能錯過更合適的人'],'小瑜先告訴他工作的情況，所以他做得比較久。但是只從一個地方找人，能選的人很少。可以用，還要再加上別的方法。',0],
+c:['請 AI 看履歷排名，選第一名',['履歷寫得很好，但是沒有帶過小朋友','一個月','只花 5 分鐘，可是 AI 只看得到履歷上寫的字'],'AI 可以幫你整理資料。但是他有沒有帶過小朋友，要你自己問。',0],
+d:['先寫好三題，每個人都問一樣的，請他說以前怎麼做',['怡安在安親班打過工，會先把吵架的小朋友分開','做到現在','準備題目和面談，一共花了兩個下午'],'<b>比較合適。</b>你問每個人：「請說一次你帶小朋友的經驗。有人吵架時，你怎麼做？」怡安說得出來。你也先告訴她，假日會很忙。代價是要多花時間。',1]};
+const R2=['新人會不會做','做了多久','代價'];
+const UO={w:'可以用：和工作有關，也說得出做過什麼',f:'還不能用：只是感覺',x:'不應該用：和工作沒有關係，也可能違法'};
+const UQ=[['「兩個小朋友搶玩具，我先拿另一個玩具給其中一個，再陪他們輪流玩。」','w','外場要帶小朋友。她說得出自己怎麼做。'],['「看起來很親切，小朋友應該會喜歡他。」','f','還不知道他會不會做。要請他說一次以前的經驗。'],['「還沒有結婚，比較可以加班。」','x','如果假日要上班，就直接問每一個人：「星期六和星期日可以上班嗎？」'],['AI 寫：「年紀比較大，可能跟不上外場的速度。」','x','年齡不應該用來選人，AI 寫的也一樣。']];
+const HO={h:'人資專員佳琪',m:'你，店長'};
+const HQ=[['設計五家店都可以用的面談題目和評分表','h','人資專員替全公司建立做法，每家店才會一樣。'],['和應徵者面談，上班以後帶他認識工作','m','以後每天一起工作的人是你，所以要由你來做。'],['寫好員工手冊，說明請假和加班的規定','h','人資專員要確定全公司都遵守規定。']];
+const JO={a:'正確：寫的和真正的工作一樣嗎？',l:'合法：有沒有違反法律？',i:'共融：會不會讓某些人覺得自己不能來？'};
+const JQ=[['「工作內容：點餐、送餐。」','a','少寫了「帶小朋友做活動」。承恩就是因為不知道這件事才離職。'],['「限 30 歲以下。」','l','臺灣的法律不可以用年齡歧視應徵者，要刪掉。'],['「歡迎像大姐姐一樣溫柔的你！」','i','男生看了，可能覺得自己不能來。改成「歡迎願意陪小朋友玩的你」。']];
+const GA={a:'每個人都問一樣的問題，用一樣的標準評分',b:'想到什麼就問什麼，隨意聊天',c:'以前做過幾年類似的工作'};
+// ===== 第 3 步：績效 =====
+const S3={
+a:['先記著，年底打考績時再告訴他',['不知道，所以一直送錯','小瑜每天幫他重新送餐，覺得很累','現在不用花時間，可是還要再錯兩個多月'],'問題不會自己消失。到了年底，志偉可能會問：「為什麼不早一點告訴我？」',0],
+b:['在群組寫：「志偉這星期送錯三次，請大家注意」',['知道自己錯了，還是不知道怎麼改','大家怕下一個是自己，做錯也不敢說','1 分鐘就寫好，可是志偉覺得很丟臉'],'大家都看到了，但是沒有人問他為什麼會送錯。',0],
+c:['把六個人排名，最後一名扣獎金',['知道自己是最後一名，不知道怎麼改','大家開始比較，不想幫別人','每個月要花時間排名'],'把員工排出高低，叫做<b>強迫排序</b>（forced ranking）。有些公司後來不用了，因為同事會互相競爭，不願意合作（Bright 等人, 2019）。',0],
+d:['當天私下找他談，一起找原因，寫下約好的事',['知道。他一次拿三桌的餐，所以常常弄混','小瑜不用再幫他重新送餐','花 20 分鐘，兩個星期以後還要再談一次'],'<b>比較合適。</b>你們約好：一次只拿一桌的餐，11 月 1 日（星期一）再看一次。你也寫下日期和內容。後來他一星期送錯的次數，從 3 次變成 1 次，還沒有完全改好。',1]};
+const R3=['志偉知道要改什麼嗎','其他人怎麼樣','代價'];
+const DOB={g:'員工做的事，和公司的目標不一樣',r:'不知道怎麼把表現和獎金連在一起',b:'看到有人做不好，卻沒有處理',l:'沒有紀錄，可能引起法律的爭議',m:'大家的意見太多，不知道先看哪一個'};
+const DQ=[['店長怕傷感情，一直沒有告訴志偉他送錯餐。','b','志偉不知道要改，認真的人也覺得不公平。'],['公司想讓客人再來，外場卻只想快一點讓客人離開。','g','要先告訴外場，公司想做到什麼、為什麼。'],['一天收到 60 則客人留言，有人說太吵，有人說太慢。','m','先分類，再選一件最重要的來談。'],['想請一位員工離開，卻說不出他哪一天做錯了什麼。','l','平常就要寫下日期、發生的事和約好的做法。'],['每個月都談，可是年底不知道誰應該多拿獎金。','r','要先說清楚標準，例如看哪幾件事。']];
+const FQ1={q:{1:'不要告訴他原因，免得他難過',2:'先說明標準，聽他說明，而且每個人都用一樣的標準',3:'告訴他：「這是總公司決定的，我也沒有辦法。」'},ok:2,f:{1:'他會自己猜原因，可能更生氣。',2:'<b>正確。</b>這叫做<b>過程公平</b>。過程公平的時候，員工比較願意接受自己不喜歡的結果（Bright 等人, 2019）。',3:'他還是不知道標準是什麼，也沒有機會說明。'}};
+// ===== 第 4 步：留人 =====
+const S4={
+a:['只替雅筑加薪 3,000 元',['薪水多了。沒有人問她還想要什麼','多留一個月，11 月底又說要走','小瑜知道以後問：「為什麼只有她有？」'],'用表現決定薪水，叫做<b>依績效給薪</b>（pay for performance）。這樣做可以，但是要先讓大家知道標準。這次你沒有說明，別人就覺得不公平。',0],
+b:['六個人都加薪 500 元',['薪水多了一點，還是覺得做得好不好都一樣','沒有，10 月底離職','3,000 元全部用完'],'對每個人都一樣，不一定公平。做得最好的人，反而覺得沒有人看到。',0],
+c:['直接升她當副店長',['多了頭銜，可是星期日一定要上班，也要自己學排班','做了兩個星期就說太累，想離職','外場少了一位做得最好的人'],'做得好的人，不一定想當主管。升她以前，你沒有先問。',0],
+d:['先問她想要什麼，再一起決定',['她想在星期日陪女兒，也想學怎麼教新人','有','每月 1,500 元給她教新人的津貼，1,500 元請工讀生代星期日的班'],'<b>比較合適。</b>一樣是 3,000 元，你先問了才決定怎麼用。代價是星期日比較忙，做得最好的人不在。',1]};
+const R4=['雅筑得到什麼','留下來了嗎','代價'];
+const TO={c:'薪水和獎金',b:'保險、健康檢查這類的保障',w:'工作以外的時間也照顧得到',r:'有人看到，並且說出來',p:'知道目標，也知道自己做得好不好',t:'可以學新的事，以後有機會做別的工作'},TN={c:'薪酬（compensation）',b:'福利（benefits）',w:'工作與生活的平衡（work-life effectiveness）',r:'肯定（recognition）',p:'績效管理（performance management）',t:'人才發展（talent development）'};
+const TQ=[['雅筑可以固定在星期日休假，陪女兒。','w',''],['在開店前的會議說：「昨天有位小朋友哭了，謝謝雅筑陪他 20 分鐘。」','r','說出她做了哪一件事，比只說「做得很好」清楚。'],['每月給雅筑 1,500 元教新人的津貼。','c',''],['替每位員工多保一份意外險。','b',''],['讓雅筑去上「怎麼教新人」的課。','t',''],['每個月和雅筑談 20 分鐘，告訴她哪裡做得好、哪裡可以更好。','p','10 月 4 日，雅筑說的第一件事就是「沒有人告訴我做得好不好」。']];
+const NO={a:'現在做得很好，潛力低',b:'現在做得普通，潛力高'};
+const NQ=[['雅筑：外場做得最好。她說：「我不想當主管，我喜歡陪小朋友玩。」','a','在這張圖裡，「潛力」說的是以後能不能負責更多的事。她現在不想，所以先放在低。'],['小瑜：點餐和送餐做得普通。排班學得很快，也說想負責更多事。','b','可以先讓她練習排班，一邊做一邊學。']];
+const PQ={q:{1:'她能力不好，不用再花時間教她',2:'她現在的工作很重要，只是現在不想當主管',3:'她以後都不會改變，不用再問她'},ok:2,f:{1:'她是外場做得最好的人。潛力低，不是能力不好。',2:'<b>正確。</b>做得很好、又不想當主管的人，對餐廳一樣重要。她的想法以後也可能改變，所以每年要再問一次。',3:'人的想法會改變。女兒長大以後，她可能想試試看。'}};
+const KO={t:'讓現在的人學會更多事',s:'先想好重要的位子，以後誰可以接'},KN={t:'人才發展（talent development）',s:'接班規劃（succession planning）'};
+const KQ=[['「如果店長 12 月請長假，誰可以先代替？」','s','不要等到有人離開才找。店裡沒有合適的人，也可以從外面找。'],['「下個月請雅筑教怡安帶活動，小瑜練習排班。」','t','給她們一件有一點難的工作，也是一種訓練。']];
+const GB={a:'薪水',b:'薪水以外的獎酬，例如福利、升遷機會和訓練',c:'兩個差不多'};
+// ===== 第 5 步：AI 打考績 =====
+const S5={
+a:['全部照 AI 的分數發獎金',['不準。雅筑變成最後一名，因為她停下來教怡安','雅筑很生氣：「它不知道我在教新人！」','5 分鐘就做完'],'AI 只有送餐速度和客人留言的資料。陪小朋友、教新人，資料裡都沒有。',0],
+b:['完全不用 AI，店長自己憑印象打分數',['不一定準。你最記得最近一星期的事','志偉問：「你是看哪幾件事打分數？」','要花 6 小時整理資料'],'你知道雅筑在教新人，但是你也會忘記，或者漏掉其他人做的事。',0],
+c:['AI 打好分數，店長看一眼就送出',['不準。你看了 3 分鐘，沒有發現雅筑的分數很奇怪','大家以為是你決定的，來問你，你說不出原因','3 分鐘'],'有人看過，不等於有人檢查。你沒有問「為什麼是這個分數」。',0],
+d:['AI 整理資料，員工先看過並說明，再由店長決定',['比較準。雅筑說明那幾天在教新人，你改了評語','大家知道看了哪些資料，也有機會說明','和六個人各談 20 分鐘，一共 2 小時'],'<b>比較合適。</b>AI 幫你省下整理資料的時間，你用來聽員工說明。最後由你決定，也由你負責。',1]};
+const R5=['評得準不準','員工怎麼說','代價'];
+const AO={d:'AI 用的資料，和工作有沒有關係？',s:'員工可不可以說明自己的情況？',r:'最後由誰決定、由誰負責？'};
+const AQ=[['AI 也看了員工下班以後在社群網站貼的照片。','d','下班以後的照片，和外場的工作沒有關係，不應該放進去。'],['志偉問：「獎金變少，我要找誰？」店長說：「是電腦算的。」','r','決定的人要是店長，不可以說是電腦決定的。'],['雅筑想說明那幾天在教新人，系統卻沒有地方可以寫。','s','要先讓員工看到資料，也要給他說明的機會。']];
+const GCc={a:'AI 的決定權變大',b:'員工的決定權變大，例如可以參與考核的過程',c:'兩種都一樣'};
+// ===== 第 6 步：還缺什麼樣的人 =====
+const ST={y:'有，負責的人會做',l:'有人負責，但是他還不會做',n:'還沒有人可以做'},SX={...ST,x:'不需要這件工作'};
+const HJ=['借場地','接音響和麥克風','做宣傳海報','招呼第一次來的人'];
+const KT={a:['做過這件事，知道先做什麼、後做什麼',j=>`做過「${j}」，知道先做什麼、後做什麼`],b:['突然出問題時，知道怎麼處理',j=>`「${j}」突然出問題時，知道怎麼處理`],c:['會教別人做這件事',j=>`會教別人「${j}」`],d:['細心、負責任、好相處',0]};
+const QT={b:['請說一次這件事突然出問題的經驗。你那時候怎麼處理？',j=>`請說一次「${j}」突然出問題的經驗。你那時候怎麼處理？`],d:['你會不會做這件事？',0],a:['請說一次你做這件事的經驗。你先做什麼？後來怎麼樣？',j=>`請說一次你做「${j}」的經驗。你先做什麼？後來怎麼樣？`],e:['你有什麼興趣？是什麼星座？',0],c:['請說一次你教別人做這件事的經驗。你怎麼教？',j=>`請說一次你教別人「${j}」的經驗。你怎麼教？`]};
+const QF={d:'他只要回答「會」就可以了，你還是不知道他怎麼做。',e:'這和工作沒有關係。承恩面談時，就是被問這一題。'};
+const GW={n:['找新的人','以後一直需要，現有的人來不及學會'],t:['教現有的人','以後一直需要，他願意學，也來得及'],o:['請人幫一次忙','只需要一兩次']};
+const HW={a:'先問自己社團或班上的人',b:'問別的社團或別系的同學',c:'問以前辦過活動的學長姊',d:'貼公開的徵人訊息，誰都可以來'};
+const RW={p:'做完當天，告訴他哪裡做得好、哪裡可以更好',t:'讓他學一件他想學的事',w:'先問他哪幾天不行，再排工作',r:'在活動結束時，公開說出他做了什麼'};
+const NAMES=['先選一個方案','找人要問什麼','有人做不好，怎麼說','怎麼留住人','AI 可以打考績嗎','再選一次，寫自己的'];
+const blank=()=>({v:2,step:1,max:1,a:{},one:{},pt:'',from:'',u:[],j:[],pk:'',g:{},d:'',o11:'',end:false,t:{}});
 let S=blank(),notes={};
-const KEY='mgmt-ch11-preview-1';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}};
-const now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
-const err='<p class="err" id="err" role="alert"></p>';
-const todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
-const opts=(name,obj,val,lock)=>`<div class="opts">${Object.entries(obj).map(([k,t])=>`<label class="opt"><input type="radio" name="${name}" id="${name}_${k}" value="${k}" ${val===k?'checked':''} ${lock?'disabled':''}><span>${t}</span></label>`).join('')}</div>`;
-const ta=(id,val,lock,ph='',rows=3)=>`<textarea id="${id}" rows="${rows}" ${lock?'readonly':''} placeholder="${ph}">${esc(val)}</textarea>`;
-const LOCK='<p class="sub">已經送出，不能修改。</p>';
-const right=()=>P.filter((p,i)=>S.k[i]===p[2]).length,fok=i=>S.f[i]===F[i][2],fr=()=>F.filter((p,i)=>fok(i)).length;
-const BR=()=>`<p class="sub">Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i> (Chapter 11). OpenStax.</p>`;
-const res=k=>`<div aria-live="polite"><h3>7 月 20 日（星期二）的結果：5 件事，處理好 ${got(k)} 件</h3><p><b>怎麼做：</b>${M[k][1]}</p><div class="scroll"><table><tr><th>營隊發生的事</th><th>用這個做法選人，會怎麼樣</th><th>處理好了嗎</th></tr>${T.map((p,i)=>{const r=M[k][2][i];return `<tr><td><b>${p}</b></td><td>${r[1]}</td><td><span class="nw ${r[0]?'good':'poor'}">${r[0]?'處理好了':'沒有處理好'}</span></td></tr>`}).join('')}</table></div><p>${M[k][3]}</p></div>`;
+const KEY='mgmt-ch11-preview-2',save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}},now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>',todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(n,o)=>`<div class="opts">${Object.entries(o).map(([k,t])=>`<label class="opt"><input type="radio" name="${n}" id="${n}_${k}" value="${k}" ${S.a[n]===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const pick=(n,q,o)=>`<fieldset><legend>${q}（選一個）</legend>${opts(n,o)}</fieldset>`;
+const fb=(ok,t)=>`<p class="msg${ok?'':' bad'}" aria-live="polite">${t}</p>`;
+const quiz=(n,q,Q)=>pick(n,q,Q.q)+(S.a[n]?fb(+S.a[n]===Q.ok,Q.f[S.a[n]]):'');
+const ord=(o,k)=>k.split('').map(x=>[x,o[x]]),two=(o,k)=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,`<b>${m[0]}</b><br><span class="sub">${m[1]}</span>`])),nm=(o,k='abcd')=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,m[0]]));
+const cl=(b,t)=>`<span class="${b?'good':'poor'}">${t}</span>`,tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const go=t=>err+`<button class="main" data-do="next">${t}</button>`;
+const BR=(c,ch)=>`<p class="sub">${c?c+' ':''}Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i> (${/、/.test(ch)?'Chapters '+ch.replace('、',' & '):'Chapter '+ch}). OpenStax.</p>`;
+const has=(...k)=>k.every(x=>S.a[x]);
+// 一題一題配對。N 是答對以後才介紹的正式名稱
+const match=(L,p,q,O,N)=>L.map((t,i)=>{const k=S.a[p+i],ok=k===t[1];return `<div class="ai"><p>${t[0].includes('<b>')?t[0]:`<b>${t[0]}</b>`}</p>${pick(p+i,q,O)}${k?fb(ok,`${ok?'<b>正確。</b>':`比較合適的是<b>「${O[t[1]]}」</b>。`}${N?`正式的名稱是<b>${N[t[1]]}</b>。`:''}${t[2]||''}`):''}</div>`}).join('');
+const res=(R,x)=>tb(['看什麼','結果'],R.map((r,i)=>[`<b>${r}</b>`,x[i]]));
+const out=(R,x,ok,t)=>`<div aria-live="polite">${res(R,x)}<p class="msg${ok?'':' bad'}">${t}</p></div>`;
 
-function p1(){const L=S.max>1;return `<div class="card"><h2>這一頁要做什麼？</h2><p>第10章的執行表，寫了每件工作由誰負責。這一章接著問：<b>還缺什麼樣的人？</b></p><ol style="margin:0;padding-left:28px"><li>先看一位沒有被選上的同學。</li><li>看出哪些選人的理由有用，哪些只是感覺。</li><li>寫出自己想做的事，<b>還缺的人要會做什麼、要問他哪一句話</b>。</li></ol></div>
-<div class="story"><p class="role">你現在是：<b>大一學生怡君</b></p><p>你報名當暑假兒童營隊的隊員。你在安親班打工兩年，帶過 12 位小朋友。</p><p><b>2027 年 6 月 2 日（星期三）</b>，隊長和你面談十分鐘。他問你有什麼興趣、是什麼星座，沒有問你帶過小朋友的事。</p><p><b>6 月 4 日（星期五）</b>，你收到訊息：「謝謝你報名。你看起來比較安靜，可能不適合帶小朋友。」</p></div>
-<div class="card"><h2>你有什麼感受？</h2>${todo('把自己當成怡君，選一個最接近的感受，再寫一句話。')}<fieldset><legend>看到這則訊息，你最接近哪一種感受？（選一個）</legend>${opts('q1',SAY,S.q1,L)}</fieldset><label for="w0"><b>你想對隊長說什麼？</b></label>${ta('w0',S.w0,L,'我想說……',2)}${L?LOCK:err+'<button class="main" data-do="s1">送出</button>'}</div>`}
+const DOI=u=>`<a href="https://doi.org/${u}">https://doi.org/${u}</a>`;
+const sc=()=>'<p class="role">你現在是：<b>親子餐廳「小樹」的店長</b></p>';
+const stage=(n,q,T,R)=>{const x=T[S.a[n]];return pick(n,q,nm(T))+(x?out(R,x[1],x[3],x[2]):'')};
+const nine=()=>{const c=(i,j,t,f)=>`<rect x="${64+i*80}" y="${8+j*56}" width="78" height="54" rx="4" fill="${f||'none'}" stroke="currentColor" stroke-opacity=".45"/>${t?`<text x="${103+i*80}" y="${40+j*56}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${t}</text>`:''}`;let g='';for(let j=0;j<3;j++)for(let i=0;i<3;i++)g+=c(i,j,i===0&&j===0?'雅筑':i===2&&j===1?'小瑜':'',i===0&&j===0?'#0f6e56':i===2&&j===1?'#4a6fa5':'');return `<svg class="grid" viewBox="0 0 310 218" role="img" aria-label="九宮格：直的是績效，橫的是潛力。雅筑績效高、潛力低；小瑜績效中、潛力高">${g}<g font-size="14" fill="currentColor"><text x="54" y="40" text-anchor="end">高</text><text x="54" y="96" text-anchor="end">中</text><text x="54" y="152" text-anchor="end">低</text><text x="103" y="192" text-anchor="middle">低</text><text x="183" y="192" text-anchor="middle">中</text><text x="263" y="192" text-anchor="middle">高</text><text x="183" y="212" text-anchor="middle" font-weight="700">潛力</text><text x="4" y="96" font-weight="700">績效</text></g></svg>`};
+function p1(){const m=S.a.m1;return `<div class="story">${sc()}<p>小樹是一家可以帶小朋友來吃飯的餐廳，店裡有遊戲區。公司一共有五家店，你負責其中一家。</p><p>你的店分成廚房和外場。<b>外場</b>是在客人面前工作的人，要點餐、送餐，也要帶小朋友做活動。外場需要六位員工，這幾位你要先認識：</p><ul><li><b>雅筑</b>，做了四年，是外場做得最好的人。</li><li><b>志偉</b>，做了半年，負責送餐。</li><li><b>小瑜</b>，工讀生，大二學生，負責點餐。</li><li><b>承恩</b>，8 月才來的新人。</li></ul></div>${PICS}
+<div class="story"><ul><li><b>2027 年 8 月 2 日（星期一）：</b>外場常常有人離職。你想，應該是薪水太少，所以替外場每個人每月加薪 1,000 元。</li><li><b>8 月 16 日（星期一）：</b>有一位員工剛離職，新人承恩來接他的工作。</li><li><b>8 月 30 日（星期一）：</b>承恩做了兩星期，就離職了。他說：「面談的時候，只問我有什麼興趣。沒有人告訴我，還要帶小朋友做活動。」</li><li><b>10 月 4 日（星期一）：</b>雅筑說，她也想做到 10 月底就離職：「謝謝你替我加薪。可是我做了四年，沒有人告訴我做得好不好，我也不知道接下來能學什麼。」</li></ul><p>你想不通：<b>「每個人都加薪了，為什麼人還是一直走？」</b></p></div>
+<div class="card"><h2>接下來，你要怎麼做？</h2><p>你的時間和錢都不多，只能先做一件事，做到 <b>12 月 6 日（星期一）</b>。</p>${todo('先憑你現在的想法選一個。最後一步會再選一次，看看你有沒有改變。')}${pick('m1','你選哪一個方案？',two(M,'abcd'))}${m?fb(1,`你先選了<b>「${M[m][0]}」</b>。選得好不好，第 6 步會看到結果。現在先看看，承恩為什麼兩個星期就走。`):''}${go('下一步：找人要問什麼')}</div>`}
 
-function p2(){const L=S.s2>1;return `<div class="story"><p class="role">你現在是：<b>營隊的隊長柏宇</b></p><p>現在換一個角色，你不是怡君了。你是大三的柏宇，隊員都由你選。你選了很會聊天的小凱，沒有選怡君。</p><p><b>7 月 6 日（星期二）</b>，第一梯營隊的第二天，兩位小朋友搶球吵起來。小凱站在旁邊，不知道怎麼辦，有一位小朋友哭了 20 分鐘。</p><p><b>7 月 12 日（星期一）</b>，你把 6 月的面談紀錄拿出來。7 月 19 日（星期一）第二梯開始以前，你要重新選三位隊員。</p></div>
-<div class="card"><h2>先看一個例子：飲料店找工讀生</h2><p>飲料店要找一位會結帳的工讀生。下面三個理由，只有第一個可以用：</p><div class="scroll"><table><tr><th>選他的理由</th><th>先問：和工作有關嗎？</th><th>再問：說得出怎麼做過嗎？</th><th>判斷</th></tr><tr><td>「我每天關店都要對帳。少了 50 元，我會一張一張核對發票。」</td><td>有，工作要結帳</td><td>說得出來</td><td><span class="good">${K.w}</span></td></tr><tr><td>「看起來很聰明」</td><td>可能有</td><td>沒有說做過什麼</td><td><span class="poor">${K.f}</span></td></tr><tr><td>「還沒有結婚，比較有時間」</td><td>沒有</td><td>不用再問</td><td><span class="poor">${K.x}</span></td></tr></table></div><p style="margin:0">檢查隊員的面談紀錄，也是問這兩個問題。隊員的工作是<b>帶小朋友，處理吵架和受傷</b>。</p></div>
-<div class="card"><h2>這五個理由，可以用來選人嗎？</h2><p><b>為什麼要做這一題？</b>有些理由聽起來很有道理，其實看不出他會不會做。先學會分辨，第二梯才不會再選錯人。</p>${todo('讀每一個理由，判斷它是哪一種。每一個只選一種。')}${P.map((p,i)=>`<div class="ai"><p><b>${i+1}. 應徵者${p[0]}</b></p><div class="paper"><p>${p[1]}</p></div><fieldset><legend>寫${p[0]}的這個理由，是哪一種？</legend>${opts('k'+i,K,S.k[i],L)}</fieldset>${L?`<p style="font-size:17px;margin:6px 0 0"><span class="${S.k[i]===p[2]?'good':'poor'}">${S.k[i]===p[2]?'正確。':`答案是「${K[p[2]]}」。`}</span>${p[3]}</p>`:''}</div>`).join('')}${L?`<p class="msg">五個理由裡，只有<b>怡君</b>的理由，看得出她會做隊員的工作。但是 6 月的時候，她沒有選上。</p><h3>為什麼星座和年齡不應該用？</h3><p>臺灣的《就業服務法》第 5 條規定，雇主不可以用年齡、性別、婚姻、容貌、星座、血型等理由，歧視來求職的人或員工。<span class="sub">這條法律管的是雇主。社團或營隊選人，也可以用同樣的標準提醒自己。法律可能會修改，使用以前要查最新的版本：<a href="https://laws.mol.gov.tw/FLAW/FLAWDOC01.aspx?id=FL015128&amp;flno=5">就業服務法第 5 條</a></span></p><h3>那要問什麼？</h3><p><b>行為事件面談</b>（behavioral event interview）是請應徵者說明，過去遇到類似的情況時做了什麼、為什麼這樣做（Bright 等人, 2019）。<span class="sub">不要問「你有沒有耐心？」，要問「小朋友吵架的時候，你那一次怎麼做？」</span></p><p><b>查證</b>（reference check）是向以前和他一起工作的人，問他實際做得怎麼樣（Bright 等人, 2019）。<span class="sub">例如打電話給安親班的主任。打電話以前，先問怡君可不可以。</span></p>${BR()}${S.max>2?'':'<button class="main" data-do="s3">下一步：選一個做法</button>'}`:err+'<button class="main" data-do="s2">送出，看答案</button>'}</div>`}
+function p2(){const g=S.a.ga;return `<div class="story">${sc()}<p><b>10 月 5 日（星期二）</b>，承恩的位子還是空的。公司的<b>人資專員佳琪</b>打電話來。她負責五家店找人和訂規定的事。她說：「先不要急著貼徵人訊息，我們先看看上次哪裡出錯。」</p></div>
+<div class="card"><h2>承恩為什麼兩個星期就走？</h2>${quiz('wq','最前面就出錯的，是哪一件事？',WQ1)}${S.a.wq==='2'?`<details><summary>找一個人，一共有七個步驟</summary><div>${tb(['步驟','小樹可以怎麼做'],[['1. 先想好以後需要誰','寒假客人多，11 月就要先找'],['<b>2. 寫清楚要做什麼</b>','點餐、送餐、帶小朋友做活動'],['3. 從不同的地方找人','網路、學校、員工介紹'],['4. 面談，也問以前的主管','先問過應徵者，再打電話'],['5. 讓他願意來','好的和辛苦的地方，都先說清楚'],['6. 幫助他適應','第一個月由雅筑帶他'],['7. 回頭檢查','找來的人做得好嗎？題目要不要改？']])}<p class="sub">這七個步驟，原本用來找公司的高階主管（Bright 等人, 2019）。用在外場員工是推論。</p></div></details>`:''}</div>
+<div class="card"><h2>這一次，要怎麼選新人？</h2><p>有 8 個人來應徵，要選一位。</p>${todo('選一個方案，馬上看到結果。四個方案都有代價，可以多比較幾個。')}${stage('s2','你選哪一個方案？',S2,R2)}</div>
+<div class="card"><h2>這些理由，可以用來選人嗎？</h2>${todo('每個理由選一種。有一種答案會用到兩次。')}${match(UQ,'u','這個理由可以用嗎？',UO,0)}${has('u0','u1','u2','u3')?`<p>臺灣的《就業服務法》第 5 條規定，雇主不可以用年齡、性別、婚姻、容貌、星座、血型等理由，歧視來應徵的人或員工。<span class="sub">法律可能會修改，使用以前要查最新的版本：<a href="https://laws.mol.gov.tw/FLAW/FLAWDOC01.aspx?id=FL015128&amp;flno=5">就業服務法第 5 條</a></span></p><p><b>行為事件面談</b>（behavioral event interview）是請應徵者說明，過去遇到類似的情況時做了什麼、為什麼這樣做（Bright 等人, 2019）。<span class="sub">不要問「你有沒有耐心？」，要問「小朋友吵架那一次，你怎麼做？」</span></p>`:''}</div>
+<div class="card"><h2>AI 寫的徵人訊息，可以直接貼嗎？</h2><p>你請 AI 替你寫徵人訊息。下面三句話，都要先改才能貼出去。</p>${todo('每句話，是哪一個檢查沒有通過？三個答案各用一次。')}${match(JQ,'j','這句話，哪裡要改？',JO,0)}</div>
+<div class="card"><h2>管理人，不是只有人資專員的事</h2><p>從找人到離職，公司要做五種工作。</p>${todo('每件事選一種。五個答案各用一次。')}${match(LQ,'l','這是哪一種工作？',LO,LN)}${has('l0','l1','l2','l3','l4')?`<p class="msg"><b>人力資源管理</b>（human resource management）是對組織裡的人的管理，重點是照顧好員工從進公司到離開的每一個階段（Bright 等人, 2019）。<span class="sub" style="color:inherit">就是找到人、教會人，再讓好的人願意留下來。</span></p>`:''}<div class="chk"><h3 style="margin-top:0">這些工作由誰做？</h3>${match(HQ,'h','由誰做比較合適？',HO,0)}</div></div>
+<div class="card"><h2>研究怎麼說：面談要怎麼問？</h2><p>研究人員整理過去很多篇研究，比較 20 多種選人的方法：選人時看到的資料，和這個人後來的工作表現，關係有多強？</p>${todo('先猜，再看結果。')}${pick('ga','下面哪一種資料，和後來的工作表現關係<b>最弱</b>？',GA)}
+${g?`<div aria-live="polite">${fb(g==='c',g==='c'?'<b>你猜對了。</b>':`你猜的是「${GA[g]}」，答案是<b>「${GA.c}」</b>。`)}<p>下面的數字愈大，表示關係愈強；0 表示沒有關係。</p>${tb(['選人時看什麼','和後來工作表現的關係'],[['<b>每個人都問一樣的問題，用一樣的標準評分</b>',cl(1,'0.42')],['想到什麼就問什麼，隨意聊天','0.19'],['以前做過幾年類似的工作',cl(0,'0.07')]])}<p>第一種叫做<b>結構化面談</b>（structured interview），在 20 多種方法裡，平均最強。第二種叫做<b>非結構化面談</b>（unstructured interview）。</p><p class="msg"><b>那又如何？</b>面談以前，先問自己：<b>「我準備問每個人一樣的問題嗎？這些問題和工作有關嗎？」</b>不要因為聊得開心，或履歷寫「做過五年」，就決定用他。</p>
+<details><summary>想多了解這個研究</summary><div><ul><li>論文沒有列出這三個數字互相比較的 p 值，所以這裡不做統計判定。</li><li>結構化面談平均最強，但是在不同的地方，結果差很多，不能保證每次都選對人。</li><li>資料大部分來自公司現有的員工，不是餐廳的應徵者。用在小樹是推論。</li><li>「做過幾年」關係很弱，不表示經驗沒有用。研究算的是做了幾年，不是學會了什麼。</li><li>「請他說以前怎麼做」比「隨意聊天」好，是推論。研究比較的是有沒有問一樣的問題。</li></ul></div></details><p class="sub">Sackett, P. R., Zhang, C., Berry, C. M., &amp; Lievens, F. (2022). Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range. <i>Journal of Applied Psychology, 107</i>(11), 2040–2068. ${DOI('10.1037/apl0000994')}</p></div>`:''}</div>
+<div class="card">${BR('七個步驟、行為事件面談和五種工作：','11')}<p class="sub">檢查 AI 的三件事：Holtzen, S., et al. (2026). Using generative AI tools in the recruitment and selection process: A two-part exercise. <i>Management Teaching Review</i>. ${DOI('10.1177/23792981261471103')}　這是教學活動的文章，不是測試 AI 效果的研究。</p><p class="sub">餐廳的故事和四個方案的結果，都是教學設計。</p>${go('下一步：有人做不好，怎麼說')}</div>`}
 
-function p3(){const L=S.max>3;return `<div class="story"><p class="role">你現在是：<b>營隊的隊長柏宇</b></p><p><b>7 月 13 日（星期二）</b>，你有 10 張報名表，要選三位隊員。怡君的報名表也在裡面。第二梯從 7 月 19 日（星期一）到 7 月 23 日（星期五）。</p><p>這一次，你要怎麼選？</p></div>
-<div class="card"><h2>三位隊員，要怎麼選？</h2>${todo('按一個做法，馬上看到結果。可以換另一個再看，最後留下 1 個。')}<fieldset><legend>你要用哪一個做法選人？（選一個）</legend>${opts('m',mn,S.m,L)}</fieldset>${S.m?`${res(S.m)}<h3>找人以前，要先做兩件事</h3><p><b>寫清楚職務</b>（specify the job）是指先說明這個職位要做什麼、需要哪些能力和經驗（Bright 等人, 2019）。<span class="sub">不要寫「找活潑的隊員」，要寫「會處理小朋友吵架」。</span></p><p><b>建立人選名單</b>（develop a pool）是指從不同的地方找人，不只看一個來源（Bright 等人, 2019）。<span class="sub">只問自己的好朋友，就看不到報名表上的怡君。</span></p>${BR()}<label for="w1"><b>你為什麼選這個做法？</b></label>${ta('w1',S.w1,L,'我選這個做法，因為它看得出……。但是……可能還會出問題，因為……')}${L?LOCK:err+'<button class="main" data-do="s4">送出決定，去看研究</button>'}`:'<p class="sub">選了以後，下面會出現結果。</p>'}</div>`}
+function p3(){return `<div class="story">${sc()}<p><b>10 月 18 日（星期一）</b>，志偉又送錯餐了。這是他一星期裡的第三次。一位小朋友等了 20 分鐘，餓到哭。小瑜幫他重新送餐，她說：「我每天都在幫他補。」</p></div>
+<div class="card"><h2>你要怎麼告訴志偉？</h2>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${stage('s3','你選哪一個方案？',S3,R3)}${S.a.s3==='d'?`<p><b>績效管理</b>（performance management）是指：把組織、團隊和個人的努力，連到同一個目標的過程，包括說明期望、評估、回饋和持續改善（Bright 等人, 2019）。<span class="sub">就是先說好要做到什麼，平常就告訴他做得怎麼樣，不是一年打一次分數。</span></p>`:'<p class="sub">也看看第四個方案，下面會多一段說明。</p>'}</div>
+<div class="card"><h2>為什麼很多主管做不好這件事？</h2>${todo('每件事，是哪一種困難？五個答案各用一次。')}${match(DQ,'d','這是哪一種困難？',DOB,0)}</div>
+<div class="card"><h2>志偉這一季的獎金比較少</h2><p>12 月要發獎金。志偉送錯餐的次數比別人多，所以獎金會少一點。</p>${quiz('fq','你要怎麼做，他比較願意接受？',FQ1)}</div>
+<div class="card">${BR('績效管理、五種困難、強迫排序和過程公平：','11')}<p class="sub">志偉的故事和四個方案的結果，都是教學設計。</p>${go('下一步：怎麼留住人')}</div>`}
 
-function research(){const sh=S.s4>1;return `<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>先看一個假設的例子。甲和乙都是店長，都要從五個人裡選一位店員：</p><div class="scroll"><table><tr><th></th><th>甲店長</th><th>乙店長</th></tr><tr><td><b>怎麼面談？</b></td><td>先寫好三個問題，五個人都問一樣的，也用一樣的標準評分</td><td>想到什麼就問什麼，每個人聊的都不一樣</td></tr><tr><td><b>怎麼比較？</b></td><td>「同一題，小美說得比較清楚。」</td><td>「我和小美聊得比較開心。」</td></tr></table></div><p>甲的做法叫做<b>結構化面談</b>（structured interview），乙的做法叫做<b>非結構化面談</b>（unstructured interview）。</p><p>研究人員把過去很多篇研究合在一起看，比較 <b>20 多種選人的方法</b>：選人時看到的資料，和這個人後來的工作表現，關係有多大？</p><fieldset><legend>猜猜看：下面哪一種資料，和後來的工作表現關係<b>最小</b>？（選一個）</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>
-${sh?`<div class="card"><h2>做過幾年，和工作表現的關係很小</h2><p>${S.guess==='c'?'<span class="good">你猜對了。</span>':`<span class="poor">你猜的是「${GUESS[S.guess]}」，它的關係${S.guess==='a'?'其實最大':'比「做過幾年」大一些'}。</span>`}三種裡關係最小的，是「以前做過幾年類似的工作」。</p><div class="scroll"><table><tr><th>選人時看什麼</th><th>和後來工作表現的關係</th></tr><tr><td><b>每個人都問一樣的問題（結構化面談）</b></td><td><span class="good">在 20 多種方法裡，平均最大</span></td></tr><tr><td>隨意聊天（非結構化面談）</td><td>比較小，不到上面的一半</td></tr><tr><td>個性外向的程度</td><td><span class="poor">很小</span></td></tr><tr><td><b>以前做過幾年</b></td><td><span class="poor">很小，接近沒有關係</span></td></tr></table></div><p class="msg"><b>那又如何？</b>面談以前，先寫好問題，<b>每個人都問一樣的</b>。看到「有兩年經驗」或「很活潑」，先不要決定，要再問他：<b>你那時候怎麼做？</b></p>
-<p><b>研究和這一頁的做法，不完全一樣。</b>「問以前怎麼做過」，只是結構化面談的其中一種問法。研究沒有把它分開來比較，所以「要問以前怎麼做過」是本工具的<b>推論</b>。</p>
-<details><summary>想多了解這個研究</summary><div><h3>關係有多大？</h3><p>0 表示沒有關係，愈接近 1，關係愈大。同一種方法用在不同的地方，結果會不一樣，所以也要看「比較差的情況」：大約九成的情況，會比這個數字好。</p><div class="scroll"><table><tr><th>選人時看什麼</th><th>平均</th><th>比較差的情況</th></tr><tr><td>結構化面談</td><td>.42</td><td>.18</td></tr><tr><td>非結構化面談</td><td>.19</td><td>−.01</td></tr><tr><td>個性外向的程度</td><td>.10</td><td>−.06</td></tr><tr><td>以前做過幾年</td><td>.07</td><td>−.07</td></tr></table></div><p>論文沒有列出這些方法互相比較的 p 值，所以這裡只看大小，不判定差別是不是達到統計顯著。</p><h3>以前的研究，把關係估得太大</h3><p>1998 年有一篇很有名的整理，結構化面談是 .51，非結構化面談是 .38。這篇研究發現，以前的計算方法把很多數字調得太高。加進新的研究、重新計算以後，分別是 .42 和 .19。</p></div></details>
-<p><b>這個研究沒有告訴我們的事：</b></p><ul><li>結構化面談平均最好，但是在不同的地方，結果差很多。不能保證每一次都選對人。</li><li>資料大部分來自公司現有的員工，不是學生營隊。</li><li>「做過幾年」關係很小，不表示經驗沒有用。研究算的是工作經驗的多少，不是那幾年學會了什麼。</li><li>沒有經驗的人，可以改問「如果遇到這種情況，你會怎麼做？」。兩種問法是不是一樣有用，研究人員說還不清楚。</li></ul><p class="sub">Sackett, P. R., Zhang, C., Berry, C. M., &amp; Lievens, F. (2022). Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range. <i>Journal of Applied Psychology, 107</i>(11), 2040–2068. <a href="https://doi.org/10.1037/apl0000994">https://doi.org/10.1037/apl0000994</a></p></div>`:''}`}
+function p4(){const g=S.a.gb;return `<div class="story">${sc()}<p><b>10 月 27 日（星期三）</b>，再過四天，雅筑就要離開了。你向總公司要到一筆錢，<b>每個月 3,000 元</b>，可以用來留住她。</p></div>
+<div class="card"><h2>3,000 元要怎麼用？</h2>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${stage('s4','你選哪一個方案？',S4,R4)}</div>
+<div class="card"><h2>除了錢，還可以給什麼？</h2><p>公司可以回報員工的，一共有六種。</p>${todo('每件事選一種。六個答案各用一次。')}${match(TQ,'t','這是給員工哪一種回報？',TO,TN)}${has('t0','t1','t2','t3','t4','t5')?`<p class="msg"><b>整體獎酬策略</b>（total rewards strategy）是指：把這六種合在一起用，吸引、激勵並留住員工（Bright 等人, 2019）。<span class="sub" style="color:inherit">就是不要只想到加薪，六種都想一遍，看他少了哪一種。</span></p><p>8 月 2 日你只給了一種：薪酬。雅筑少的是另外幾種：沒有人告訴她做得好不好，也沒有機會學新的事。</p>`:''}</div>
+<div class="card"><h2>研究怎麼說：薪水，還是薪水以外的事？</h2><p>研究人員整理了 316 篇論文，比較很多種原因，和員工自己決定離職的關係有多強。</p>${todo('先猜，再看結果。')}${pick('gb','哪一種和「員工離職」的關係比較強？',GB)}
+${g?`<div aria-live="polite">${fb(g==='b',g==='b'?'<b>你猜對了。</b>':`你猜的是「${GB[g]}」，答案是<b>「${GB.b}」</b>。`)}<p>這幾種都是：給得愈多、做得愈好，離職的人愈少。下面的數字愈大，表示關係愈強；0 表示沒有關係。</p>${tb(['員工得到什麼','和離職的關係'],[['薪水',cl(0,'0.17')],['主管帶人的方式','0.24'],['<b>薪水以外的獎酬，例如福利、升遷機會、訓練</b>',cl(1,'0.28')]])}<p class="msg"><b>那又如何？</b>薪水也有關係，不能太低。但是再加薪以前，先問他：<b>「除了錢，你現在最少的是什麼？」</b>主管自己就能做的事，可能更有關係。</p>
+<details><summary>想多了解這個研究</summary><div>${tb(['員工得到什麼','和離職的關係','95% 信賴區間'],[['薪水','−0.17','−0.19 到 −0.15'],['主管帶人的方式','−0.24','−0.29 到 −0.19'],['薪水以外的獎酬','−0.28','−0.35 到 −0.22']])}<ul><li>負號表示：這一種愈多，離職的人愈少。</li><li>三個信賴區間都沒有包含 0，表示和離職都有關係。薪水和薪水以外的獎酬，兩個區間沒有重疊。論文沒有列出兩者直接比較的 p 值，所以不做統計判定。</li><li>研究看的是關係，不能證明給了福利或訓練，員工就一定會留下來。</li><li>「薪水以外的獎酬」把福利、升遷機會和訓練合在一起算，不知道哪一種最有關係。</li><li>研究大部分在美國做（78.9%），也不是只研究餐廳。用在小樹是推論。</li></ul></div></details><p class="sub">Rubenstein, A. L., Eberly, M. B., Lee, T. W., &amp; Mitchell, T. R. (2018). Surveying the forest: A meta-analysis, moderator investigation, and future-oriented discussion of the antecedents of voluntary employee turnover. <i>Personnel Psychology, 71</i>(1), 23–65. ${DOI('10.1111/peps.12226')}</p></div>`:''}</div>
+<div class="card"><h2>要培養誰，做什麼？</h2><p>公司常用一張圖討論這件事。一邊看<b>績效</b>：現在做得好不好。另一邊看<b>潛力</b>：以後能不能負責更多的事。</p>${todo('兩個人各選一個位置。')}${match(NQ,'n','要放在哪一格？',NO,0)}${has('n0','n1')?`<div class="split">${nine()}<div><p><b>九宮格</b>（9-box）是用績效和潛力，把員工放進九個格子的工具，幫助主管討論怎麼培養人、誰可以接班（Bright 等人, 2019）。<span class="sub">要小心：潛力是猜的，比績效更容易看錯。</span></p></div></div>${quiz('pq','雅筑的潛力放在「低」，表示什麼？',PQ)}`:''}<div class="chk"><h3 style="margin-top:0">現在教，還是以後接？</h3>${match(KQ,'k','這句話在想哪一件事？',KO,KN)}</div></div>
+<div class="card">${BR('依績效給薪、整體獎酬策略、九宮格和接班規劃：','11')}<p class="sub">雅筑的故事和四個方案的結果，都是教學設計。</p>${go('下一步：AI 可以打考績嗎')}</div>`}
 
-function final(){const L=S.s4>2;return `<div class="card"><h2>缺人的時候，一定要找新的人嗎？</h2><p><b>7 月 26 日（星期一）</b>，你準備 8 月 2 日（星期一）開始的第三梯。你發現還有三件事沒有人做。</p><p>決定以前，先看這三個標準：</p><div class="scroll"><table><tr><th>缺人的情形</th><th>比較合適的做法</th></tr><tr><td>以後一直需要，現有的人來不及學會</td><td>找新的人</td></tr><tr><td>以後一直需要，現有的人願意學，也來得及</td><td>教現有的人</td></tr><tr><td>只需要一兩次</td><td>請人幫一次忙</td></tr></table></div>${todo('每一件事只選一個做法。')}${F.map((p,i)=>`<div class="ai"><p><b>${i+1}. ${p[0]}</b></p><div class="paper"><p>${p[1]}</p></div><fieldset><legend>「${p[0]}」缺人，要怎麼補？</legend>${opts('f'+i,A,S.f[i],L)}</fieldset></div>`).join('')}<label for="w2"><b>選一件你覺得最難決定的事，寫下你的理由</b></label>${ta('w2',S.w2,L,'最難決定的是……，因為……。我決定……，這樣……')}${L?LOCK:err+'<button class="main" data-do="fin">送出，看結果</button>'}</div>`}
-const TIP={a:'聊天可以讓應徵者比較不緊張。聊完以後，再問每個人一樣的問題，才有辦法比較。',b:'好朋友也可以來當隊員，但是要和其他人回答一樣的問題。',c:'AI 可以先整理報名表。但是要自己看過原來的報名表，再請應徵者說明，也要確認 AI 沒有用年齡這一類的理由。',d:'選人以前，請帶過營隊的人一起想：還會發生什麼事？像秀婷這樣沒有經驗的人，可以改問：「如果小朋友吵架，你會怎麼做？」'};
-function diag(){const r=right(),n=fr(),q=got(S.m),g=(b,y,x)=>`<span class="nw ${b?'good':'poor'}">${b?y:x}</span>`;return `<div class="card"><h2>你的結果</h2><p class="msg${n===3?'':' bad'}">三件缺人的事，${n?`你有 <b>${n} 件</b>選得合適`:'都還要再想一想'}。</p><div class="scroll"><table><tr><th>缺什麼人</th><th>你的決定</th><th>為什麼</th></tr>${F.map((p,i)=>`<tr><td><b>${p[0]}</b></td><td><span class="${fok(i)?'good':'poor'}">${A[S.f[i]]}</span><br><span class="sub">${fok(i)?'合適':`比較合適：${A[p[2]]}`}</span></td><td>${p[3]}</td></tr>`).join('')}</table></div>
-<h3>教宥廷當隊長，在管理學裡叫什麼？</h3><p><b>人才發展</b>（talent development）是公司用來評估和培養現有與未來人才的做法（Bright 等人, 2019）。<span class="sub">例如請宥廷先排一天的活動，再告訴他哪裡可以改。</span></p><p><b>接班規劃</b>（succession planning）是檢視重要的職位，判斷組織裡面和外面的人選，準備好接任了沒有（Bright 等人, 2019）。<span class="sub">就是不要等隊長離開了，才開始找下一位隊長。</span></p>${BR()}
-<div class="scroll"><table><tr><th>檢查什麼</th><th>你的結果</th><th>準則</th><th>判定</th></tr><tr><td>第 2 步：判斷五個選人的理由</td><td>你判斷了 5 個，答對 ${r} 個</td><td>5 個都答對</td><td>${g(r===5,'全對',`答錯 ${5-r} 個`)}</td></tr><tr><td>第 3 步：選的做法，處理好幾件事</td><td>5 件事，處理好 ${q} 件</td><td>至少處理好 4 件</td><td>${g(q>3,'做到了','還沒做到')}</td></tr><tr><td>第 4 步：決定三件缺人的事</td><td>${n?`有 ${n} 件合適`:'都還不合適'}</td><td>3 件都合適</td><td>${g(n===3,'全部合適',`有 ${3-n} 件要再想`)}</td></tr></table></div>${n<3?'<p>想改變三件事的決定嗎？可以回去改，再送出一次。</p><p><button data-do="redo">修改三件事的決定</button></p>':''}<p><b>第 3 步的做法，可以再想一想：</b>${TIP[S.m]}</p><p class="sub" style="margin:0">營隊的資料、四個做法的結果、三個標準和判定準則，都是本工具的教學設計，不是研究結果。</p></div>
-<div class="card"><h2>四個做法，各有什麼依據</h2><div class="scroll"><table><tr><th>做法</th><th>依據</th></tr>
-<tr><td>每個人聊十分鐘，選感覺最好的</td><td>隨意聊天的面談，和後來工作表現的關係，不到結構化面談的一半（Sackett 等人, 2022）。</td></tr>
-<tr><td>找自己的好朋友來幫忙</td><td>找人時，不要只看一個來源（Bright 等人, 2019）。<span class="sub">沒有研究直接測試找好朋友當隊員，這是推論。</span></td></tr>
-<tr><td>請 AI 排名，選前三名</td><td>電腦的建議錯了，人也可能跟著選錯（Lacroux &amp; Martin-Lacroux, 2022）。<span class="sub">下面有說明。</span></td></tr>
-<tr><td><b>先寫好工作要會做什麼，再問每個人以前怎麼做過</b></td><td>每個人都問一樣的問題，和後來工作表現的關係平均最大（Sackett 等人, 2022）。<span class="sub">「問以前怎麼做過」是推論。</span></td></tr></table></div>
-<h3>電腦的建議錯了，會怎麼樣？</h3><p>有 694 位法國的招募人員，看兩份假設的履歷，選出比較適合的人。有些人會先收到<b>錯誤的建議</b>：</p><div class="scroll"><table><tr><th>誰給了錯誤的建議</th><th>選錯人的比例</th></tr><tr><td>電腦程式</td><td><span class="poor">55.4%</span></td></tr><tr><td>專家</td><td>40%</td></tr></table></div><div class="scroll"><table><tr><th>比較什麼</th><th>結果</th><th>準則</th><th>判定</th></tr><tr><td>兩組選錯人的比例</td><td>p = .01</td><td>p &lt; .10</td><td>有明顯的差別，聽電腦錯誤建議的人，比較常選錯</td></tr></table></div><p>這些招募人員說自己比較不相信電腦，結果還是跟著選。所以請 AI 排名以後，<b>要自己打開報名表，檢查 AI 寫的理由</b>。<span class="sub">研究用的是一種配對程式，不是會聊天的 AI。這裡只看錯誤的建議，不能說 AI 的建議都沒有用。</span></p><p class="sub" style="margin:0">Lacroux, A., &amp; Martin-Lacroux, C. (2022). Should I trust the artificial intelligence to recruit? Recruiters’ perceptions and behavior when faced with algorithm-based recommendation systems during resume screening. <i>Frontiers in Psychology, 13</i>, 895997. <a href="https://doi.org/10.3389/fpsyg.2022.895997">https://doi.org/10.3389/fpsyg.2022.895997</a></p></div>
-<div class="story"><p><b>這一章只要記住一句話：先想清楚這個人要會做什麼，再問他以前怎麼做過。</b></p><p>以後有人說「他感覺很適合」，可以先問：<b>這件工作要會做什麼？他做過嗎？那時候怎麼做？</b></p></div>
-<div class="card"><h2>怡君後來怎麼了？</h2><p><b>7 月 27 日（星期二）</b>，你傳訊息給怡君：</p><p class="quote" style="margin:0!important">「6 月 4 日我說你看起來比較安靜，不適合帶小朋友，對不起。那天我只問了興趣和星座，沒有問你在安親班怎麼帶小朋友。${REF[S.m]}」</p></div>${S.max>4?'':'<button class="main" data-do="s5a">最後一步：寫出還缺什麼樣的人</button>'}`}
-function p4(){return `<div class="story"><p class="role">你現在是：<b>營隊的隊長柏宇</b></p><p><b>7 月 24 日（星期六）</b>，第二梯結束了。畢業的學長建宏來看你，他以前也當過隊長。他說：「選人不用那麼麻煩！<b>我聊五分鐘就知道了，不然就選做最久的。</b>」</p><p>你找到一篇研究，剛好可以回答他。</p></div>${research()}${S.s4>1?final():''}${S.s4>2?diag():''}`}
-const AGAIN='8 月 2 日（星期一）開始的第三梯，還缺一位隊員。這次每個人我都會問一樣的三個問題，都和帶小朋友有關。你願意再來談一次嗎？';
-const REF={a:'第二梯我還是用聊天選人，小朋友吵架的時候，沒有人會處理。'+AGAIN,b:'第二梯我只找了自己的朋友，沒有再看你的報名表。'+AGAIN,c:'第二梯我照 AI 的排名選人，沒有自己再看一次你的報名表。'+AGAIN,d:'謝謝你 7 月 13 日願意再來談一次。7 月 20 日兩位小朋友吵架，你先把他們分開，再一個一個問，5 分鐘就和好了。8 月 2 日（星期一）開始的第三梯，也想請你一起來。'};
+function p5(){const g=S.a.gc;return `<div class="story">${sc()}<p><b>11 月 1 日（星期一）</b>，總公司買了一套 AI 系統。它會看<b>送餐的速度</b>和<b>客人的留言</b>，替每位外場員工打分數。</p><p>這個月，AI 把雅筑排在最後一名。因為她停下來教新人怡安，也陪小朋友做活動，所以送餐比較慢。</p></div>
+<div class="card"><h2>這一季的考績，你要怎麼打？</h2>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${stage('s5','你選哪一個方案？',S5,R5)}</div>
+<div class="card"><h2>用 AI 以前，先問三個問題</h2>${todo('每件事，是哪一個問題沒有先問清楚？三個答案各用一次。')}${match(AQ,'q','哪一個問題沒有先問清楚？',AO,0)}</div>
+<div class="card"><h2>研究怎麼說：誰來決定，員工比較滿意？</h2><p>研究人員請 1,002 位在美國工作的人，讀一段 AI 打考績的故事，再回答自己滿不滿意。一共做了三個實驗。</p>${todo('先猜，再看結果。')}${pick('gc','哪一種情況，員工對考績比較滿意？',GCc)}
+${g?`<div aria-live="polite">${fb(g==='b',g==='b'?'<b>你猜對了。</b>':`你猜的是「${GCc[g]}」，答案是<b>「${GCc.b}」</b>。`)}${tb(['故事裡有什麼不同','員工滿不滿意'],[['<b>員工的決定權比較大</b>',cl(1,'比較滿意')],['AI 的決定權比較大',cl(0,'比較不滿意')],['AI 比較複雜，看不懂怎麼算分數',cl(0,'比較不滿意')]])}<p class="msg"><b>那又如何？</b>用 AI 打考績以前，先問：<b>「員工看得到資料嗎？他可以說明嗎？」</b>兩個都可以，再由主管決定。</p>
+<details><summary>想多了解這個研究</summary><div>${tb(['比較什麼','結果','準則','判定'],[['員工的決定權','p &lt; .001','p &lt; .10','決定權比較大，明顯比較滿意'],['AI 的決定權，第一個實驗','p = .046','p &lt; .10','決定權比較大，明顯比較不滿意'],['AI 的決定權，第二個實驗','p &lt; .001','p &lt; .10','決定權比較大，明顯比較不滿意'],['AI 有多複雜，第一個實驗','p &lt; .001','p &lt; .10','比較複雜，明顯比較不滿意']])}<ul><li>研究人員又調查了 321 位真的被 AI 打過考績的人，結果的方向一樣。</li><li>實驗用的是假設的故事，不是真正的考績。</li><li>研究問的是滿不滿意，<b>沒有檢查考績打得準不準</b>。</li><li>受試者都在美國工作。用在小樹是推論。</li></ul></div></details><p class="sub">Pan, Y., Froese, F. J., &amp; Xue, S. (2026). The role of AI in performance appraisal: A mixed-method study of employee experience through a relational lens. <i>Human Resource Management</i>. ${DOI('10.1002/hrm.70049')}</p></div>`:''}</div>
+<div class="card"><p class="sub">AI 系統的故事、四個方案的結果和三個問題，都是教學設計。</p>${go('最後一步：再選一次')}</div>`}
+// ===== 帶入前面幾章，也帶入舊版第11章寫過的內容。範例練習（from 是 ex）不帶 =====
+// 存檔格式和舊版相同，第12章以後會用：pt 題目；j 工作（n 名稱、w 誰負責、s 有沒有人會做：y、l、n）；pk 是 j 裡選中的那一件；g 是還缺的人（k、q、w、h、d），另外多一格 r（怎麼回報他）
+const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)&&k!==KEY).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;const l=n>=10?x.j:n===1?x.pj:[];return {pt,js:(l||[]).filter(j=>V(j.n)).map(j=>({n:V(j.n),w:n>=10?V(j.w):'',s:n===11?V(j.s):''})),o:n===11&&x.end&&V(x.g?.k)?`${V(x.j?.[x.pk]?.n)}：要會${V(x.g.k)}。要問他：${V(x.g.q)}`:''}}catch(e){}}};
+const common=()=>HJ.map(n=>({n,w:''}));
+const pull=()=>{if(S.end||S.from||V(S.pt)){if(!S.u.length)S.u=common();return}const o=[10,11,9,8,7,6,5,4,3,2,1].map(old).filter(Boolean);if(o.length){S.pt=o[0].pt;const L=o.filter(x=>x.pt===S.pt),h=L.find(x=>x.js.length);S.u=(h?.js||[]).slice(0,6);S.u.forEach((j,i)=>{if(ST[j.s])S.a['e'+i]=j.s});S.o11=L.find(x=>x.o)?.o||'';S.from=S.u.length?'all':'some'}if(!S.u.length)S.u=common()};
+const FROM={all:'你想做的事和工作，已經從前面幾章帶過來。',some:'你想做的事，已經從前面幾章帶過來。下面的工作是常見的例子，不需要的可以選「不需要」。',ex:'<b>這是範例，不是你自己的執行表。</b>','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。寫下活動名稱，其他大部分用選的。'};
+const day=d=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(d||'');return m?`${+m[2]} 月 ${+m[3]} 日（星期${'日一二三四五六'[new Date(+m[1],m[2]-1,+m[3]).getDay()]}）`:''};
+const live=()=>S.u.map((j,i)=>({...j,s:S.a['e'+i],i})).filter(j=>ST[j.s]);
+const comp=()=>{const a=S.a,L=live(),x=L.findIndex(j=>String(j.i)===a.pk),J=L[x]?.n;S.j=L.map(({n,w,s})=>({n,w,s}));S.pk=x<0?'':String(x);S.g={k:J&&KT[a.kk]?.[1]?KT[a.kk][1](J):'',q:J&&QT[a.qq]?.[1]?QT[a.qq][1](J):'',w:a.ww||'',h:HW[a.hh]||'',d:day(S.d),r:RW[a.rr]||''}};
+const gap='<span class="sub">還沒有選</span>';
+const sheet=()=>{const g=S.g;return `<div class="paper"><p style="font-size:19px"><b>執行表：${esc(V(S.pt))||'（還沒有名稱）'}</b></p>${S.from==='ex'?'<p class="poor">這是範例練習，不是你自己的執行表。</p>':''}${S.j.length?tb(['工作','誰負責','有人會做嗎'],S.j.map(j=>[esc(j.n),esc(j.w)||'還沒有寫',cl(j.s==='y',ST[j.s])])):''}<p><b>還缺的人：${esc(S.j[S.pk]?.n)||gap}</b></p><div class="scroll" style="margin:0"><table>${[['他要會做什麼',g.k],['要問他哪一句話',g.q],['怎麼補',g.w?GW[g.w][0]:''],['先去哪裡找',g.h],['哪一天以前找到',g.d],['怎麼回報他',g.r]].map(r=>`<tr><th style="width:8.5em">${r[0]}</th><td>${esc(r[1])||gap}</td></tr>`).join('')}</table></div></div>`};
+const plan=()=>{const g=S.g;return [...(S.from==='ex'?['（這是範例練習，不是自己的執行表）']:[]),`執行表：${V(S.pt)}`,...S.j.map((j,i)=>`${i+1}. ${j.n}：${j.w?`由${j.w}負責。`:''}有人會做嗎？${ST[j.s]}。`),`還缺的人：${S.j[S.pk]?.n||''}`,`他要會做什麼：${g.k}`,`要問他哪一句話：${g.q}`,`怎麼補：${GW[g.w]?.[0]||''}`,`先去哪裡找：${g.h}`,`哪一天以前找到：${g.d}`,`怎麼回報他：${g.r}`].join('\n')};
+const QS=[[UQ,'u',UO],[JQ,'j',JO],[LQ,'l',LO],[HQ,'h',HO],[DQ,'d',DOB],[TQ,'t',TO],[NQ,'n',NO],[KQ,'k',KO],[AQ,'q',AO]];
+const SCORE=()=>{const L=QS.flatMap(([Q,p])=>Q.map((t,i)=>[p+i,t[1]]));return [L.filter(([k,v])=>S.one[k]===v).length,L.length]};
+const sec=(i,q,h)=>`<div class="chk"><h3 style="margin-top:0">${i}. ${q}</h3>${h}</div>`;
+const form=()=>{const a=S.a,L=live(),all=L.length&&L.every(j=>j.s==='y');return `<div class="card"><h2>換你：你還缺什麼樣的人？</h2><p>第10章寫了每件工作由誰負責。現在想一想：<b>哪一件工作，還沒有人會做？</b></p><p class="msg">${FROM[S.from]}</p><label for="pt"><b>你想做什麼事？</b></label><input type="text" id="pt" style="width:100%;margin:4px 0 12px" value="${esc(S.pt)}" placeholder="例如：熱舞社成果展">${S.from==='ex'?'<p><button data-do="own">換成自己想做的事</button></p>':S.from?'':'<p><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}${S.o11?`<details><summary>你以前寫過的「還缺的人」</summary><div><p>${esc(S.o11)}</p></div></details>`:''}
+${sec(1,'每件工作，現在有人會做嗎？',S.u.map((j,i)=>pick('e'+i,`${esc(j.n)}${j.w?`<span class="sub">（${esc(j.w)}負責）</span>`:''}`,SX)).join('')+(S.u.length<8?'<label for="nj"><b>還有別的工作嗎？</b><span class="sub">沒有就不用寫。</span></label><div class="bar" style="margin:4px 0 12px"><input type="text" id="nj" style="flex:1 1 220px" placeholder="例如：現場拍照"><button data-do="add">加入這件工作</button></div>':''))}
+${L.length?sec(2,'哪一件最需要補人？',(all?'<p>每件工作都有人會做，很好。請選一件：<b>負責的人臨時不能來，就沒有人可以代替的工作</b>。</p>':'')+pick('pk','只選一件',Object.fromEntries(L.map(j=>[j.i,esc(j.n)+`<br><span class="sub">${ST[j.s]}</span>`])))):''}
+${sec(3,'你要找什麼樣的人？',pick('kk','他一定要會做什麼？',nm(KT))+(a.kk==='d'?fb(0,'這是感覺，看不出他會不會做。請換一個看得到的。'):'')+pick('qq','你要問他哪一句話？',nm(QT,'bdaec'))+(a.qq&&a.kk&&a.kk!=='d'?(QF[a.qq]?fb(0,QF[a.qq]):fb(a.qq===a.kk,a.qq===a.kk?'<b>對得上。</b>每個人都問這一句，再比較他們怎麼做過。':`<b>對不上。</b>你要找的人是「${KT[a.kk][0]}」，這一句話問不出來。請換一句。`)):''))}
+${sec(4,'怎麼補這個人？',pick('ww','你要用哪一種方法？',Object.fromEntries(Object.entries(GW).map(([k,v])=>[k,`<b>${v[0]}</b><br><span class="sub">${v[1]}</span>`])))+pick('hh','先去哪裡找？',HW)+(a.hh&&a.hh!=='d'?'<p class="sub">只問一個地方，能選的人比較少。找不到時，再換另一個地方。</p>':'')+`<label for="d"><b>哪一天以前要找到？</b></label><br><input type="date" id="d" style="margin:4px 0 12px" value="${esc(S.d)}">`)}
+${sec(5,'他來幫忙，你可以給他什麼？',pick('rr','先選一種。最好再問他想要哪一種。',RW))}
+<div class="chk"><h3 style="margin-top:0">你的執行表</h3><div id="sent">${sheet()}</div></div>
+${err}<button class="main" data-do="fin">完成我的執行表</button><p class="sub" style="margin:10px 0 0">執行表的格子和選項是教學設計。</p></div>`};
+function p6(){pull();comp();const a=S.a,m=a.m2,s=SCORE();return `<div class="story">${sc()}<p>現在，<b>回到 10 月 4 日（星期一）</b>，雅筑說想離職的那一天。如果可以再選一次，你會怎麼做？</p></div>
+<div class="card"><h2>再選一次</h2><p>第 1 步，你選的是<b>「${M[a.m1]?.[0]||''}」</b>。</p>${pick('m2','這一次，你要怎麼做？',two(M,'abcd'))}${m?`<div aria-live="polite"><h3>12 月 6 日（星期一），兩個月以後</h3><p class="sub">10 月 4 日，外場有 5 位員工，包括想離職的雅筑。</p>${res(MR,M[m][2])}<p class="msg${M[m][4]?'':' bad'}">${M[m][3]}</p><p>${a.m1===m?'你兩次選一樣的方案。':`你從「${M[a.m1]?.[0]}」改成「${M[m][0]}」。`}想一想：前面哪一件事，最影響你這次的決定？</p></div>
+<details><summary>比較四個方案</summary><div>${tb(['方案',...MR],Object.values(M).map(x=>[`<b>${x[0]}</b>`,...x[2]]))}<p>如果薪水真的比別家低很多，加薪也可以是好方法。小樹的問題不是只有薪水。</p><p class="sub">結果是教學設計。</p></div></details>
+<p>這一章有 ${s[1]} 題配對題，你第一次就選對 <b>${s[0]}</b> 題。</p>`:''}</div>
+${m?`<div class="story"><p><b>這一章只要記住一句話：先寫清楚工作要會做什麼，才知道要找誰、教什麼、怎麼留住他。</b></p></div>
+${S.end?`<div class="card"><h2>你的執行表</h2>${sheet()}<p><button class="main" data-do="cpplan">複製執行表</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p><b>接著要做一件事：</b>用那一句話，至少問兩個人，再比較他們怎麼做過。</p><p style="margin:0">如果他沒有做過，但是願意學，可以改問：「如果遇到這種情況，你會怎麼做？」第12章會用這張表，想一想：有人進度落後時，要怎麼帶他。</p></div><div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:form()}`:''}`}
+function md(){const a=S.a,L=([Q,p,O])=>Q.map((t,i)=>`- ${t[0].replace(/<[^>]+>/g,'')} → ${O[t[1]]}（${S.one[p+i]===t[1]?'第一次就選對':'第一次選的是別的答案'}）`),q=(...n)=>n.flatMap(i=>L(QS[i]));return ['# 第11章 人力資源',`完成時間：${S.t.end||''}`,'','## 兩次選擇',`- 第一次：${M[a.m1]?.[0]||''}`,`- 第二次：${M[a.m2]?.[0]||''}`,'','## 找人要問什麼',`- ${S2[a.s2]?.[0]||''}`,...q(0,1,2,3),'','## 有人做不好，怎麼說',`- ${S3[a.s3]?.[0]||''}`,...q(4),`- 獎金比較少時：${FQ1.q[a.fq]||''}`,'','## 怎麼留住人',`- ${S4[a.s4]?.[0]||''}`,...q(5,6,7),'','## AI 可以打考績嗎',`- ${S5[a.s5]?.[0]||''}`,...q(8),'','## 還缺什麼樣的人',plan()].join('\n')}
 
-// 第 5 步：j 是工作（n 名稱、w 誰負責、s 有沒有人會做）；pk 是選中的工作；g 是還缺的人：k 要會做什麼、q 問哪一句、w 怎麼補、h 去哪裡找、d 哪一天
-const V=x=>String(x||'').trim();
-const ST={y:'有，負責的人會做',l:'有人負責，但是他還不會做',n:'還沒有人可以做'};
-const EX=[{n:'算出賣票一共收了多少錢',w:'阿哲',s:'y'},{n:'設計海報',w:'小雅',s:'y'},{n:'控制音響和麥克風',w:'',s:'n'}];
-const EG={k:'會接音響和麥克風，也會處理突然沒有聲音的情況',q:'請說一次活動中音響突然沒有聲音的經驗。你那時候怎麼處理？',w:'o',h:'問音響社的同學，也問以前辦過成果展的學姊',d:'4 月 30 日（星期五）'};
-// 前面幾章寫過的內容，存在同一個瀏覽器裡。範例練習（from 是 ex）不帶；第8章的題目是 wt；工作在第10章的 j，或第1章的 pj
-const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;const l=n===10?x.j:n===1?x.pj:[];return {pt,js:(l||[]).filter(j=>V(j.n)).map(j=>({n:V(j.n),w:n===10?V(j.w):''}))}}catch(e){}}};
-const pull=()=>{if(S.end||S.from||V(S.pt)||S.j.some(j=>V(j.n)))return;const o=[10,9,8,7,6,5,4,3,2,1].map(old).filter(Boolean);S.pt=o[0]?.pt||'';const js=o.find(x=>x.pt===S.pt&&x.js.length)?.js||[];js.slice(0,6).forEach((j,i)=>S.j[i]=j);S.from=S.pt&&js.length?'all':S.pt?'some':''};
-const FROM={all:'想做的事和工作，是你在前面幾章寫過的，已經幫你帶過來。想改可以直接改。',some:'你想做的事，已經從前面幾章帶過來。要做的工作還是空白的，請直接寫。',ex:'<b>這是範例，不是你自己的執行表。</b>先用熱舞社的例子練習，以後再換成自己想做的事。','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。如果你有存執行表，可以打開來，把內容貼上；沒有的話，直接在下面寫就可以。'};
-const NO=['一','二','三','四','五','六'];
-// 提醒：個性或感覺、不應該用來選人的條件、只能回答會不會的問題
-const badK=t=>{t=V(t);return !t?'':/星座|血型|歲以下|歲以上|限男|限女|未婚|已婚|漂亮|帥|長得|身高/.test(t)?'這個條件不應該用來選人。請改寫成他要會做的事。':t.length<=12&&/活潑|負責任|認真|耐心|聰明|外向|開朗|細心|熱情|好相處|親切|可靠|^(很|要|會)?負責$/.test(t)?'這是個性或感覺，看不出他會不會做。請改寫成一件看得到的事，例如「會接音響和麥克風」。':''};
-const badQ=t=>{t=V(t);return t&&/嗎[？?。]?$/.test(t)&&!/怎麼|如何|什麼|說說|說一次|舉/.test(t)?'這個問題，他只要回答「有」或「會」就可以了。請改成問：「你那時候怎麼做？」':''};
-const inp=(id,val,ph)=>`<input type="text" id="${id}" style="width:100%;margin:4px 0 12px" value="${esc(val)}" placeholder="${ph}">`;
-const lab=(id,t)=>`<label for="${id}"><b>${t}</b></label>`;
-const used=()=>S.j.filter(j=>V(j.n));
-const pn=i=>V(S.j[i]?.n)||`第${NO[i]}件工作（還沒有寫）`;
-const sheet=(t,js,job,g,ex)=>`<div class="paper">${S.from==='ex'&&!ex?'<p class="poor">這是範例練習，不是你自己的執行表。</p>':''}<p style="font-size:19px"><b>執行表：${esc(t)}</b></p><div class="scroll"><table><tr><th>工作</th><th>誰負責</th><th>有人會做嗎</th></tr>${js.map(j=>`<tr><td>${esc(j.n)}</td><td>${esc(V(j.w)||'還沒有寫')}</td><td><span class="${j.s==='y'?'good':'poor'}">${ST[j.s]}</span></td></tr>`).join('')}</table></div><p style="font-size:19px"><b>還缺的人：${esc(job)}</b></p><div class="scroll" style="margin:0"><table><tr><th>他要會做什麼</th><td>${esc(g.k)}</td></tr><tr><th>要問他哪一句話</th><td>${esc(g.q)}</td></tr><tr><th>怎麼補</th><td>${A[g.w]}：${esc(g.h)}</td></tr><tr><th class="nw">哪一天以前找到</th><td>${esc(g.d)}</td></tr></table></div></div>`;
-const plan=()=>[...(S.from==='ex'?['（這是範例練習，不是自己的執行表）']:[]),`執行表：${V(S.pt)}`,...used().map((j,i)=>`${i+1}. ${V(j.n)}：${V(j.w)?`由${V(j.w)}負責。`:''}有人會做嗎？${ST[j.s]}。`),`還缺的人：${V(S.j[S.pk]?.n)}`,`他要會做什麼：${V(S.g.k)}`,`要問他哪一句話：${V(S.g.q)}`,`怎麼補：${A[S.g.w]||''}，${V(S.g.h)}`,`哪一天以前找到：${V(S.g.d)}`].join('\n');
-const verdict=()=>{const c=S.c;if(!c.a||!c.b)return '<p class="sub">兩個問題都回答以後，下面會告訴你接著要做什麼。</p>';
-if(c.a==='n')return '<p class="msg bad" aria-live="polite"><b>還不能完成。</b>請回到「他要會做什麼」，把感覺換成一件看得到的事，再回答第 1 題。例如把「細心」改成「會核對 50 張票的金額」。</p>';
-if(c.b==='n')return '<p class="msg bad" aria-live="polite"><b>問題要再改一次。</b>你可以這樣問：「請說一次你做○○的經驗。你那時候怎麼做？後來怎麼樣？」改好以後，再回答第 2 題。</p>';
-return '<p class="msg" aria-live="polite"><b>可以去找人了。</b>請按下面的「寫好了」。</p>'};
-function p5(){pull();const c=S.c,g=S.g,all=used().length&&used().every(j=>j.s==='y');return `<div class="story"><p class="role">你現在是：<b>你自己</b></p><p>營隊的故事結束了，現在輪到你。</p><p>你想做的事，可能也有一件工作，<b>現在還沒有人會做</b>。先寫清楚要會做什麼，才知道要找誰、要問什麼。</p></div>
-${S.end?`<div class="card"><h2>你的執行表</h2>${sheet(S.pt,used(),V(S.j[S.pk]?.n),g)}<p><button class="main" data-do="cpplan">複製執行表</button> <button data-do="edit">回去修改</button> ${S.from==='ex'?'<button data-do="own">換成自己想做的事</button>':''} <span id="cpp" class="sub" role="status"></span></p><p><b>接著要做一件事：</b>用寫好的那一句話，至少問兩個人。每個人都問一樣的，再比較他們怎麼做過。</p><p>如果他沒有做過，但是願意學，可以改問：「如果遇到這種情況，你會怎麼做？」</p><h3>想請 AI 幫你寫徵人的貼文嗎？</h3><p>AI 寫好以後，貼出去以前要檢查三件事（Holtzen 等人, 2026）：</p><ul><li><b>正確：</b>寫的工作，和真正要做的事一樣嗎？</li><li><b>合法：</b>有沒有寫年齡、性別這一類的限制？</li><li><b>共融：</b>有沒有哪一句話，會讓某些人覺得自己不能來？</li></ul><p><b>請把執行表存起來。</b>第12章會用這張表，想一想：有人進度落後時，要怎麼帶他？</p><p class="sub" style="margin:0">執行表的格子和兩個問題，是本工具的教學設計，不是研究結果。檢查 AI 的三件事，來自一篇教學活動的文章，不是測試 AI 效果的研究。</p><p class="sub" style="margin:8px 0 0">Holtzen, S., et al. (2026). Using generative AI tools in the recruitment and selection process: A two-part exercise. <i>Management Teaching Review</i>. <a href="https://doi.org/10.1177/23792981261471103">https://doi.org/10.1177/23792981261471103</a></p></div>
-<div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre id="rec">${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`
-:`<div class="card"><h2>先看一個例子：熱舞社成果展</h2>${sheet('熱舞社成果展',EX,EX[2].n,EG,1)}<p style="margin:0">不寫「找一個細心的人」，要寫<b>他要會做什麼</b>。音響只用一天，所以請人幫一次忙就可以。<span class="sub">這個例子是假設的。</span></p></div>
-<div class="card"><h2>你想做的事</h2>${todo('看一看，或寫下你想做的事。')}<p class="msg">${FROM[S.from]}</p>${lab('pt',S.from?'你想做什麼事？':'你最近想辦什麼活動，或想完成什麼事？')}${inp('pt',S.pt,'例如：熱舞社成果展')}${S.from==='ex'?'<button data-do="own">換成自己想做的事</button>':S.from?'':'<p style="margin:0"><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}</div>
-<div class="card"><h2>每件工作，現在有人會做嗎？</h2>${todo('至少寫兩件工作，再選現在有沒有人會做。也想一想，有沒有漏掉的工作。')}${S.j.map((j,i)=>`<div class="ai"><p><b>第${NO[i]}件工作</b></p>${lab('j_n_'+i,'要做什麼？')}${inp('j_n_'+i,j.n,'例如：'+(EX[i]?.n||'借場地'))}${V(j.w)?`<p class="sub">你寫的負責人：${esc(j.w)}</p>`:''}<fieldset><legend>這件工作，現在有人會做嗎？（選一個）</legend>${opts('e'+i,ST,j.s)}</fieldset></div>`).join('')}${S.j.length<6?'<button data-do="add">再加一件工作</button>':'<p class="sub" style="margin:0">這一頁最多寫六件。</p>'}</div>
-<div class="card"><h2>還缺什麼樣的人？</h2>${todo('選一件最需要補人的工作，寫出你要找什麼樣的人。')}<p class="msg" id="ally" ${all?'':'hidden'}>每件工作都有人會做，很好。請改選一件：<b>負責的人臨時不能來，就沒有人可以代替的工作</b>。</p><fieldset><legend>哪一件工作最需要補人？（選一個）</legend><div class="opts">${S.j.map((j,i)=>`<label class="opt"><input type="radio" name="pk" id="pk_${i}" value="${i}" ${S.pk===String(i)?'checked':''}><span id="pkn${i}">${esc(pn(i))}</span></label>`).join('')}</div></fieldset>
-${lab('g_k','他要會做什麼？（寫一件看得到的事）')}${inp('g_k',g.k,'例如：'+EG.k)}<p class="err" id="badk" role="status">${badK(g.k)}</p>
-${lab('g_q','你要問他哪一句話，才知道他會不會做？')}${ta('g_q',g.q,false,'例如：'+EG.q,2)}<p class="err" id="badq" role="status">${badQ(g.q)}</p>
-<fieldset><legend>這個人要怎麼補？（選一個）</legend>${opts('gw',{n:'找新的人：以後一直需要，現有的人來不及學會',t:'教現有的人：以後一直需要，他願意學，也來得及',o:'請人幫一次忙：只需要一兩次'},g.w)}</fieldset>
-${lab('g_h','要去哪裡找，或要請誰來做？（最好想兩個地方或兩個人）')}${inp('g_h',g.h,'例如：'+EG.h)}${lab('g_d','哪一天以前要找到？（寫日期和星期）')}${inp('g_d',g.d,'例如：'+EG.d)}</div>
-<div class="card"><h2>檢查你要找的人</h2>${todo('回答兩個問題，看看能不能開始找人。')}<fieldset><legend>1. 你寫的「他要會做什麼」，是工作需要的，還是只是感覺？（選一個）</legend>${opts('ca',{y:'是工作需要的，也看得出會不會做',n:'比較像感覺，例如細心、活潑'},c.a)}</fieldset><fieldset><legend>2. 你要問的那一句話，能讓他說出以前怎麼做嗎？（選一個）</legend>${opts('cb',{y:'可以，他要說出自己做過的事',n:'不行，他只要回答「會」或「不會」'},c.b)}</fieldset>${verdict()}${err}<button class="main" data-do="s5">寫好了</button></div>`}`}
-function md(){return ['# 第11章 人力資源','','## 第 1 步 如果你是怡君',`送出時間：${S.t.s1||''}`,`感受：${SAY[S.q1]}`,`想說的話：${S.w0}`,'','## 第 2 步 檢查選人的理由',...P.map((p,i)=>`- ${p[0]} → ${K[S.k[i]]}（${S.k[i]===p[2]?'正確':'解答是'+K[p[2]]}）`),'','## 第 3 步 選一個做法',`決定：${mn[S.m]}（5 件事，處理好 ${got(S.m)} 件）`,`理由：${S.w1}`,'','## 第 4 步 看研究，再決定三件事',`猜測：${GUESS[S.guess]}`,...F.map((p,i)=>`- ${p[0]} → ${A[S.f[i]]}（${fok(i)?'合適':'比較合適的是'+A[p[2]]}）`),`理由：${S.w2}`,'','## 第 5 步 寫出還缺什麼樣的人',`送出時間：${S.t.s5||''}`,plan()].join('\n')}
-
-const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>營隊、人物、日期和所有數字都是假設的。</li><li>「先寫好工作要會做什麼」比較合適，但是下雨那一件還是沒有處理好，也漏掉願意學的秀婷，因為沒有一個做法可以解決全部的問題。</li><li>第 4 步換成新題目：救生員、下一任隊長、結業式拍照。三個標準是教學設計。</li><li>Sackett 等人（2022）的數字和全文的表 3 核對過。論文沒有列 p 值，所以不做統計判定。</li><li>Lacroux &amp; Martin-Lacroux（2022）的數字，用 2026 年 12 月 30 日的核對紀錄。</li><li>第 5 步會自動帶入第10章的工作和負責的人；沒有第10章，就帶第1章的工作名稱。要用同一個瀏覽器，而且是同一件想做的事。範例練習的內容不會帶過來。</li><li>「他要會做什麼」只寫個性，或寫年齡、星座這一類條件，不能送出。問題只能回答「有」或「會」，也不能送出。</li><li>績效管理、整體獎酬、九宮格、兩份排序的計算沒有放，因為和這一章的那句話比較遠。</li></ul></div></details>`;
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>餐廳、人物、日期、數字和結果都是假設的。</li><li>Sackett 等人（2022）、Rubenstein 等人（2018）和 Pan 等人（2026）的數字，都和全文核對過。</li><li>比較合適的方案也有代價，志偉也還沒有完全改好，因為沒有一個做法可以解決全部的問題。</li><li>每個配對題可以一直換答案，計分只看第一次選的。</li><li>第 6 步自動帶入第1到10章的內容，也會帶入舊版第11章。範例練習不會帶過來。</li><li>執行表比舊版多一格「怎麼回報他」。其他格子不變，第12章可以接著用。</li><li>沒有放：兩份排序的計算、績效管理的歷史、AI 幫助新人訓練的研究、真實公司的案例。</li></ul></div></details>`;
 function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
-$('app').innerHTML=[p1,p2,p3,p4,p5][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p>${ta('note',notes[S.step],false,'例如：故事太長、這個說法看不懂',3)}<div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+$('app').innerHTML=[p1,p2,p3,p4,p5,p6][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p><textarea id="note" rows="3" placeholder="例如：故事太長、這個說法看不懂">${esc(notes[S.step])}</textarea><div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
 if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
 const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
-const next=n=>{S.max=Math.max(S.max,n);S.step=n;draw(true)};
-const to=sel=>{draw();[...document.querySelectorAll('main h2')].find(x=>x.textContent.startsWith(sel))?.scrollIntoView({block:'start'})};
 const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const ALLQ=p=>QS.find(x=>x[1]===p)[0].map((_,i)=>p+i);
+const NEED=[[],['m1'],['wq','s2',...ALLQ('u'),...ALLQ('j'),...ALLQ('l'),...ALLQ('h'),'ga'],['s3',...ALLQ('d'),'fq'],['s4',...ALLQ('t'),'gb',...ALLQ('n'),'pq',...ALLQ('k')],['s5',...ALLQ('q'),'gc']];
+const miss=ks=>{const k=ks.find(x=>!S.a[x]);if(!k)return 0;const l=document.querySelector(`input[name="${k}"]`)?.closest('fieldset');say(`還有題目沒有選：${l?.querySelector('legend').textContent.replace('（選一個）','')||''}`);l?.scrollIntoView({block:'center'});l?.querySelector('input').focus({preventScroll:true});return 1};
+const bad=(id,t)=>{say(t);const e=$(id);e?.scrollIntoView({block:'center'});e?.focus({preventScroll:true});return 1};
 const DO={
-s1(){if(!S.q1)return say('請先選一個感受。');if(!S.w0.trim())return say('請寫一句話。');S.t.s1=now();next(2)},
-s2(){const m=P.findIndex((p,i)=>!S.k[i]);if(m>=0)return say(`第 ${m+1} 個理由還沒有選。`);S.s2=2;to('這五個理由')},
-s3(){next(3)},
-s4(){if(!S.w1.trim())return say('請寫下理由。');next(4)},
-guess(){if(!S.guess)return say('先猜一個答案。');S.s4=2;to('做過幾年')},
-fin(){const m=F.findIndex((p,i)=>!S.f[i]);if(m>=0)return say(`第 ${m+1} 件事還沒有選。`);if(!S.w2.trim())return say('請寫下理由。');S.s4=3;to('你的結果')},
-redo(){S.s4=2;to('缺人的時候')},
-s5a(){next(5)},
-add(){if(S.j.length<6)S.j.push({});draw();$('j_n_'+(S.j.length-1))?.focus()},
-s5(){const c=S.c,g=S.g;if(!V(S.pt))return say('請寫下你想做什麼事。');
-if(used().length<2)return say(`至少要寫兩件工作。現在寫了 ${used().length} 件。`);
-for(let i=0;i<S.j.length;i++){const j=S.j[i];if(!V(j.n)){if(j.s)return say(`第${NO[i]}件工作還沒有寫「要做什麼」。`);continue}if(!j.s)return say(`第${NO[i]}件工作還沒有選「現在有人會做嗎」。`)}
-if(!S.pk)return say('請選一件最需要補人的工作。');if(!V(S.j[S.pk]?.n))return say('你選的那一件工作還沒有寫內容，請選另一件。');
-const m=[['k','他要會做什麼'],['q','要問他哪一句話'],['w','這個人要怎麼補'],['h','要去哪裡找'],['d','哪一天以前要找到']].find(x=>!V(g[x[0]]));if(m)return say(`還沒有寫「${m[1]}」。`);
-if(badK(g.k))return say(badK(g.k));if(badQ(g.q))return say(badQ(g.q));
-if(!c.a||!c.b)return say('還有問題沒有回答。');if(c.a==='n')return say('請先把感覺改成看得到的事，再回答第 1 題。');if(c.b==='n')return say('請先改好要問的那一句話，再回答第 2 題。');S.end=true;S.t.s5=now();to('你的執行表')},
-ex(){S.pt='熱舞社成果展';S.j=EX.map(j=>({...j}));S.pk='2';S.g={...EG};S.c={};S.from='ex';to('你想做的事')},
-own(){S.pt='';S.from='';S.j=[{},{},{}];S.pk='';S.g={};S.c={};S.end=false;to('你想做的事')},
-edit(){S.end=false;to('還缺什麼樣的人')},
-cpplan(){clip(plan(),'cpp')},
-cpmd(){clip(md(),'cpm')},
+next(){if(miss(NEED[S.step]))return;S.step++;S.max=Math.max(S.max,S.step);draw(true)},
+add(){const t=V($('nj').value);if(!t){say('請先寫下工作的名稱。');return $('nj').focus()}S.u.push({n:t,w:''});draw();$('e'+(S.u.length-1)+'_y')?.focus()},
+fin(){const a=S.a;if(!V(S.pt))return bad('pt','請寫下你想做什麼事。');
+if($('nj')&&V($('nj').value))return bad('nj','你寫了一件工作，還沒有按「加入這件工作」。');
+if(miss(S.u.map((_,i)=>'e'+i)))return;if(!live().length)return bad('e0_y','至少要有一件工作。');comp();if(!S.pk){delete a.pk;if(miss(['pk']))return}
+if(miss(['kk','qq']))return;if(a.kk==='d')return bad('kk_d','第 3 題，請把感覺換成看得到的事。');if(a.qq!==a.kk)return bad('qq_'+a.qq,'第 3 題，要問的話還對不上你要找的人。');
+if(miss(['ww','hh']))return;if(!day(S.d))return bad('d','請選哪一天以前要找到。');if(miss(['rr']))return;
+comp();S.end=true;S.t.end=now();draw();[...document.querySelectorAll('h2')].find(x=>x.textContent==='你的執行表')?.scrollIntoView()},
+ex(){DO.clr();S.pt='熱舞社成果展';S.from='ex';S.u=[{n:'借場地',w:'小美'},{n:'接音響和麥克風',w:'阿凱'},{n:'做海報',w:'大明'}];Object.assign(S.a,{e0:'y',e1:'l',e2:'y'});draw()},
+clr(){Object.keys(S.a).forEach(k=>{if(/^(e\d|pk|kk|qq|ww|hh|rr)$/.test(k))delete S.a[k]});S.d='';S.o11='';S.end=false},
+own(){DO.clr();S.pt='';S.from='';S.u=[];draw()},
+edit(){S.end=false;draw()},cpplan(){clip(plan(),'cpp')},cpmd(){clip(md(),'cpm')},
 copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
-$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]();});
-$('app').addEventListener('input',e=>{const t=e.target,i=t.id;
-if(i==='note')notes[S.step]=t.value;
-else if(['w0','w1','w2','pt'].includes(i))S[i]=t.value;
-else if(i.startsWith('j_n_')){const n=i.slice(4);S.j[n].n=t.value;$('pkn'+n).textContent=pn(n)}
-else if(/^g_[kqhd]$/.test(i)){S.g[i[2]]=t.value;if(i==='g_k')$('badk').textContent=badK(t.value);if(i==='g_q')$('badq').textContent=badQ(t.value)}
-else if(t.name==='gw')S.g.w=t.value;
-else if(/^e\d$/.test(t.name)){S.j[t.name[1]].s=t.value;$('ally').hidden=!(used().length&&used().every(j=>j.s==='y'))}
-else if(['ca','cb'].includes(t.name)){S.c[t.name[1]]=t.value;draw()}
-else if(t.type==='radio'){if(/^[kf]\d$/.test(t.name))S[t.name[0]][t.name[1]]=t.value;else S[t.name]=t.value;if(t.name==='m')draw()}
-save()});
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+$('app').addEventListener('input',e=>{const t=e.target;if(t.id==='note')notes[S.step]=t.value;else if(t.id==='pt'||t.id==='d'){S[t.id]=t.value;comp();$('sent').innerHTML=sheet()}else if(t.type==='radio'){const y=t.getBoundingClientRect().top,nj=$('nj')?.value;S.a[t.name]=t.value;S.one[t.name]??=t.value;draw();if(nj&&$('nj'))$('nj').value=nj;const n=$(t.id);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}save()});
 $('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
 $('reset').onclick=()=>{S=blank();draw(true)};
-$('go').onclick=()=>{const z=$('who').value==='z',k=+$('jump').value;S=blank();S.q1=z?'o':'s';S.w0=z?'算了，我本來就比較安靜。':'我帶過 12 位小朋友，你可以問我怎麼帶。';S.t.s1=now();S.max=S.step=Math.min(5,Math.floor(k));
-if(k>=3){P.forEach((p,i)=>S.k[i]=z&&i!==0?'w':p[2]);S.s2=2}
-if(k>=3)S.m=z?'a':'d';
-if(k>=4)S.w1=z?'聊得來，就會合作愉快。':'我選這個做法，因為它看得出隊員會不會處理吵架和受傷。但是下雨的時候可能還會出問題，因為我沒有問到。';
-if(k>4){S.guess=z?'b':'c';S.s4=2}
-if(k>4.3){F.forEach((p,i)=>S.f[i]=z?'n':p[2]);S.w2=z?'缺人就要找新的人。':'最難決定的是下一任隊長，因為找有經驗的人比較快。我決定教宥廷，這樣以後也有人可以接。';S.s4=3}
-if(k>=5){S.pt='熱舞社成果展';S.from='all';S.j=EX.map(j=>({n:j.n,w:j.w}))}
-if(k>5){S.j=EX.map(j=>({...j}));S.pk='2';S.g={...EG};S.c={a:'y',b:'y'};S.end=true;S.t.s5=now()}
-if(k===4.3)to('缺人的時候');else if(k===4.4)to('你的結果');else draw(true)};
+$('go').onclick=()=>{const k=+$('jump').value;S=blank();const A={m1:'a',wq:'2',s2:'d',ga:'c',s3:'d',fq:'2',s4:'d',gb:'b',pq:'2',s5:'d',gc:'b'};QS.forEach(([Q,p])=>Q.forEach((t,i)=>A[p+i]=t[1]));
+NEED.slice(1,Math.min(k,6)).flat().forEach(x=>S.a[x]=S.one[x]=A[x]);if(k>6){S.a.m2='d';DO.ex();Object.assign(S.a,{pk:'1',kk:'b',qq:'b',ww:'o',hh:'b',rr:'p'});S.d='2027-04-30';comp();S.end=true;S.t.end=now()}S.step=S.max=Math.min(k,6);draw(true)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
-const start=d=>{try{d=d?.S?.v===1?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+const start=d=>{try{d=d?.S?.v===2?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===2){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
 h?.ready?h.ready(start):start(h?.data);
 }
 </script>
