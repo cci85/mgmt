@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第10章 組織結構與變革預覽</title>
+<meta name="claude:search" content="管理學工具箱第10章「組織結構與變革」的操作預覽。學生先當帶外婆看電影的宜蓁，遇到沒有人借投影機；再當總召，檢查五件工作有沒有人負責、選一個分工的做法、看社會賦閒的研究、決定三件事要讓人自己決定多少，最後替自己的企劃寫執行表：誰負責、哪一天完成、向誰回報。淺色卡片版面，分五個步驟，也可以看範例答案。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+header,main,.tool>div{max-width:980px;margin:auto;padding-inline:20px}
+h1{font-size:30px;line-height:1.3;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 8px}h3{font-size:18px;margin:14px 0 6px}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:24px}
+.sub{color:var(--sub);font-size:15px}a{color:var(--s);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 16px}
+button:hover{border-color:var(--sub)}button.main{background:var(--s);border-color:var(--s);color:var(--on);font-weight:600}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input[type=text],select,textarea{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px;max-width:100%}textarea{width:100%;display:block;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--bg)}
+.err{color:var(--p);font-weight:600}.err:empty{display:none}
+.tool{background:var(--pbg);padding-block:12px;font-size:15px}.tool button,.tool select{font-size:15px}
+header{padding-top:26px}
+nav{display:flex;gap:4px;margin:16px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;font-weight:600;color:var(--sub)}
+nav button[aria-current]{color:var(--ink);border-color:var(--s)}
+.story{font-size:18px;border-radius:12px;background:var(--sbg);color:var(--sink);padding:18px 22px;margin-bottom:18px}.story p:last-child{margin:0}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}.docs .card{margin:0}
+.num{font-size:26px!important;width:120px;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 8px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:6px 0;cursor:pointer;min-height:44px}.opt:has(input:checked){border-color:var(--s);background:var(--sbg);color:var(--sink)}.opt input{width:18px;height:18px;accent-color:var(--s);flex:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{padding:0;font-weight:600;margin-bottom:4px}
+.chk{border-top:1px solid var(--line);padding-top:16px}.say{font-size:20px;margin:4px 0;color:var(--p);font-weight:600}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:20px;margin:10px 0 16px}
+.q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;font-weight:700}.q small{font-size:14px;font-weight:400;color:var(--sub)}
+.q input{width:84px;text-align:center;font-weight:700}.q input.ok{border:2px solid var(--s);background:var(--sbg);color:var(--sink)}.q input.no{border:2px solid var(--p);background:var(--pbg)}.q .h{font-size:14px;font-weight:600;color:var(--p);max-width:150px;text-align:center}.q .h.g{color:var(--s)}
+.fr{display:inline-flex;flex-direction:column}.fr>span{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 8px}.fr>span+span{border-top:2px solid var(--ink)}
+.msg{background:var(--sbg);color:var(--sink);border-radius:10px;padding:14px 18px;font-size:19px;margin-bottom:14px}.msg.bad{background:var(--pbg);color:var(--ink)}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{cursor:pointer;padding:8px 12px;min-height:44px;font-weight:600;color:var(--s)}details>div{padding:0 14px 8px}
+.good{color:var(--s);font-weight:600}.poor{color:var(--p);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px;font:15px/1.7 inherit;max-height:420px;overflow:auto}
+.seg button[aria-pressed=true]{background:var(--s);color:var(--on);border-color:var(--s)}
+.note{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px}
+@media(max-width:600px){body{font-size:16px}h1{font-size:25px}table{font-size:14px}td,th{padding:6px}.card{padding:15px}.eq{font-size:17px}.q input{width:66px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.src{font-size:15px;color:var(--s);border-color:var(--s)}.src[aria-expanded=true]{background:var(--sbg);color:var(--sink)}
+.paper{border:1px dashed var(--sub);border-radius:8px;background:var(--bg);padding:12px 16px;margin:10px 0}.paper p:last-child{margin:0}
+.ai{border-top:1px solid var(--line);padding:14px 0}.ai>p{font-size:19px;margin:0 0 8px}
+.pick select{width:100%}
+@media(max-width:600px){.scroll td:last-child,.scroll th:last-child{min-width:4.8em}}
+.quote{font-size:17px!important;background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px!important}
+.nw{white-space:nowrap}
+.role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
+.scroll td .sub{line-height:1.5;display:inline-block}
+</style>
+</head>
+<body>
+<div class="tool"><div class="bar">
+<b>預覽工具（正式網頁不會有）</b>
+<label>用 <select id="who"><option value="z">沒有人負責的選法</option><option value="j">比較合適的選法</option></select></label>
+<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3" selected>第 3 步：選一個做法</option><option value="4">第 4 步：研究怎麼說</option><option value="4.3">第 4 步：決定三件事</option><option value="4.4">第 4 步：結果</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
+<button id="go">跳過去</button><button id="reset">從頭開始</button>
+</div></div>
+<header><h1>第10章 組織結構與變革：這件工作，是誰負責？</h1><p class="sub">五個人都看到訊息，為什麼沒有人去借投影機？</p><nav id="nav" aria-label="步驟"></nav></header>
+<main id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const SAY={a:'生氣：辦活動的人根本沒有準備好',s:'難過：外婆特地來，卻白跑一趟',o:'算了：學生辦的活動，本來就會這樣'};
+const K={o:'有一個人負責',m:'好幾個人負責',n:'沒有人負責'};
+// 第一次放映會的五件工作：名稱、當時的紀錄、答案、說明
+const P=[
+['借投影機','4 月 12 日（星期一），你在群組問：「誰去借投影機？」五位幹部都已讀，沒有人回答。','n','每個人都看到了，也都以為別人會去借。大家都知道這件事，不等於有人負責。'],
+['申請場地','紀錄寫著：「場地由思涵負責，4 月 16 日（星期五）以前送出申請，送出後告訴冠宇。」','o','看得出是誰、哪一天以前做完、做完告訴誰。思涵準時送出了申請。'],
+['借椅子','紀錄寫著：「佳蓉、柏翰、子晴一起負責。」子晴私下告訴佳蓉，她那個星期沒有空。你不知道這件事。','m','佳蓉以為柏翰借了，柏翰以為佳蓉借了。到了當天，一張椅子都沒有。'],
+['做中文字幕','紀錄寫著：「字幕交給 AI 翻譯。」','n','AI 可以翻譯，但是翻錯的時候，AI 不會負責。沒有寫由誰檢查，就是沒有人負責。那天下午才發現翻錯了 12 句。'],
+['收拾場地','紀錄寫著：「活動組負責。」活動組有柏翰、子晴、承恩三個人。','m','「活動組」是三個人，不是一個人。三個人都先回家了，星期一管理員打電話來，請你們把東西搬走。']];
+// 四個做法：名稱、怎麼做、五件工作 [完成了嗎, 發生什麼]、小結
+const M={
+a:['在群組再提醒大家一次','你在群組寫：「上次很可惜，這次請大家都要記得自己的工作！」',[[0,'五位幹部都按了讚，還是沒有人說要去借。5 月 13 日（星期四）才發現，學校的投影機已經借完'],[1,'思涵和上次一樣，準時送出申請'],[0,'佳蓉和柏翰又以為對方借了'],[0,'AI 翻譯好了，還是沒有人檢查'],[0,'大家看完電影就走了，只剩下你一個人']],'大家都看到提醒，也都同意。但是看完以後，還是不知道哪一件工作是自己的。'],
+b:['每件工作都由兩個人一起負責','你把五件工作都寫上兩個人的名字，有事可以互相幫忙。',[[1,'兩個人都去借，結果借了兩台，還好有借到'],[1,'準時送出申請'],[0,'佳蓉以為柏翰會借，柏翰以為佳蓉會借'],[1,'兩個人各看一半，翻錯的句子都改好了'],[0,'兩個人都以為對方會留下來']],'有些工作做得不錯。但是沒有先說好誰做什麼，就可能重複做，也可能兩個人都沒有做。'],
+c:['全部的工作都由你負責','你決定不麻煩大家，五件工作都自己來。',[[1,'你自己去借到了'],[1,'你自己送出申請'],[0,'你忙到忘了，客人只能站著看'],[0,'到了前一天晚上 11 點，你才檢查到一半'],[0,'你一個人收到半夜，還是沒有收完']],'每件工作都有人負責，但是都是同一個人。你的時間不夠，五位幹部也不知道可以幫什麼忙。'],
+d:['每件工作找一個人負責，寫明哪一天完成、向誰回報','你一個一個問過幹部，他們答應以後，才寫進工作表。做完的人，要傳訊息告訴你。',[[1,'承恩在 5 月 10 日（星期一）借到，傳了照片給你'],[1,'思涵準時送出申請，也告訴你了'],[0,'柏翰負責借椅子，當天早上發燒。沒有寫誰可以代替他，電影晚了 30 分鐘才開始'],[1,'AI 翻譯以後，子晴檢查一次，改好 9 句'],[1,'佳蓉負責。她找了兩個人幫忙，晚上 10 點收拾完']],'只有椅子出了狀況。有人負責，還是可能臨時不能來，所以重要的工作，要先寫好誰可以代替。']};
+const mn=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,m[0]])),got=k=>M[k][2].filter(r=>r[0]).length;
+const GUESS={a:'員工覺得主管不知道自己做了多少',b:'團隊的人數比較多',c:'員工覺得決定薪水的規則不公平'};
+const A={r:'寫好步驟，照著做',f:'讓負責的人自己決定',q:'先問你，再決定'};
+const F=[
+['歸還借來的設備','承恩負責。投影機、遙控器、延長線，一共有 12 樣東西，每次都一樣。少還一樣，系學會要賠 500 元。','r','每次要還的東西都一樣，少一樣就要賠錢。寫成清單，一樣一樣打勾，比較不會漏掉。'],
+['設計海報','佳蓉負責。每次放的電影都不一樣，她想試試看新的畫法。貼出去以前，不喜歡都可以重畫。','f','海報需要新的想法，畫得不好也可以重畫。什麼都要先問你，她就很難試新的畫法。'],
+['下雨時，要不要改到室內','子晴負責看天氣預報。改到室內要從系費付 3,000 元，也只能坐 80 個人。現在已經有 120 個人報名。','q','這件事要花系費，也會讓 40 個人沒有位子，影響到其他幹部的工作。子晴要先告訴你，由你決定。']];
+const NAMES=['如果你是宜蓁','檢查工作紀錄','選一個做法','看研究，再決定三件事','寫自己的執行表'];
+const blank=()=>({v:1,step:1,max:1,q1:'',w0:'',k:{},s2:1,m:'',w1:'',s4:1,guess:'',f:{},w2:'',pt:'',from:'',tl:'',j:[{},{},{}],c:{},end:false,t:{}});
+let S=blank(),notes={};
+const KEY='mgmt-ch10-preview-1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}};
+const now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>';
+const todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(name,obj,val,lock)=>`<div class="opts">${Object.entries(obj).map(([k,t])=>`<label class="opt"><input type="radio" name="${name}" id="${name}_${k}" value="${k}" ${val===k?'checked':''} ${lock?'disabled':''}><span>${t}</span></label>`).join('')}</div>`;
+const ta=(id,val,lock,ph='',rows=3)=>`<textarea id="${id}" rows="${rows}" ${lock?'readonly':''} placeholder="${ph}">${esc(val)}</textarea>`;
+const LOCK='<p class="sub">已經送出，不能修改。</p>';
+const right=()=>P.filter((p,i)=>S.k[i]===p[2]).length,fok=i=>S.f[i]===F[i][2],fr=()=>F.filter((p,i)=>fok(i)).length;
+const BR=()=>`<p class="sub">Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i> (Chapter 10). OpenStax.</p>`;
+const res=k=>`<div aria-live="polite"><h3>5 月 14 日（星期五）的結果：5 件工作，完成了 ${got(k)} 件</h3><p><b>怎麼做：</b>${M[k][1]}</p><div class="scroll"><table><tr><th>工作</th><th>用這個做法，會發生什麼</th><th>完成了嗎</th></tr>${P.map((p,i)=>{const r=M[k][2][i];return `<tr><td><b class="nw">${p[0]}</b></td><td>${r[1]}</td><td><span class="nw ${r[0]?'good':'poor'}">${r[0]?'完成':'沒有完成'}</span></td></tr>`}).join('')}</table></div><p>${M[k][3]}</p></div>`;
+
+function p1(){const L=S.max>1;return `<div class="card"><h2>這一頁要做什麼？</h2><p>前面九章寫的是<b>企劃書</b>：要做什麼、為什麼做。從這一章開始寫<b>執行表</b>：誰來做、哪一天做完。</p><ol style="margin:0;padding-left:28px"><li>先看一場沒有準備好的電影放映會。</li><li>找出哪幾件工作，其實沒有人負責。</li><li>寫出自己想做的事，<b>每件工作由誰負責、向誰回報</b>。</li></ol></div>
+<div class="story"><p class="role">你現在是：<b>大一學生宜蓁</b></p><p><b>2027 年 4 月 23 日（星期五）</b>晚上 7 點，系學會在操場辦露天電影放映會。你的外婆很喜歡看老電影，你特地搭公車回家，接她來學校。</p><p>到了操場，只有一塊白布，沒有椅子，也沒有投影機。你和外婆站著等了 <b>40 分鐘</b>。最後，系學會的人說：「對不起，沒有借到投影機，今天取消。」</p></div>
+<div class="card"><h2>你有什麼感受？</h2>${todo('把自己當成宜蓁，選一個最接近的感受，再寫一句話。')}<fieldset><legend>聽到活動取消，你最接近哪一種感受？（選一個）</legend>${opts('q1',SAY,S.q1,L)}</fieldset><label for="w0"><b>你想對系學會的人說什麼？</b></label>${ta('w0',S.w0,L,'我想說……',2)}${L?LOCK:err+'<button class="main" data-do="s1">送出</button>'}</div>`}
+
+function p2(){const L=S.s2>1;return `<div class="story"><p class="role">你現在是：<b>系學會的總召冠宇</b></p><p>現在換一個角色，你不是宜蓁了。你是大三的冠宇，放映會由你統籌。系學會還有五位幹部：<b>思涵、佳蓉、柏翰、子晴、承恩</b>。</p><p><b>4 月 26 日（星期一）</b>，你問幹部：「為什麼沒有人去借投影機？」五個人都說：<b>「我以為別人會去借。」</b></p><p>5 月 14 日（星期五）要再辦一次。你把上次的工作紀錄拿出來，一件一件檢查。</p></div>
+<div class="card"><h2>先看一個例子：分組報告</h2><p>四個人一起做報告，要找三篇資料。下面有兩種寫法：</p><div class="scroll"><table><tr><th>檢查什麼</th><th>「大家一起找資料」</th><th>「小玲找三篇資料，3 月 10 日（星期三）以前傳給組長」</th></tr><tr><td><b>是誰？</b></td><td><span class="poor">看不出是哪一個人</span></td><td>小玲</td></tr><tr><td><b>哪一天以前做完？</b></td><td><span class="poor">沒有寫</span></td><td>3 月 10 日</td></tr><tr><td><b>做完告訴誰？</b></td><td><span class="poor">沒有寫</span></td><td>組長</td></tr></table></div><p style="margin:0">第一種寫法，到了要交報告的前一天，才會發現沒有人找資料。<b>檢查放映會的工作，也是先看「是誰」</b>：能不能說出<b>一個人</b>的名字？</p></div>
+<div class="card"><h2>上次的五件工作，有人負責嗎？</h2><p><b>為什麼要做這一題？</b>有些工作看起來已經分好了，其實找不到負責的人。先學會看出來，下次才不會再發生。</p>${todo('讀每一件工作的紀錄，判斷有沒有人負責。每一件只選一個。')}${P.map((p,i)=>`<div class="ai"><p><b>${i+1}. ${p[0]}</b></p><div class="paper"><p>${p[1]}</p></div><fieldset><legend>「${p[0]}」這件工作，有人負責嗎？</legend>${opts('k'+i,K,S.k[i],L)}</fieldset>${L?`<p style="font-size:17px;margin:6px 0 0"><span class="${S.k[i]===p[2]?'good':'poor'}">${S.k[i]===p[2]?'正確。':`答案是「${K[p[2]]}」。`}</span>${p[3]}</p>`:''}</div>`).join('')}${L?`<p class="msg">五件工作裡，只有<b>「申請場地」</b>說得出是哪一個人負責，也只有這一件準時完成。</p><p>把工作分給誰、做完告訴誰，在管理學裡有幾個名詞：</p><p><b>組織結構</b>（organizational structure）是指任務和報告關係的系統，用來控制並激勵同事，讓大家一起達成組織的目標（Bright 等人, 2019）。<span class="sub">就是誰做什麼、做完向誰報告。</span></p><p><b>指揮與控制</b>（command-and-control）是指組織裡回報和監督的方式：成員怎麼向上報告、向下指揮，一起完成工作（Bright 等人, 2019）。<span class="sub">例如思涵送出申請以後，要告訴冠宇。</span></p><p><b>正式化</b>（formalization）是指角色、工作職責和由誰負責，有多少是清楚寫下來的（Bright 等人, 2019）。<span class="sub">就是有沒有寫清楚，不是只在心裡想「應該有人會做」。</span></p><p><b>非正式組織</b>（informal organization）是指人和人在每天互動中，自然形成的關係（Bright 等人, 2019）。<span class="sub">子晴私下告訴佳蓉她沒有空，就是靠這種關係。私下說很方便，但是總召不會知道。</span></p>${BR()}${S.max>2?'':'<button class="main" data-do="s3">下一步：選一個做法</button>'}`:err+'<button class="main" data-do="s2">送出，看答案</button>'}</div>`}
+
+function p3(){const L=S.max>3;return `<div class="story"><p class="role">你現在是：<b>系學會的總召冠宇</b></p><p><b>4 月 27 日（星期二）</b>，你要開始準備 5 月 14 日（星期五）的放映會。五件工作和上次一樣：借投影機、申請場地、借椅子、做中文字幕、收拾場地。</p><p>這一次，你要怎麼分工？</p></div>
+<div class="card"><h2>五件工作，要怎麼分？</h2>${todo('按一個做法，馬上看到結果。可以換另一個再看，最後留下 1 個。')}<fieldset><legend>你要選哪一個做法？（選一個）</legend>${opts('m',mn,S.m,L)}</fieldset>${S.m?`${res(S.m)}<h3>全部由一個人做，為什麼會出問題？</h3><p><b>集權</b>（centralization）是指把資源和決定權，集中在一個人或少數人手上（Bright 等人, 2019）。<span class="sub">例如五件工作都由冠宇決定、由冠宇做。</span></p><p><b>管理幅度</b>（span of control）是指一位管理者要負責監督和管理的範圍（Bright 等人, 2019）。<span class="sub">就是一個人要管多少人、多少事。範圍太大，就沒有時間每一件都看。</span></p><p>找人負責，不表示總召什麼都不用管。<b>負責的人做工作，總召看回報</b>，才知道哪一件還沒有做完。</p>${BR()}<label for="w1"><b>你為什麼選這個做法？</b></label>${ta('w1',S.w1,L,'我選這個做法，因為……這件工作會完成。但是……可能還會出問題，因為……')}${L?LOCK:err+'<button class="main" data-do="s4">送出決定，去看研究</button>'}`:'<p class="sub">選了以後，下面會出現結果。</p>'}</div>`}
+
+function research(){const sh=S.s4>1;return `<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>先看一個假設的例子。甲和乙在不同的公司，都負責搬貨：</p><div class="scroll"><table><tr><th></th><th>甲</th><th>乙</th></tr><tr><td><b>怎麼回報？</b></td><td>十個人一起搬，最後只報告總共搬了 500 箱</td><td>每個人下班以前，告訴主管自己搬了幾箱</td></tr><tr><td><b>他怎麼想？</b></td><td><span class="poor">「我少搬一點，主管也不會知道。」</span></td><td><span class="good">「主管知道我搬了 60 箱。」</span></td></tr></table></div><p>甲和乙，誰比較可能少做一點？研究人員到兩家公司，調查了 <b>23 個工作團隊、168 位員工</b>。員工填寫自己的感受，再請主管評每一位員工偷懶的程度。</p><p>這裡的<b>偷懶</b>，研究上叫做<b>社會賦閒</b>（social loafing），是指人在團體裡工作時，比自己一個人做的時候少出力。</p><fieldset><legend>猜猜看：下面哪一件事，和偷懶<b>沒有</b>明顯的關係？（選一個）</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>
+${sh?`<div class="card"><h2>主管知不知道，和偷懶有關係</h2><p>${S.guess==='c'?'<span class="good">你猜對了。</span>':`<span class="poor">你猜的是「${GUESS[S.guess]}」，這件事和偷懶有明顯的關係。</span>`}沒有明顯關係的，是「決定薪水的規則公不公平」。</p><div class="scroll"><table><tr><th>比較什麼</th><th>偷懶的情形</th></tr><tr><td><b>員工愈覺得主管知道自己做了多少</b></td><td><span class="good">愈少</span></td></tr><tr><td><b>團隊的人數愈多</b></td><td><span class="poor">愈多</span></td></tr><tr><td>員工愈覺得決定薪水的規則公平</td><td>看不出明顯的差別</td></tr></table></div><p class="msg"><b>那又如何？</b>分工的時候，不要只寫「大家一起做」。寫下誰負責，也請他<b>做完以後向你回報</b>，讓他知道：你看得到他做了什麼。人數也不是愈多愈好。</p>
+<p><b>研究和這一頁的做法，不完全一樣。</b>研究沒有比較「一個人負責」和「大家一起負責」。「每件工作只找一個人負責」，是本工具從研究結果得到的<b>推論</b>。</p>
+<details><summary>想多了解這個研究</summary><div><h3>關係明不明顯？</h3><div class="scroll"><table><tr><th>和偷懶的關係</th><th>結果</th><th>準則</th><th>判定</th></tr><tr><td>覺得主管知道自己做了多少</td><td>−0.16，p &lt; .01</td><td>p &lt; .10</td><td>有明顯的關係，愈覺得知道，偷懶愈少</td></tr><tr><td>團隊的人數</td><td>0.06，p &lt; .01</td><td>p &lt; .10</td><td>有明顯的關係，人數愈多，偷懶愈多</td></tr><tr><td>工作要和別人一起做的程度</td><td>0.14，p &lt; .05</td><td>p &lt; .10</td><td>有明顯的關係，愈要一起做，偷懶愈多</td></tr><tr><td>團隊的感情</td><td>−0.92，p &lt; .01</td><td>p &lt; .10</td><td>有明顯的關係，感情愈好，偷懶愈少</td></tr><tr><td>覺得決定薪水的規則公平</td><td>0.06，p = .15</td><td>p &lt; .10</td><td>沒有明顯的關係</td></tr></table></div><p>每一題的分數範圍不同，所以不能直接用數字的大小，比較哪一件事最重要。</p><h3>有一個結果，和研究人員想的相反</h3><p>研究人員原本以為，團隊裡的人覺得同事在偷懶，自己也會跟著偷懶。結果相反：偷懶反而比較少（−0.49，p &lt; .01）。研究人員猜想，可能有些人會多做一點，把同事沒有做的補起來。這只是猜想，研究沒有直接檢查原因。</p></div></details>
+<p><b>這個研究沒有告訴我們的事：</b></p><ul><li>資料是在同一段時間收集的，只能說有關係，不能說主管知道了，員工就一定不會偷懶。</li><li>研究問的是「員工覺得主管知不知道」，不是主管實際上知不知道。</li><li>偷懶的程度是主管評的，可能和實際情形不同。</li><li>研究的是兩家製造業公司的基層員工，不是學生社團。</li></ul><p class="sub">Liden, R. C., Wayne, S. J., Jaworski, R. A., &amp; Bennett, N. (2004). Social loafing: A field investigation. <i>Journal of Management, 30</i>(2), 285–304. <a href="https://doi.org/10.1016/j.jm.2003.02.002">https://doi.org/10.1016/j.jm.2003.02.002</a></p></div>`:''}`}
+
+function final(){const L=S.s4>2;return `<div class="card"><h2>這三件事，要讓他自己決定嗎？</h2><p><b>5 月 17 日（星期一）</b>，幹部開會，準備 5 月 28 日（星期五）的第三場放映會。每件工作都有人負責了，但是幹部問你：<b>「哪些事我可以自己決定？哪些事要先問你？」</b></p><p>決定以前，先看這三個標準：</p><div class="scroll"><table><tr><th>這件工作的情形</th><th>比較合適的做法</th></tr><tr><td>每次都一樣，而且不能出錯</td><td>寫好步驟，照著做</td></tr><tr><td>需要新的想法，做得不好也可以重來</td><td>讓負責的人自己決定</td></tr><tr><td>要花很多錢，或會影響其他人的工作</td><td>先問你，再決定</td></tr></table></div>${todo('每一件事只選一個做法。')}${F.map((p,i)=>`<div class="ai"><p><b>${i+1}. ${p[0]}</b></p><div class="paper"><p>${p[1]}</p></div><fieldset><legend>「${p[0]}」，要用哪一種做法？</legend>${opts('f'+i,A,S.f[i],L)}</fieldset></div>`).join('')}<label for="w2"><b>選一件你覺得最難決定的事，寫下你的理由</b></label>${ta('w2',S.w2,L,'最難決定的是……，因為……。我決定……，這樣負責的人……')}${L?LOCK:err+'<button class="main" data-do="fin">送出，看結果</button>'}</div>`}
+const TIP={a:'提醒大家以前，先把每件工作寫上一個人的名字。這樣他看到提醒，才知道是在說他。',b:'兩個人可以一起做，但是要先說好：由誰負責，誰來幫忙。負責的人要確定工作真的做完。',c:'可以先把兩三件工作交給別人，你只看回報。這樣你才有時間處理臨時發生的事。',d:'柏翰生病的時候，沒有人接手。重要的工作，可以多寫一格：誰可以代替他。'};
+function diag(){const r=right(),n=fr(),q=got(S.m),g=(b,y,x)=>`<span class="nw ${b?'good':'poor'}">${b?y:x}</span>`;return `<div class="card"><h2>你的結果</h2><p class="msg${n===3?'':' bad'}">會議上的三件事，${n?`你有 <b>${n} 件</b>選得合適`:'都還要再想一想'}。</p><div class="scroll"><table><tr><th>工作</th><th>你的決定</th><th>為什麼</th></tr>${F.map((p,i)=>`<tr><td><b>${p[0]}</b></td><td><span class="${fok(i)?'good':'poor'}">${A[S.f[i]]}</span><br><span class="sub">${fok(i)?'合適':`比較合適：${A[p[2]]}`}</span></td><td>${p[3]}</td></tr>`).join('')}</table></div>
+<h3>這三種做法，和兩種組織結構有關</h3><p><b>機械式結構</b>（mechanistic structure）是層級很明顯的組織形式，用標準作業程序做到高度的標準化和控制（Bright 等人, 2019）。<span class="sub">歸還設備要照清單做，就比較接近這一種。需要穩定、不能出錯的工作，比較適合。</span></p><p><b>有機式結構</b>（organic structure）是讓成員自己組織、自己做決定，不需要太多上層指令的組織形式（Bright 等人, 2019）。<span class="sub">讓佳蓉自己設計海報，就比較接近這一種。需要新想法的工作，比較適合。</span></p><p>大部分的組織在這兩種之間。同一個系學會，也可以有些工作照步驟做，有些工作讓人自己決定。</p>${BR()}
+<div class="scroll"><table><tr><th>檢查什麼</th><th>你的結果</th><th>準則</th><th>判定</th></tr><tr><td>第 2 步：判斷五件工作有沒有人負責</td><td>你判斷了 5 件，答對 ${r} 件</td><td>5 件都答對</td><td>${g(r===5,'全對',`答錯 ${5-r} 件`)}</td></tr><tr><td>第 3 步：選的做法，完成了幾件工作</td><td>5 件工作，完成 ${q} 件</td><td>至少完成 4 件</td><td>${g(q>3,'做到了','還沒做到')}</td></tr><tr><td>第 4 步：決定會議上的三件事</td><td>${n?`有 ${n} 件合適`:'都還不合適'}</td><td>3 件都合適</td><td>${g(n===3,'全部合適',`有 ${3-n} 件要再想`)}</td></tr></table></div>${n<3?'<p>想改變會議上的決定嗎？可以回去改，再送出一次。</p><p><button data-do="redo">修改三件事的決定</button></p>':''}<p><b>第 3 步的做法，可以再想一想：</b>${TIP[S.m]}</p><p class="sub" style="margin:0">放映會的資料、四個做法的結果、三個標準和判定準則，都是本工具的教學設計，不是研究結果。</p></div>
+<div class="card"><h2>四個做法，各有什麼依據</h2><div class="scroll"><table><tr><th>做法</th><th>依據</th></tr>
+<tr><td>在群組再提醒大家一次</td><td>員工覺得主管不知道自己做了多少時，偷懶比較多（Liden 等人, 2004）。<span class="sub">研究沒有測試群組提醒。提醒以後，還是看不出誰做了什麼，這是推論。</span></td></tr>
+<tr><td>每件工作都由兩個人一起負責</td><td>工作愈要和別人一起做，偷懶愈多（Liden 等人, 2004）。<span class="sub">研究沒有比較一個人負責和兩個人負責。</span></td></tr>
+<tr><td>全部的工作都由你負責</td><td>一位管理者能處理的工作和注意力是有限的（Bright 等人, 2019）。</td></tr>
+<tr><td><b>每件工作找一個人負責，寫明哪一天完成、向誰回報</b></td><td>員工愈覺得主管知道自己做了多少，偷懶愈少（Liden 等人, 2004）。<span class="sub">直接支持的是「向誰回報」。「只找一個人負責」是推論。</span></td></tr></table></div></div>
+<div class="story"><p><b>這一章只要記住一句話：每件工作都要寫明誰負責、向誰回報。</b></p><p>以後有人說「大家一起做」，可以先問：<b>是哪一個人負責？做完告訴誰？</b></p></div>
+<div class="card"><h2>宜蓁後來怎麼了？</h2><p><b>5 月 18 日（星期二）</b>，宜蓁在走廊遇到你，問：「下一場，我還可以帶外婆來嗎？」你回覆她：</p><p class="quote" style="margin:0!important">「歡迎你們來。4 月 23 日讓你和外婆等了 40 分鐘，對不起。那天沒有借到投影機，是因為我只在群組問，沒有確定由誰負責。${REF[S.m]}5 月 28 日（星期五）晚上 7 點還有一場。投影機由承恩負責，前一天就會借好，先試播一次。椅子由柏翰負責，他不能來的時候，由思涵代替。我們也會先留兩個有椅子的位子給你們。」</p></div>${S.max>4?'':'<button class="main" data-do="s5a">最後一步：寫自己的執行表</button>'}`}
+function p4(){return `<div class="story"><p class="role">你現在是：<b>系學會的總召冠宇</b></p><p><b>5 月 15 日（星期六）</b>，畢業的學姊雅婷來看你。她以前也當過總召。她說：「人多好辦事！<b>再多找五個人一起負責，就不會有問題了。</b>」</p><p>你找到一篇研究，剛好可以回答她。</p></div>${research()}${S.s4>1?final():''}${S.s4>2?diag():''}`}
+
+const REF={a:'5 月 14 日那一場，我只提醒大家，還是沒有做好，所以要改變做法。',b:'5 月 14 日那一場，我請兩個人一起負責，還是有工作沒有人做，所以要改變做法。',c:'5 月 14 日那一場，我想全部自己做，結果做不完，所以要改變做法。',d:'5 月 14 日那一場，每件工作都有人負責了，只有椅子晚到。'};
+// 第 5 步：執行表。每件工作 n 名稱、w 誰負責、d 哪一天、r 向誰回報、h 誰幫忙；ai 是第1章決定交給 AI 做的
+const V=x=>String(x||'').trim();
+const EX=[{n:'算出賣票一共收了多少錢',w:'阿哲',d:'5 月 21 日（星期五）',r:'我',h:'AI 幫忙加總，阿哲檢查',ai:1},{n:'設計海報',w:'小雅',d:'4 月 30 日（星期五）',r:'我',h:'阿哲'},{n:'找社員上台表演',w:'我',d:'4 月 23 日（星期五）',r:'社長',h:''}];
+// 前面幾章寫過的內容，存在同一個瀏覽器裡。範例練習（from 是 ex）不帶；第8章的題目是 wt，時程是 w[3]；工作名稱在第1章的 pj
+const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;return {pt,tl:n===8?V(x.w?.[3]):'',js:n===1?(x.pj||[]).filter(j=>V(j.n)).map(j=>({n:V(j.n),ai:j.d==='r'?1:0})):[]}}catch(e){}}};
+const pull=()=>{if(S.end||S.from||V(S.pt)||S.j.some(j=>V(j.n)))return;const o=[9,8,7,6,5,4,3,2,1].map(old).filter(Boolean);S.pt=o[0]?.pt||'';const same=o.filter(x=>x.pt===S.pt),js=same.find(x=>x.js.length)?.js||[];S.tl=same.find(x=>x.tl)?.tl||'';js.forEach((j,i)=>S.j[i]=j);S.from=S.pt&&js.length?'all':S.pt?'some':''};
+const FROM={all:'想做的事和工作名稱，是你在前面幾章寫過的，已經幫你帶過來。想改可以直接改。',some:'你想做的事，已經從前面幾章帶過來。要做的工作還是空白的，請直接寫。',ex:'<b>這是範例，不是你自己的執行表。</b>先用熱舞社的例子練習，以後再換成自己想做的事。','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。如果你有存企劃書，可以打開來，把內容貼上；沒有的話，直接在下面寫就可以。'};
+const NO=['一','二','三','四','五'];
+const many=w=>/[、，,;；&＆+＋\/／]|大家|一起|全部|全組|全體|我們|每個人|所有人/.test(w),isAI=w=>/^(ai|chatgpt|gemini|claude|copilot)$/i.test(w);
+const bad=j=>{const w=V(j.w),r=V(j.r);return !w?'':isAI(w)?'AI 做錯了，沒有辦法負責。請改寫一個人的名字，由他檢查 AI 做的結果。':many(w)?'這裡只寫一個人。其他人可以寫在「誰幫忙」。':r&&r===w?'負責的人和聽回報的人是同一個人，別人就不知道他做完了沒有。請換一個人聽回報。':''};
+const inp=(id,val,ph)=>`<input type="text" id="${id}" style="width:100%;margin:4px 0 12px" value="${esc(val)}" placeholder="${ph}">`;
+const lab=(id,t)=>`<label for="${id}"><b>${t}</b></label>`;
+const used=()=>S.j.filter(j=>V(j.n));
+const sheet=(t,js)=>`<div class="paper">${S.from==='ex'&&js!==EX?'<p class="poor">這是範例練習，不是你自己的執行表。</p>':''}<p style="font-size:19px"><b>執行表：${esc(t)}</b></p><div class="scroll" style="margin:0"><table><tr><th>工作</th><th>誰負責</th><th>哪一天以前完成</th><th>做完告訴誰</th><th>誰幫忙或代替</th></tr>${js.map(j=>`<tr><td>${esc(j.n)}</td><td><b>${esc(j.w)}</b></td><td>${esc(j.d)}</td><td>${esc(j.r)}</td><td>${esc(V(j.h)||'沒有寫')}</td></tr>`).join('')}</table></div></div>`;
+const plan=()=>[...(S.from==='ex'?['（這是範例練習，不是自己的執行表）']:[]),`執行表：${V(S.pt)}`,...used().map((j,i)=>`${i+1}. ${V(j.n)}：由${V(j.w)}負責，${V(j.d)}以前完成，做完告訴${V(j.r)}。${V(j.h)?`幫忙或代替：${V(j.h)}。`:''}`)].join('\n');
+const verdict=()=>{const c=S.c;if(!c.a||!c.b)return '<p class="sub">兩個問題都回答以後，下面會告訴你接著要做什麼。</p>';
+if(c.a==='n')return '<p class="msg bad" aria-live="polite"><b>還不能完成。</b>請回到上面，在「誰負責」只留下一個人，其他人寫在「誰幫忙」，再回答第 1 題。</p>';
+if(c.b==='n')return '<p class="msg bad" aria-live="polite"><b>先去問他。</b>你可以這樣問：「這件工作由你負責，○月○日以前完成，做完告訴我，可以嗎？」每個人都答應以後，再回答第 2 題。</p>';
+return '<p class="msg" aria-live="polite"><b>可以寫成執行表。</b>請按下面的「寫好了」。</p>'};
+function p5(){pull();const c=S.c;return `<div class="story"><p class="role">你現在是：<b>你自己</b></p><p>放映會的故事結束了，現在輪到你。</p><p>你想做的事，也有很多工作要分給別人。如果只說「大家一起做」，就可能像那台投影機一樣，<b>最後沒有人去借</b>。</p></div>
+${S.end?`<div class="card"><h2>你的執行表</h2>${sheet(S.pt,used())}<p><button class="main" data-do="cpplan">複製執行表</button> <button data-do="edit">回去修改</button> ${S.from==='ex'?'<button data-do="own">換成自己想做的事</button>':''} <span id="cpp" class="sub" role="status"></span></p><p><b>接著要做一件事：</b>把執行表傳給每一位負責的人，請他看一看自己的名字、日期和工作對不對。</p><p><b>請把它存起來。</b>第11章會用這張表，找出你們還缺什麼樣的人。</p><p class="sub" style="margin:0">執行表的格子和兩個問題，是本工具的教學設計，不是研究結果。</p></div>
+<div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre id="rec">${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`
+:`<div class="card"><h2>先看一個例子：熱舞社成果展</h2>${sheet('熱舞社成果展',EX)}<p style="margin:0">賣票的錢可以請 AI 加總，但是<b>由阿哲負責檢查</b>，不能寫「AI 負責」。「我」是寫這張表的人。<span class="sub">這個例子是假設的。</span></p></div>
+<div class="card"><h2>你想做的事</h2>${todo('看一看，或寫下你想做的事。')}<p class="msg">${FROM[S.from]}</p>${lab('pt',S.from?'你想做什麼事？':'你最近想辦什麼活動，或想完成什麼事？')}${inp('pt',S.pt,'例如：熱舞社成果展')}${S.tl?`<div class="paper"><p><b>你在第8章寫的時程：</b>${esc(S.tl)}</p></div>`:''}${S.from==='ex'?'<button data-do="own">換成自己想做的事</button>':S.from?'':'<p style="margin:0"><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}</div>
+<div class="card"><h2>每件工作，由誰負責？</h2>${todo('至少寫三件工作。人名可以寫綽號，不用寫全名。')}${S.j.map((j,i)=>`<div class="ai"><p><b>第${NO[i]}件工作</b></p>${lab('j_n_'+i,'要做什麼？')}${inp('j_n_'+i,j.n,'例如：'+(EX[i]?.n||'借音響'))}${j.ai?'<p class="quote">你在第1章決定，這件工作<b>交給 AI 做</b>。所以下面要寫：由誰檢查 AI 做的結果。</p>':''}${lab('j_w_'+i,'誰負責？（只寫一個人）')}${inp('j_w_'+i,j.w,'例如：'+(EX[i]?.w||'小雅'))}<p class="err" id="bad${i}" role="status">${bad(j)}</p>${lab('j_d_'+i,'哪一天以前完成？（寫日期和星期）')}${inp('j_d_'+i,j.d,'例如：'+(EX[i]?.d||'5 月 7 日（星期五）'))}${lab('j_r_'+i,'做完告訴誰？')}${inp('j_r_'+i,j.r,'例如：'+(EX[i]?.r||'我'))}${lab('j_h_'+i,'誰幫忙，或臨時可以代替？（可以不寫）')}${inp('j_h_'+i,j.h,'例如：'+(EX[i]?.h||'阿哲'))}</div>`).join('')}${S.j.length<5?'<button data-do="add">再加一件工作</button>':'<p class="sub" style="margin:0">這一頁最多寫五件。</p>'}</div>
+<div class="card"><h2>檢查你的執行表</h2>${todo('回答兩個問題，看看能不能開始做。')}<fieldset><legend>1. 每件工作，是不是只有一個人負責？（選一個）</legend>${opts('ca',{y:'是，每件都只有一個人',n:'不是，有些工作寫了好幾個人'},c.a)}</fieldset><fieldset><legend>2. 負責的人，都答應了嗎？（選一個）</legend>${opts('cb',{y:'都答應了，我問過他們',n:'還沒有問，或有人還沒有答應'},c.b)}</fieldset>${verdict()}${err}<button class="main" data-do="s5">寫好了</button></div>`}`}
+function md(){return ['# 第10章 組織結構與變革','','## 第 1 步 如果你是宜蓁',`送出時間：${S.t.s1||''}`,`感受：${SAY[S.q1]}`,`想說的話：${S.w0}`,'','## 第 2 步 檢查工作紀錄',...P.map((p,i)=>`- ${p[0]} → ${K[S.k[i]]}（${S.k[i]===p[2]?'正確':'解答是'+K[p[2]]}）`),'','## 第 3 步 選一個做法',`決定：${mn[S.m]}（5 件工作，完成 ${got(S.m)} 件）`,`理由：${S.w1}`,'','## 第 4 步 看研究，再決定三件事',`猜測：${GUESS[S.guess]}`,...F.map((p,i)=>`- ${p[0]} → ${A[S.f[i]]}（${fok(i)?'合適':'比較合適的是'+A[p[2]]}）`),`理由：${S.w2}`,'','## 第 5 步 寫自己的執行表',`送出時間：${S.t.s5||''}`,plan()].join('\n')}
+
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>放映會、人物、日期和所有數字都是假設的。</li><li>第 2 步放了「字幕交給 AI」，讓學生知道：交給 AI 的工作，也要有人檢查。</li><li>「每件工作找一個人負責」比較合適，但是柏翰生病，椅子還是晚到，因為沒有一個做法可以解決全部的問題。</li><li>第 4 步的三件事換成新題目：歸還設備、設計海報、下雨改到室內。三個標準是教學設計。</li><li>論文的數字和全文核對過。論文表 3 把 p 值印成 .00，頁面寫成 p &lt; .01。「工作要和別人一起做的程度」也印成 .00，但是用 t = 2.24 換算大約是 .03，所以寫成 p &lt; .05。</li><li>第 5 步會自動帶入第1章的工作名稱、第8章的時程，要用同一個瀏覽器，而且是同一件想做的事。範例練習的內容不會帶過來。</li><li>「誰負責」寫了好幾個人、寫「大家」或寫 AI，都不能送出。</li><li>功能式、事業部與矩陣結構，變革模型，層級數的計算沒有放，因為和這一章的那句話比較遠。</li></ul></div></details>`;
+function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
+$('app').innerHTML=[p1,p2,p3,p4,p5][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p>${ta('note',notes[S.step],false,'例如：故事太長、這個說法看不懂',3)}<div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
+const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
+const next=n=>{S.max=Math.max(S.max,n);S.step=n;draw(true)};
+const to=sel=>{draw();[...document.querySelectorAll('main h2')].find(x=>x.textContent.startsWith(sel))?.scrollIntoView({block:'start'})};
+const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const DO={
+s1(){if(!S.q1)return say('請先選一個感受。');if(!S.w0.trim())return say('請寫一句話。');S.t.s1=now();next(2)},
+s2(){const m=P.findIndex((p,i)=>!S.k[i]);if(m>=0)return say(`第 ${m+1} 件工作還沒有選。`);S.s2=2;to('上次的五件工作')},
+s3(){next(3)},
+s4(){if(!S.w1.trim())return say('請寫下理由。');next(4)},
+guess(){if(!S.guess)return say('先猜一個答案。');S.s4=2;to('主管知不知道')},
+fin(){const m=F.findIndex((p,i)=>!S.f[i]);if(m>=0)return say(`第 ${m+1} 件事還沒有選。`);if(!S.w2.trim())return say('請寫下理由。');S.s4=3;to('你的結果')},
+redo(){S.s4=2;to('這三件事')},
+s5a(){next(5)},
+add(){if(S.j.length<5)S.j.push({});draw();$('j_n_'+(S.j.length-1))?.focus()},
+s5(){const c=S.c;if(!V(S.pt))return say('請寫下你想做什麼事。');
+if(used().length<3)return say(`至少要寫三件工作。現在寫了 ${used().length} 件。`);
+for(let i=0;i<S.j.length;i++){const j=S.j[i];if(!V(j.n)){if(V(j.w)||V(j.d)||V(j.r))return say(`第${NO[i]}件工作還沒有寫「要做什麼」。`);continue}
+const m=[['w','誰負責'],['d','哪一天以前完成'],['r','做完告訴誰']].find(x=>!V(j[x[0]]));if(m)return say(`第${NO[i]}件工作還沒有寫「${m[1]}」。`);if(bad(j))return say(`第${NO[i]}件工作：${bad(j)}`)}
+if(!c.a||!c.b)return say('還有問題沒有回答。');if(c.a==='n')return say('請先讓每件工作只有一個人負責，再回答第 1 題。');if(c.b==='n')return say('請先問過負責的人，再回答第 2 題。');S.end=true;S.t.s5=now();to('你的執行表')},
+ex(){S.pt='熱舞社成果展';S.j=EX.map(j=>({...j}));S.tl='';S.c={};S.from='ex';to('你想做的事')},
+own(){S.pt='';S.from='';S.tl='';S.j=[{},{},{}];S.c={};S.end=false;to('你想做的事')},
+edit(){S.end=false;to('每件工作')},
+cpplan(){clip(plan(),'cpp')},
+cpmd(){clip(md(),'cpm')},
+copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]();});
+$('app').addEventListener('input',e=>{const t=e.target,i=t.id;
+if(i==='note')notes[S.step]=t.value;
+else if(['w0','w1','w2','pt'].includes(i))S[i]=t.value;
+else if(i.startsWith('j_')){const [,f,n]=i.split('_');S.j[n][f]=t.value;$('bad'+n).textContent=bad(S.j[n])}
+else if(['ca','cb'].includes(t.name)){S.c[t.name[1]]=t.value;draw()}
+else if(t.type==='radio'){if(/^[kf]\d$/.test(t.name))S[t.name[0]][t.name[1]]=t.value;else S[t.name]=t.value;if(t.name==='m')draw()}
+save()});
+$('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
+$('reset').onclick=()=>{S=blank();draw(true)};
+$('go').onclick=()=>{const z=$('who').value==='z',k=+$('jump').value;S=blank();S.q1=z?'o':'s';S.w0=z?'算了，下次不來了。':'外婆很期待這場電影。如果沒有準備好，請早一點告訴我們。';S.t.s1=now();S.max=S.step=Math.min(5,Math.floor(k));
+if(k>=3){P.forEach((p,i)=>S.k[i]=z&&i!==0?'o':p[2]);S.s2=2}
+if(k>=3)S.m=z?'a':'d';
+if(k>=4)S.w1=z?'提醒一次，大家就會記得。':'我選這個做法，因為每件工作都有人做，做完也會告訴我。但是負責的人生病時可能會出問題，因為沒有寫誰可以代替。';
+if(k>4){S.guess=z?'b':'c';S.s4=2}
+if(k>4.3){F.forEach((p,i)=>S.f[i]=z?'q':p[2]);S.w2=z?'都先問我比較安全。':'最難決定的是下雨要不要改到室內，因為子晴最清楚天氣。但是要花系費，所以我決定請她先告訴我。';S.s4=3}
+if(k>=5){S.pt='熱舞社成果展';S.from='all';S.tl='4 月 23 日選好表演的社員；4 月 30 日貼海報；5 月 14 日表演。';S.j=EX.map(j=>({n:j.n,ai:j.ai}))}
+if(k>5){S.j=EX.map(j=>({...j}));S.c={a:'y',b:'y'};S.end=true;S.t.s5=now()}
+if(k===4.3)to('這三件事');else if(k===4.4)to('你的結果');else draw(true)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
+const start=d=>{try{d=d?.S?.v===1?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
+
