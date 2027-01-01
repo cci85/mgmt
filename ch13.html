@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第13章 激勵預覽</title>
+<meta name="claude:search" content="管理學工具箱第13章「激勵」的操作預覽。學生當手機維修店的店長，發了獎金，修好的手機反而變少。先選一個方案，再處理四件事：大家想要什麼、獎金公不公平、努力有沒有用、AI 派工怎麼用，最後再選一次，並寫下怎麼讓大家願意做沒有人想做的工作。幾乎都是選擇題，按了馬上看到結果。淺色卡片版面，分六個步驟。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+header,main,.tool>div{max-width:980px;margin:auto;padding-inline:20px}
+h1{font-size:30px;line-height:1.3;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 8px}h3{font-size:18px;margin:14px 0 6px}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:24px}
+.sub{color:var(--sub);font-size:15px}a{color:var(--s);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 16px}
+button:hover{border-color:var(--sub)}button.main{background:var(--s);border-color:var(--s);color:var(--on);font-weight:600}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input[type=text],select,textarea{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px;max-width:100%}textarea{width:100%;display:block;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--bg)}
+.err{color:var(--p);font-weight:600}.err:empty{display:none}
+.tool{background:var(--pbg);padding-block:12px;font-size:15px}.tool button,.tool select{font-size:15px}
+header{padding-top:26px}
+nav{display:flex;gap:4px;margin:16px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;font-weight:600;color:var(--sub)}
+nav button[aria-current]{color:var(--ink);border-color:var(--s)}
+.story{font-size:18px;border-radius:12px;background:var(--sbg);color:var(--sink);padding:18px 22px;margin-bottom:18px}.story p:last-child{margin:0}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}.docs .card{margin:0}
+.num{font-size:26px!important;width:120px;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 8px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:6px 0;cursor:pointer;min-height:44px}.opt:has(input:checked){border-color:var(--s);background:var(--sbg);color:var(--sink)}.opt input{width:18px;height:18px;accent-color:var(--s);flex:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{padding:0;font-weight:600;margin-bottom:4px}
+.chk{border-top:1px solid var(--line);padding-top:16px}.say{font-size:20px;margin:4px 0;color:var(--p);font-weight:600}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:20px;margin:10px 0 16px}
+.q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;font-weight:700}.q small{font-size:14px;font-weight:400;color:var(--sub)}
+.q input{width:84px;text-align:center;font-weight:700}.q input.ok{border:2px solid var(--s);background:var(--sbg);color:var(--sink)}.q input.no{border:2px solid var(--p);background:var(--pbg)}.q .h{font-size:14px;font-weight:600;color:var(--p);max-width:150px;text-align:center}.q .h.g{color:var(--s)}
+.fr{display:inline-flex;flex-direction:column}.fr>span{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 8px}.fr>span+span{border-top:2px solid var(--ink)}
+.msg{background:var(--sbg);color:var(--sink);border-radius:10px;padding:14px 18px;font-size:19px;margin-bottom:14px}.msg.bad{background:var(--pbg);color:var(--ink)}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{cursor:pointer;padding:8px 12px;min-height:44px;font-weight:600;color:var(--s)}details>div{padding:0 14px 8px}
+.good{color:var(--s);font-weight:600}.poor{color:var(--p);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px;font:15px/1.7 inherit;max-height:420px;overflow:auto}
+.seg button[aria-pressed=true]{background:var(--s);color:var(--on);border-color:var(--s)}
+.note{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px}
+@media(max-width:600px){body{font-size:16px}h1{font-size:25px}table{font-size:14px}td,th{padding:6px}.card{padding:15px}.eq{font-size:17px}.q input{width:66px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.src{font-size:15px;color:var(--s);border-color:var(--s)}.src[aria-expanded=true]{background:var(--sbg);color:var(--sink)}
+.paper{border:1px dashed var(--sub);border-radius:8px;background:var(--bg);padding:12px 16px;margin:10px 0}.paper p:last-child{margin:0}
+.ai{border-top:1px solid var(--line);padding:14px 0}.ai>p{font-size:19px;margin:0 0 8px}
+.pick select{width:100%}
+@media(max-width:600px){.scroll td:last-child,.scroll th:last-child{min-width:4.8em}}
+.quote{font-size:17px!important;background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px!important}
+.nw{white-space:nowrap}
+.role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
+.scroll td .sub{line-height:1.5;display:inline-block}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}figure{margin:0}.pics svg{border-radius:10px;width:100%;display:block}figcaption{font-size:16px;margin-top:4px}
+.split{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;margin-bottom:8px}.grid{width:100%;max-width:320px}
+.opt .sub{display:inline-block;line-height:1.5}.opt:has(input:checked) .sub{color:inherit}.opts{align-items:stretch}.opt{height:calc(100% - 12px)}.ai .msg,.card .msg{font-size:17px}
+@media(max-width:600px){.split{grid-template-columns:1fr}.pics{gap:8px}figcaption{font-size:14px}}
+.org{width:100%;max-width:420px}.split .scroll{margin:0}@media(min-width:800px){.split:has(.org){grid-template-columns:400px 1fr}}
+.nums{display:flex;flex-wrap:wrap;gap:0 24px}.nums label{display:block;margin-bottom:12px}.nums input{display:block;margin-top:4px;width:220px}input[type=number],input[type=date]{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px}.tri{border-top:1px dashed var(--line);padding-top:10px}.tri label{flex:1 1 200px}.tri input{width:100%}</style>
+</head>
+<body>
+<div class="tool"><div class="bar"><b>預覽工具（正式網頁不會有）</b><label>直接看 <select id="jump"><option value="1">第 1 步</option><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步</option><option value="5">第 5 步</option><option value="6">第 6 步</option><option value="7">全部完成</option></select></label><button id="go">跳過去</button><button id="reset">從頭開始</button></div></div>
+<header><h1>第13章 激勵：多發了獎金，為什麼修好的手機反而變少？</h1><p class="sub">手機維修店每星期發獎金給修最多支的人。三個星期以後，修好的變少，重修的變多。</p><nav id="nav" aria-label="步驟"></nav></header>
+<main id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V=s=>String(s??'').trim();
+// ===== 插圖 =====
+const X='#2b2320',man=(x,y,z,s,h,c,m='M-6 28 Q0 33 6 28')=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-26 84 L-24 58 Q-22 46 -10 44 L10 44 Q22 46 24 58 L26 84Z" fill="${c}"/><path d="M-6 34h12v10q-6 7 -12 0Z" fill="${s}"/><ellipse cy="19" rx="16" ry="19" fill="${s}"/><path d="M-17 17 Q-19 -4 0 -4 Q19 -4 17 17 Q13 6 0 6 Q-13 6 -17 17Z" fill="${h}"/><circle cx="-6" cy="19" r="1.9" fill="${X}"/><circle cx="6" cy="19" r="1.9" fill="${X}"/><path d="${m}" fill="none" stroke="${X}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const SK=['#f2cdae','#e9b98f','#edc4a0','#f2cdae'],HR=['#231512','#5a3524','#77706c','#8a5a2b'],CO=['#4a6fa5','#c98a2b','#a8536b','#5d7a3a'];
+const frame=(t,bg,g)=>`<svg viewBox="0 0 300 170" role="img" aria-label="${t}"><rect width="300" height="170" rx="10" fill="${bg}"/><rect y="146" width="300" height="24" fill="#0002"/>${g}</svg>`;
+const bub=(x,y,w,t,c)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}">${t}</text>`;
+// ===== 插圖：開始發獎金那天、四個星期以後 =====
+const HAIR=['#231512','#3a2620','#4a2d20','#6b3a22'],phone=(x,y,b)=>`<g transform="translate(${x} ${y})"><rect x="-9" y="-16" width="18" height="32" rx="4" fill="#2f3a40"/><rect x="-7" y="-13" width="14" height="24" rx="1.5" fill="${b?'#8b969b':'#8fd0e8'}"/>${b?'<path d="M-6 -12 L1 -4 L-3 1 L6 10 M1 -4 L7 -7" fill="none" stroke="#fff" stroke-width="1.6"/>':'<path d="M-4 -1 L-1 3 L5 -6" fill="none" stroke="#0f6e56" stroke-width="2.4" stroke-linecap="round"/>'}</g>`,desk='<rect y="122" width="300" height="30" fill="#a98560"/>',mini=(x,i,m,l)=>(l?`<path d="M${x-15} 64 Q${x-17} 50 ${x} 50 Q${x+17} 50 ${x+15} 64 L${x+17} 98 H${x-17}Z" fill="${HAIR[i]}"/>`:'')+man(x,56,.78,SK[i],HAIR[i],CO[i],m);
+const P4=[42,114,186,258],SAD='M-6 31 Q0 26 6 31',FLAT='M-5 29 H5';
+const PICS=`<div class="pics"><figure>${frame('7 月 5 日：四位維修員坐在工作桌前，牆上寫著第一名 3,000 元','#dff0f3',bub(150,12,200,'第一名：3,000 元','#0f5a6e')+P4.map((x,i)=>mini(x,i,undefined,i%2)).join('')+desk+P4.map(x=>phone(x,124)).join(''))}<figcaption><b>7 月 5 日（星期一）</b>　開始發獎金</figcaption></figure><figure>${frame('8 月 2 日：只有俊傑在笑，另外三個人不開心，桌上有很多要重修的手機','#f3ded6',bub(150,12,230,'修完又壞，拿回來 12 支','#7d2219')+P4.map((x,i)=>mini(x,i,[undefined,SAD,SAD,FLAT][i],i%2)).join('')+desk+[22,52,82,112,142,172,202,232,262].map(x=>phone(x+8,124,1)).join(''))}<figcaption><b>8 月 2 日（星期一）</b>　只有一個人開心</figcaption></figure></div>`;
+// ===== 第 1、6 步 =====
+const M={
+a:['把獎金加倍，第一名拿 6,000 元','好處是很快就能做。代價是每星期多花 3,000 元。',['92 支','15 支','俊傑更拚。曉雯想離職，育誠和郁婷沒有改變','每星期多花 3,000 元'],'獎金變多了，可是拿到的還是同一個人。大家更想搶好修的手機，修完也更少檢查。',0],
+b:['四個人平分，每人 750 元','好處是沒有人會吵架。代價是修得多的人，會覺得白做了。',['94 支','8 支','俊傑說：「那我幹嘛修那麼多？」曉雯說：「難修的還是我一個人修。」','總金額一樣，但是做多做少都一樣'],'搶手機的事變少了。可是不管做得好不好，拿到的都一樣，大家慢慢就不想多做。',0],
+c:['取消獎金，每天多稱讚大家','好處是不用花錢。代價是每天要花時間看大家做了什麼。',['96 支','7 支','郁婷又開始教新人。曉雯說：「謝謝，可是泡水的還是都給我。」','俊傑少了一份收入，開始看別家店的徵人廣告'],'稱讚有用，但是曉雯的不公平、育誠的做不到，都沒有解決。',0],
+d:['先問每個人為什麼不想做，再改獎勵和工作','好處是找得到原因。代價是要花時間談，不能馬上改。',['108 支','4 支','曉雯、育誠和郁婷都比較願意做。俊傑有一點不高興','花了一個星期和每個人談，每天還要記點數'],'<b>比較合適。</b>四個人不想做的原因不一樣，所以改法也不一樣。俊傑的獎金變少了，你還要再和他談一次。',1]};
+const MR=['全店一星期修好幾支','修完又壞，拿回來重修的','四個人怎麼樣','代價'];
+// ===== 第 2 步：績效、需求、雙因子 =====
+const S2={
+a:['每個人每個月加薪 1,000 元',['「加薪很好，可是冷氣什麼時候修？」','兩個星期以後，和以前一樣','每個月多花 4,000 元'],'大家不再說薪水太少。但是工作還是一樣熱、一樣看不清楚，也一樣無聊。',0],
+b:['修好冷氣，買新的顯微鏡，其他不變',['沒有人抱怨了','「現在很舒服啊。」但是沒有人想多做','花 30,000 元'],'這一步該做。可是「不抱怨」和「很想做」是兩件事。',0],
+c:['星期五請大家吃火鍋',['那天很開心。星期一回來，還是很熱','郁婷和育誠比較常聊天，其他一樣','花 3,000 元'],'大家的感情變好了。但是工作的環境和內容，都沒有改。',0],
+d:['先修好冷氣和顯微鏡，再讓每個人負責一種維修，也看得到客人寫的回覆',['沒有人抱怨了','曉雯開始寫「泡水手機怎麼修」，育誠說要學','花 30,000 元，也要花三天重新安排工作'],'<b>比較合適。</b>先拿走讓人不滿意的事，再加上讓人有成就感的事。不過，獎金的問題還沒有解決。',1]};
+const R2=['大家還在抱怨什麼','會主動多做一點嗎','代價'];
+const FO={a:'他會不會做',m:'他想不想做',r:'他知不知道要做到什麼',e:'東西和環境夠不夠'},FN={a:'能力（ability）',m:'動機（motivation）',r:'清楚的角色認知（accurate role perceptions）',e:'工作環境（performance environment）'};
+const FQ=[['育誠想修好，但是他還沒有學過怎麼換電池。','a','先教他，只說「加油」沒有用。'],['顯微鏡壞了，曉雯看不清楚電路板上的小零件。','e','人沒有問題，是東西壞了。'],['俊傑以為修得快就好。沒有人告訴他，修完要測試五分鐘。','r','他很努力，但是方向不對。'],['郁婷會修，東西也夠。她說：「修多修少都一樣，我不想多做。」','m','這一個，才是這一章主要談的事。']];
+const NO={p:'吃飽、休息夠',s:'安全、穩定',c:'有人陪、有歸屬感',g:'被肯定、被尊重',z:'發揮自己的能力'},NN={p:'生理與生存的需求',s:'安全與保障的需求',c:'社會的需求',g:'自我與尊重的需求',z:'自我實現的需求'};
+const NQ=[['中午太忙，連吃便當的時間都沒有。','p',''],['電池會過熱，店裡卻沒有滅火器。','s',''],['新人坐在最角落，一整天沒有人和他說話。','c',''],['曉雯救回客人泡水的手機，沒有人說一句「修得真好」。','g',''],['郁婷想把自己的方法，做成教大家修手機的課。','z','']];
+const HO={h:'沒有會不滿意，有了也不一定更想做',m:'有了會滿意，也比較想做'},HN={h:'保健因素（hygienes）',m:'激勵因素（motivators）'};
+const HQ=[['冷氣不冷，店裡 32 度。','h','這是工作的環境。'],['客人寫：「照片都救回來了，謝謝曉雯。」','m','這是工作帶來的成就感。'],['每個月的薪水準時發。','h','薪水很重要。沒有準時發，大家會很生氣；準時發，大家覺得本來就應該這樣。'],['郁婷可以自己決定，新人要先學哪一種維修。','m','這是工作的內容，也是一種責任。']];
+const GK={r:'獎勵',l:'喜歡這份工作',n:'差不多'};
+// ===== 第 3 步：公平 =====
+const IO={i:'付出的',o:'得到的'},IN={i:'投入（inputs）',o:'結果（outcomes）'};
+const IQ=[['曉雯上星期修手機，花了 24 小時。','i',''],['俊傑拿到 3,000 元獎金。','o',''],['曉雯有八年修泡水手機的經驗。','i','付出的不只有時間，也包括經驗和技術。'],['客人寫給曉雯的感謝卡。','o','得到的不只有錢，也包括別人的肯定。']];
+const EO={e:'覺得公平',o:'覺得自己拿得太多',u:'覺得自己拿得太少'},EN={e:'公平（equity）',o:'報酬過高的不公平（overreward inequity）',u:'報酬過低的不公平（underreward inequity）'};
+const EQ=[['曉雯：「我們都修了 24 小時。他拿 3,000 元，我拿 0 元。」','u','她的薪水沒有變少，是和俊傑比較以後，才覺得不公平。'],['郁婷和另一家店的朋友比：「我們修的手機差不多，薪水也差不多。」','e',''],['俊傑：「我都選好修的，還拿第一名，有一點不好意思……不過我本來就比較快啦。」','o','人常常很快就替自己找到理由，所以覺得拿太多的人，很少會改變。']];
+const S3={
+a:['請曉雯不要和別人比較',['「所以你也覺得他應該拿？」','沒有，曉雯也開始說「我很忙」','不用花錢，但是曉雯不想再和你說話'],'人本來就會和旁邊的人比較。叫她不要比，她只會覺得你不想處理。',0],
+b:['獎金照發，但是請大家保密',['三天以後她還是知道了：「為什麼不能說？」','沒有','大家開始猜，猜得比真的還多'],'薪水很難保密。下面的研究也會看到這件事。',0],
+c:['不管做什麼，每個人一樣多',['「比以前好。可是我修一支要兩小時，他只要 40 分鐘。」','很少，大家都想選好修的','俊傑也覺得不公平'],'平分看起來公平，但是每個人付出的不一樣多。',0],
+d:['依難度算點數，每個人修了什麼都寫在白板上',['「這樣我可以接受。」','有，這星期俊傑也接了 2 支泡水的','每天要花 10 分鐘記點數，還要先談好怎麼算'],'<b>比較合適。</b>換螢幕 40 分鐘，算 1 點；泡水 2 小時，算 3 點。兩個人上星期都是 36 點，大家自己看得到。',1]};
+const R3=['曉雯怎麼說','難修的手機，有人想接嗎','代價'];
+const GS={m:'大部分的人都知道',h:'大約一半的人知道',f:'很少人知道'};
+const GV={s:'還是一樣，大家比較少來上班',n:'看不出明顯的影響',b:'大家反而更常來上班'};
+// ===== 第 4 步：期望與目標 =====
+const VO={x:'我努力，就做得到嗎？',y:'我做到了，就拿得到嗎？',z:'拿到的，是我想要的嗎？'},VN={x:'努力與績效的期望（effort-performance expectancy）',y:'績效與結果的期望（performance-outcome expectancy）',z:'期望價值（valence）'};
+const VQ=[['育誠：「我不吃午餐，也修不到 36 支。」','x','他覺得再努力也做不到，所以不想試。'],['曉雯：「上一任店長說做到就有獎金，最後都沒有發。」','y','她做得到，但是不相信你會給。'],['郁婷：「給我 3,000 元，我還是比較想星期三準時下班。」','z','她做得到，也相信你會給，只是那不是她想要的。']];
+const S4={
+a:['每天早上一起喊加油',['「我知道要加油，可是要做到多少？」','14 支，和以前一樣','不用花錢'],'大家不知道要做到什麼程度，也不知道做到了會怎麼樣。',0],
+b:['規定每個人一星期都要修 40 支',['「連俊傑都做不到。」','10 支，還有 4 支要重修','育誠每天加班，開始想離職'],'目標很清楚，但是太難了，他也沒有同意。',0],
+c:['還是只獎勵第一名，獎金加倍',['「反正不會是我。」','14 支，和以前一樣','每星期多花 3,000 元'],'獎金再多，他覺得拿不到，就沒有用。',0],
+d:['先教他換電池，再一起說好：下星期修 18 支。做到就有，獎勵可以選',['「18 支有點難，但是我可以試試看。」','18 支，1 支要重修','郁婷花了半天教他，你也要記住答應過的事'],'<b>比較合適。</b>他選了 900 元。郁婷也有自己的目標，她做到以後，選了星期三準時下班。',1]};
+const R4=['育誠怎麼說','他一星期修好幾支','代價'];
+const LO={v:'沒有說清楚要做到多少',t:'太簡單了',n:'本人沒有同意',k:'三樣都有'};
+const LQ=[['「這個月，大家再努力一點！」','v','「一點」是多少，每個人想的都不一樣。'],['「郁婷，你這星期修好 1 支就可以。」她平常一星期修 28 支。','t','太簡單的目標，不會讓人想多做。'],['總公司傳來一封信：「下星期起，每個人修 50 支。」育誠說：「沒有人問過我。」','n','數字很清楚，但是他沒有接受。'],['「我們說好，下星期修 18 支，重修不超過 1 支。」育誠說：「好，我試試看。」','k','有點難，說得清楚，他也同意。']];
+// ===== 第 5 步：AI 派工 =====
+const S5={
+a:['全部照 AI 的安排，不能換',['104 支','曉雯說：「我像是機器的手。」','省下你每天排工作的 30 分鐘，但是大家不想說出問題'],'手機修得比較多。可是大家不能決定任何事，慢慢只會等螢幕告訴他下一步。',0],
+b:['不要用 AI，還是由你自己排',['100 支','和以前一樣','你每天要多花 30 分鐘，有時候會排錯'],'可以這樣做。但是 AI 排得比較快，不用有一點可惜。',0],
+c:['AI 先排，每個人可以換，但是有問題都看螢幕',['106 支','「可以換很好。但是一整天都沒有和人說到話。」','郁婷不再教新人，育誠遇到問題只能等'],'大家可以自己決定一些事了。但是同事之間愈來愈不說話。',0],
+d:['AI 先排，每個人可以換，每天再留 15 分鐘，一起討論難修的手機',['105 支','「有人可以問，也知道大家在忙什麼。」','每天少 15 分鐘修手機'],'<b>比較合適。</b>AI 做它擅長的事，大家還是可以自己決定，也還有時間互相幫忙。',1]};
+const R5=['全店一星期修好幾支','大家怎麼說','代價'];
+const AO={a:'可以自己決定的事',s:'用得到自己的本事',f:'知道自己做得好不好',p:'和人說話、互相幫忙'},AN={a:'自主（autonomy）',s:'技能的使用（skill use）',f:'工作回饋（job feedback）',p:'和人的關係（relational aspects）'};
+const AQ=[['螢幕寫：「10:15 修這一支。」想先修別支，也不能換。','a',''],['系統把泡水的手機都送回總公司，曉雯每天只換螢幕。','s',''],['螢幕寫：「你今天 72 分。」育誠看不出來，是哪裡做得不好。','f',''],['育誠和郁婷坐在隔壁，有問題都看螢幕，一整天沒有說話。','p','']];
+const GA={u:'更想和人來往',d:'更不想和人來往',n:'差不多'},GL={u:'更覺得孤單',d:'比較不孤單',n:'差不多'};
+const NAMES=['先選一個方案','大家到底想要什麼','曉雯覺得不公平','努力真的有用嗎','AI 派工要怎麼用','再選一次，寫自己的'];
+const blank=()=>({v:1,step:1,max:1,a:{},one:{},pt:'',xp:'',from:'',j:[],i:{},c:{},end:false,t:{}});
+let S=blank(),notes={};
+const KEY='mgmt-ch13-preview-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}},now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>',todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(n,o)=>`<div class="opts">${Object.entries(o).map(([k,t])=>`<label class="opt"><input type="radio" name="${n}" id="${n}_${k}" value="${k}" ${S.a[n]===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const pick=(n,q,o)=>`<fieldset><legend>${q}（選一個）</legend>${opts(n,o)}</fieldset>`;
+const fb=(ok,t)=>`<p class="msg${ok?'':' bad'}" aria-live="polite">${t}</p>`;
+const quiz=(n,q,Q)=>pick(n,q,Q.q)+(S.a[n]?fb(+S.a[n]===Q.ok,Q.f[S.a[n]]):'');
+const ord=(o,k)=>[...k].map(x=>[x,o[x]]),two=(o,k)=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,`<b>${m[0]}</b><br><span class="sub">${m[1]}</span>`])),nm=(o,k='abcd')=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,m[0]]));
+const cl=(b,t)=>`<span class="${b?'good':'poor'}">${t}</span>`,tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const go=t=>err+`<button class="main" data-do="next">${t}</button>`;
+const hasL=(L,p)=>L.every((_,i)=>S.a[p+i]);
+// 一題一題配對。N 是答對以後才介紹的正式名稱
+const match=(L,p,q,O,N)=>L.map((t,i)=>{const k=S.a[p+i],ok=k===t[1];return `<div class="ai"><p>${t[0].includes('<b>')?t[0]:`<b>${t[0]}</b>`}</p>${pick(p+i,q,O)}${k?fb(ok,`${ok?'<b>正確。</b>':`比較合適的是<b>「${O[t[1]]}」</b>。`}${N?`正式的名稱是<b>${N[t[1]]}</b>。`:''}${t[2]||''}`):''}</div>`}).join('');
+const res=(R,x)=>tb(['看什麼','結果'],R.map((r,i)=>[`<b>${r}</b>`,x[i]]));
+const out=(R,x,ok,t)=>`<div aria-live="polite">${res(R,x)}<p class="msg${ok?'':' bad'}">${t}</p></div>`;
+const DOI=u=>`<a href="https://doi.org/${u}">https://doi.org/${u}</a>`;
+const sc=()=>'<p class="role">你現在是：<b>「快修站」的店長</b></p>';
+const stage=(n,q,T,R)=>{const x=T[S.a[n]];return pick(n,q,nm(T))+(x?out(R,x[1],x[3],x[2]):'')};
+const BR='<p class="sub">Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i>. OpenStax.</p>';
+
+function p1(){const m=S.a.m1;return `<div class="story">${sc()}<p>「快修站」是一家修手機的店。客人的手機螢幕破了、電池壞了，或掉進水裡，都拿來這裡修。<b>你是店長，帶四位維修員。</b></p><ul><li><b>俊傑</b>，修得最快。</li><li><b>曉雯</b>，做了八年，泡水的手機只有她修得好。</li><li><b>育誠</b>，今年 5 月才來的新人。</li><li><b>郁婷</b>，喜歡教新人。她星期三晚上要去學校上課。</li></ul></div>${PICS}
+<div class="story"><ul><li><b>2027 年 6 月：</b>全店一星期修好 100 支手機。修完又壞、客人拿回來重修的，有 5 支。</li><li><b>7 月 5 日（星期一）：</b>你想讓大家更努力，開始發獎金：<b>每星期修最多支的那一位，拿 3,000 元。</b></li><li><b>7 月 26 日（星期一）：</b>你算了上星期的數字。修好的手機只有 <b>90 支</b>，拿回來重修的變成 <b>12 支</b>。三次獎金，都是俊傑拿的。</li><li><b>8 月 2 日（星期一）：</b>你問大家怎麼了。</li></ul>
+<ul><li>俊傑說：「難修的我不接，會變慢。」</li><li>曉雯說：「我修一支泡水的要兩小時，怎麼和他比？」</li><li>育誠說：「我再努力，也不會是第一名。」</li><li>郁婷說：「我不缺這個獎金。我想星期三準時下班去上課。」</li></ul><p>你想不通：<b>「我多發了獎金，為什麼修好的手機反而變少？」</b></p></div>
+<div class="card"><h2>接下來，你要怎麼做？</h2><p>你只能先選一個做法，做到 <b>8 月 30 日（星期一）</b>。</p>${todo('先憑你現在的想法選一個。最後一步會再選一次，看看你有沒有改變。')}${pick('m1','你選哪一個方案？',two(M,'abcd'))}${m?fb(1,`你先選了<b>「${M[m][0]}」</b>。選得好不好，第 6 步會看到結果。現在先看看，大家到底想要什麼。`):''}${go('下一步：大家到底想要什麼')}</div>`}
+
+function p2(){const a=S.a,g=a.g1&&a.g2;return `<div class="story">${sc()}<p><b>8 月 3 日（星期二）</b>，你在店裡待了一整天，看到三件事：</p><ul><li>冷氣壞了，店裡 32 度。</li><li>顯微鏡看不清楚，曉雯要一直換角度。</li><li>客人寫的感謝卡，都放在你的抽屜裡，維修員沒有看過。</li></ul></div>
+<div class="card"><h2>先找原因：他為什麼做不好？</h2><p>看到有人做不好，我們常說「他不夠努力」。但是原因有四種。</p>${todo('每件事選一種。四個答案各用一次。')}${match(FQ,'f','主要是哪一種原因？',FO,FN)}${hasL(FQ,'f')?`<p>四種原因要<b>全部都夠</b>。少了一種，不能用別的來補（Bright 等人, 2019）。<span class="sub">不會換電池的人，給他再多獎金，還是不會換。</span></p><p><b>動機</b>（motivation）是來自人的內在或外在、引發行為、決定方向並讓行為持續的力量（Bright 等人, 2019）。<span class="sub">不只看有多努力，也要看他往哪個方向努力。</span></p>`:''}</div>
+<div class="card"><h2>大家缺的是什麼？</h2><p>人想要的東西有很多種。下面五件事，都發生在店裡。</p>${todo('每件事選一種。五個答案各用一次。')}${match(NQ,'n','這件事，最缺的是哪一種？',NO,NN)}${hasL(NQ,'n')?`<p>這五種合起來，叫做 Maslow 的<b>需求層級</b>（hierarchy of needs）。他認為，人會先注意還沒有滿足的最低一層。不過，後來的研究<b>不支持</b>每個人都照這個順序（Bright 等人, 2019）。<span class="sub">所以不要用猜的，要問他現在最缺什麼。</span></p>`:''}</div>
+<div class="card"><h2>要從哪裡開始改？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價，可以多比較幾個。')}${stage('s2','你選哪一個方案？',S2,R2)}</div>
+<div class="card"><h2>不抱怨，就是想努力嗎？</h2>${todo('每件事選一個。兩個答案各用兩次。')}${match(HQ,'h','這件事是哪一種？',HO,HN)}${hasL(HQ,'h')?`<p>Herzberg 的<b>雙因子理論</b>（motivator-hygiene theory）認為，<b>滿意和不滿意是兩把不同的尺</b>。要先處理讓人不滿意的事，再加上讓人有成就感的事（Bright 等人, 2019）。</p>`:''}${BR}</div>
+<div class="card"><h2>研究怎麼說：獎勵和喜歡，哪一個比較重要？</h2><p>為了獎金、分數這些好處去做，叫做<b>外在動機</b>（extrinsic motivation）。因為事情本身有趣才去做，叫做<b>內在動機</b>（intrinsic motivation；Bright 等人, 2019）。</p><p>研究人員把 40 年的研究合在一起看，一共有 <b>183 組人、大約 21 萬人</b>，包括學生、員工和運動員。他們比較「獎勵」和「喜歡做這件事」，哪一個和表現的關係比較強。</p>${todo('先猜，再看結果。')}${pick('g1','想知道誰做得比較<b>多</b>，例如修好幾支，要看哪一個？',GK)}${pick('g2','想知道誰做得比較<b>好</b>，例如修完不會再壞，要看哪一個？',GK)}
+${g?`<div aria-live="polite">${tb(['看什麼','你猜的','獎勵','喜歡'],[['<b>做得多</b>',cl(a.g1==='r',GK[a.g1]),'<b>.33</b>','.24'],['<b>做得好</b>',cl(a.g2==='l',GK[a.g2]),'.06','<b>.35</b>']])}<p class="sub">數字愈大，和表現的關係愈強。</p><p>要做得<b>多</b>，獎勵的關係比較強。要做得<b>好</b>，喜歡這份工作的關係強得多，獎勵幾乎沒有關係。</p><p>你的獎金只數「修好幾支」，所以大家搶好修的，也不想花時間檢查。<span class="sub">用在這家店，是從研究推論的。</span></p>
+<p class="msg"><b>那又如何？</b>發獎金以前，先問：<b>「我要的是多，還是好？」</b>要做得多，可以用獎勵。要做得好，就要讓他學得會、可以自己決定，也看得到成果。</p>
+<details><summary>想多了解這個研究</summary><div><ul><li>不管有沒有獎勵，愈喜歡做的人，表現通常愈好（沒有獎勵時 ρ = .27，有獎勵時 ρ = .36）。</li><li>上面的表是把這篇的資料，和另一篇金錢獎勵的研究合起來算的（β）。作者沒有做顯著性檢定，所以這裡只看大小。</li><li>大部分是相關的資料，不能證明「喜歡」讓人做得更好。也可能是做得好，才愈來愈喜歡。</li><li>作者建議：簡單、重複的工作，可以多用獎勵；複雜、重視品質的工作，要多靠內在動機。</li></ul></div></details>
+<p class="sub">Cerasoli, C. P., Nicklin, J. M., &amp; Ford, M. T. (2014). Intrinsic motivation and extrinsic incentives jointly predict performance: A 40-year meta-analysis. <i>Psychological Bulletin, 140</i>(4), 980–1008. ${DOI('10.1037/a0035661')}</p></div>`:''}</div>
+<div class="card"><p class="sub">店裡的事、數字和四個方案的結果，都是教學設計。</p>${go('下一步：曉雯覺得不公平')}</div>`}
+
+function p3(){const a=S.a,g=a.gs&&a.gv;return `<div class="story">${sc()}<p><b>8 月 4 日（星期三）</b>，曉雯拿著上星期的紀錄來找你：<b>「我和俊傑一樣累，為什麼獎金都是他的？」</b></p></div>
+<div class="card"><h2>先看兩個人的紀錄</h2>${tb(['上星期','俊傑','曉雯'],[['<b>修什麼</b>','換螢幕','泡水的手機'],['<b>修好幾支</b>','36 支','12 支'],['<b>修一支要多久</b>','40 分鐘','2 小時'],['<b>一共花多久</b>','24 小時','24 小時'],['<b>拿到的獎金</b>',cl(1,'3,000 元'),cl(0,'0 元')]])}<p>曉雯心裡有一個天平：一邊放她付出的，一邊放她得到的，再和俊傑比。</p>${todo('每件事選一個。兩個答案各用兩次。')}${match(IQ,'i','放在天平的哪一邊？',IO,IN)}</div>
+<div class="card"><h2>比較以後，他們覺得怎麼樣？</h2>${todo('每個人選一個。三個答案各用一次。')}${match(EQ,'e','他會有哪一種感覺？',EO,EN)}${hasL(EQ,'e')?`<p><b>公平理論</b>（equity theory）認為，人想不想努力，不只看自己拿到多少，也看自己「得到的和付出的」和別人比起來怎麼樣（Bright 等人, 2019）。拿來比較的那個人，叫做<b>比較對象</b>（referent other）。<span class="sub">曉雯的比較對象是俊傑，不是總經理。</span></p><details><summary>覺得拿得太少，人會怎麼做？</summary><div>${tb(['做法','曉雯可能會這樣做'],[['少付出一點','修得慢一點，不再多檢查一次'],['要求多拿一點','請你也發獎金給她'],['讓對方多付出','把泡水的手機留給俊傑'],['讓對方少拿一點','告訴你，俊傑都沒有測試'],['換一種想法','「他要記很多機型，也很辛苦。」'],['換一個人比','改和別家店的人比'],['離開','去別家店上班']])}<p>七種做法裡，有好幾種會讓店裡變得更不好（Bright 等人, 2019）。</p></div></details>`:''}${BR}</div>
+<div class="card"><h2>獎金要怎麼改？</h2>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${stage('s3','你選哪一個方案？',S3,R3)}</div>
+<div class="card"><h2>研究怎麼說：薪水不一樣，一定會出問題嗎？</h2><p>研究人員在印度開了小工廠，請 <b>378 個人</b>工作一個月，做掃把、繩子這些東西。三個人一組，做一樣的東西，每天領固定的薪水。</p><p>有些小組，三個人的薪水<b>一樣</b>。有些小組，原本做得比較多的人，薪水<b>高一點</b>，每一級差不到 5%。主管沒有告訴大家別人的薪水。</p>${todo('先猜，再看結果。')}${pick('gs','薪水不同的小組，工作一個月以後，有多少人知道另外兩個人的薪水？',GS)}${pick('gv','如果大家<b>看得出來</b>，薪水高的人真的做得比較多，會怎麼樣？',GV)}
+${g?`<div aria-live="polite">${fb(a.gs==='m',`${a.gs==='m'?'<b>第一題你猜對了。</b>':'<b>第一題，答案是「大部分的人都知道」。</b>'}每 100 個人裡，大約有 74 個人說得出另外兩個人的薪水。保密沒有用。`)}${fb(a.gv==='n',a.gv==='n'?'<b>第二題你猜對了。</b>答案是「看不出明顯的影響」。':`第二題，你猜的是「${GV[a.gv]}」，答案是<b>「${GV.n}」</b>。`)}${tb(['薪水不同的小組，和薪水一樣的小組比','來上班的情形','做出來的東西'],[['<b>看不出來</b>誰做得多',cl(0,'少了 18 個百分點（p &lt; .01）'),cl(0,'變少（p &lt; .01）')],['<b>看得出來</b>誰做得多',cl(1,'看不出明顯的差別'),cl(1,'看不出明顯的差別')]])}<p>還有一件事要注意：主管<b>已經告訴每個人</b>他排第幾名了，還是不夠。大家要<b>自己看得到</b>，才會接受。</p>
+<p class="msg"><b>那又如何？</b>獎金可以不一樣。先問：<b>「不用我解釋，大家自己看得出來為什麼嗎？」</b>看不出來，就先讓大家看到每個人做了什麼。</p>
+<details><summary>想多了解這個研究</summary><div><ul><li>「看得出來」有兩種：產量差很多，或是東西堆在旁邊，一看就知道誰做得多。</li><li>薪水最低的人，產量少了 22%（p &lt; .05），來上班的情形少了 12 個百分點（p &lt; .05）。</li><li>薪水最高的人，也比較少來上班，少了 10 個百分點（p &lt; .05）。</li><li>它研究的是固定的日薪，不是獎金。用在這家店是推論。</li><li>它沒有測試「算點數」和「寫在白板上」。</li></ul></div></details>
+<p class="sub">Breza, E., Kaur, S., &amp; Shamdasani, Y. (2018). The morale effects of pay inequality. <i>The Quarterly Journal of Economics, 133</i>(2), 611–663. ${DOI('10.1093/qje/qjx041')}</p></div>`:''}</div>
+<div class="card"><p class="sub">兩個人的紀錄、點數和四個方案的結果，都是教學設計。</p>${go('下一步：努力真的有用嗎')}</div>`}
+
+function p4(){return `<div class="story">${sc()}<p><b>8 月 5 日（星期四）</b>，你看到育誠中午就把工具收起來了。他上星期修了 14 支，俊傑修了 36 支。他說：<b>「反正我追不上，慢慢做就好。」</b></p></div>
+<div class="card"><h2>努力以前，心裡會先問三個問題</h2><p>育誠、曉雯和郁婷都不想拚這個獎金，但是他們卡住的地方不一樣。</p>${todo('每個人選一個。三個答案各用一次。')}${match(VQ,'v','他卡在哪一個問題？',VO,VN)}${hasL(VQ,'v')?`<p><b>期望理論</b>（expectancy theory）認為，這三個問題只要有一個答案是「不」，人就不太想努力（Bright 等人, 2019）。<span class="sub">所以要先找出他卡在哪一個，再決定怎麼幫。</span></p>${tb(['他卡在哪裡','店長可以做什麼'],[['<b>我做不到</b>','選合適的人，教他怎麼做，說清楚怎樣才算做得好'],['<b>做到了也拿不到</b>','做得好就真的給，說到做到，也要算得準'],['<b>我不想要</b>','問他重視什麼，讓他自己選']])}`:''}</div>
+<div class="card"><h2>怎麼讓育誠願意試？</h2>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${stage('s4','你選哪一個方案？',S4,R4)}</div>
+<div class="card"><h2>什麼樣的目標，才會讓人想做？</h2>${todo('每個目標選一個。四個答案各用一次。')}${match(LQ,'l','這個目標怎麼樣？',LO,0)}${hasL(LQ,'l')?`<p><b>目標理論</b>（goal theory）認為，<b>有點難、說得清楚、本人也接受</b>的目標，會帶來比較好的表現（Bright 等人, 2019）。</p><p class="msg"><b>怎麼判斷？</b>說完目標以後，請他用自己的話再說一次：<b>「要做到多少？你覺得做得到嗎？」</b><span class="sub">這個問法是教學設計。</span></p>`:''}${BR}</div>
+<div class="card"><p class="sub">支數和四個方案的結果，都是教學設計。</p>${go('下一步：AI 派工要怎麼用')}</div>`}
+
+function p5(){const a=S.a,g=a.ga&&a.gl;return `<div class="story">${sc()}<p><b>8 月 6 日（星期五）</b>，總公司送來一套 AI 派工系統。它會看每支手機的問題，決定由誰修、幾點修，也會替每個人打分數。</p><p>總公司說：「以後你不用排工作了，<b>大家也會更有動力。</b>」</p></div>
+<div class="card"><h2>少了什麼，會讓人不想做？</h2><p>另一家分店已經用了一個月。下面四件事，都是那裡發生的。</p>${todo('每件事選一個。四個答案各用一次。')}${match(AQ,'a','這件事，讓大家少了什麼？',AO,AN)}${hasL(AQ,'a')?`<p>怎麼安排工作的內容和做法，叫做<b>工作設計</b>（work design）。AI 可能讓這四樣變好，也可能變差，<b>要看人怎麼安排</b>，不是 AI 自己決定的（Parker &amp; Grote, 2022）。</p><p class="sub">Parker, S. K., &amp; Grote, G. (2022). Automation, algorithms, and beyond: Why work design matters more than ever in a digital world. <i>Applied Psychology, 71</i>(4), 1171–1204. ${DOI('10.1111/apps.12241')}</p>`:''}</div>
+<div class="card"><h2>研究怎麼說：常常和 AI 一起工作，會怎麼樣？</h2><p>研究人員在<b>臺灣、印尼、美國和馬來西亞</b>做了四個研究，一共有 <b>794 位</b>員工。其中三個研究，請一半的人盡量用 AI 工作，另一半不要用。</p>${todo('先猜，再看結果。')}${pick('ga','愈常和 AI 一起工作的人，想不想和人來往？',GA)}${pick('gl','他們會不會覺得孤單？',GL)}
+${g?`<div aria-live="polite">${fb(a.ga==='u'&&a.gl==='u',a.ga==='u'&&a.gl==='u'?'<b>兩題都猜對了。</b>他們更想和人來往，也更覺得孤單。':`你猜的是「${GA[a.ga]}」和「${GL[a.gl]}」。答案是<b>「更想和人來往」，也「更覺得孤單」</b>。`)}${tb(['在哪裡','幾個人','更想和人來往','更覺得孤單'],[['臺灣','166','p &lt; .001','p = .004'],['印尼','120','p &lt; .001','p = .004'],['美國','214','p &lt; .001','p = .001'],['馬來西亞','294','p &lt; .001','p &lt; .001']])}<p>準則是 p &lt; .10，四個研究的兩個結果都達到顯著。愈想和人來往的人，也愈常幫助同事。</p>
+<p class="msg"><b>那又如何？</b>AI 可以派工作，不能代替同事。用以前先問：<b>「用了以後，大家還有時間說話、互相幫忙嗎？」</b></p>
+<details><summary>想多了解這個研究</summary><div><ul><li>覺得孤單的人，下班以後也比較容易睡不好。</li><li>和別人相處時比較容易不安的人，更容易想和人來往。在印尼、美國和馬來西亞的研究裡，他們也更容易覺得孤單。</li><li>三個研究只做了三天，不知道時間更久會怎麼樣。</li><li>它沒有測試「每天留 15 分鐘討論」，這個做法是推論。</li></ul></div></details>
+<p class="sub">Tang, P. M., Koopman, J., Mai, K. M., De Cremer, D., Zhang, J. H., Reynders, P., Ng, C. T. S., &amp; Chen, I.-H. (2023). No person is an island: Unpacking the work and after-work consequences of interacting with artificial intelligence. <i>Journal of Applied Psychology, 108</i>(11), 1766–1789. ${DOI('10.1037/apl0001103')}</p></div>`:''}</div>
+<div class="card"><h2>這套系統，你要怎麼用？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價。')}${stage('s5','你選哪一個方案？',S5,R5)}</div>
+<div class="card"><p class="sub">分店的故事、支數和四個方案的結果，都是教學設計。</p>${go('最後一步：再選一次')}</div>`}
+
+// ===== 第 6 步：帶入前面幾章的工作，寫自己的「怎麼讓大家願意做」 =====
+// 給第14章以後用：pt 題目；j 工作（n、w）；c.job、who、why、ask、fix、goal、day、f（合成的一句話）。from 是 ex 就是範例，不要帶；範例的題目放在 xp。
+const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)&&k!==KEY).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;const l=n>=10?x.j:n===1?x.pj:[];return {pt,js:(Array.isArray(l)?l:[]).filter(j=>V(j?.n)).map(j=>({n:V(j.n),w:n>=10?V(j.w):''}))}}catch(e){}}};
+const pull=()=>{if(S.end||S.from||V(S.pt))return;const o=[12,11,10,9,8,7,6,5,4,3,2,1].map(old).filter(Boolean);if(!o.length)return;S.pt=o[0].pt;S.j=(o.find(x=>x.pt===S.pt&&x.js.length)?.js||[]).slice(0,6);S.from=S.j.length?'all':'some'};
+const HJ=['借場地','做海報','準備器材','收錢和記帳','活動結束以後打掃'];
+const jobs=()=>S.j.length?S.j:HJ.map(n=>({n,w:''}));
+const FROM={all:'你想做的事和工作，已經從前面幾章帶過來。其他都用選的。',some:'你想做的事，已經從前面幾章帶過來。下面的工作是常見的例子，選最接近的一個。',ex:'<b>這是範例，不是你自己的執行表。</b>','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。寫下活動名稱，其他都用選的。'};
+const T=()=>S.from==='ex'?S.xp:V(S.pt);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())},pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null},dt=s=>{const d=pd(s);return d?`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（星期${'日一二三四五六'[d.getDay()]}）`:''};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+// 每一種不想做的原因：他說的話、卡在哪裡、像誰、可以怎麼做
+const KW={
+e:['「我不會，做了也做不好。」','覺得自己做不到','育誠',['請會的人教他一次，再讓他自己試','把工作分成三小段，先做第一段']],
+p:['「上次我做了很多，也沒有人記得。」','覺得做了也得不到什麼','曉雯說的上一任店長',['做完的那一天，在群組寫出他做了什麼','先說好做完以後有什麼，做完就給']],
+v:['「你說的獎勵，我不想要。」','獎勵不是他想要的','郁婷',['列出三種獎勵，讓他自己選一種','問他想做哪一件，和別人交換工作']],
+q:['「為什麼每次都是我？」','覺得不公平','曉雯',['把每個人做了什麼，寫在同一張表上','排好順序，請大家輪流做']],
+b:['「一直做一樣的事，好無聊。」','覺得工作沒有意思','修多修少都一樣的郁婷',['讓他自己決定要怎麼做','把觀眾或客人的回覆拿給他看']]};
+const AK={a:'「如果請你做這件事，怎麼樣你會比較願意？」',b:'「大家都在做，你怎麼可以不做？」',c:'「你要不要做？」'},AF={a:'他可以說出自己的想法，你才知道要改什麼。',b:'他可能會做，但是你還是不知道他為什麼不想做。請換一句。',c:'他只能回答「要」或「不要」，你還是不知道原因。請換一句。'};
+const GW={a:'說出要做多少、哪一天以前做完，再問他做不做得到',b:'告訴他：「盡量做就好。」',c:'直接規定，不用問他'},GF={a:'說得清楚，他也有機會說「太難了」。',b:'「盡量」是多少，每個人想的不一樣。請換一個。',c:'他沒有同意，就不一定會認真做。請換一個。'};
+const comp=()=>{const a=S.a,j=jobs()[a.jk],k=KW[a.wy],x=k?.[3][a.fx],ok=j&&x&&a.ak==='a'&&a.gw==='a'&&dt(S.i.d);S.c={job:j?.n||'',who:j?.w||'',why:k?`${k[0]}（${k[1]}）`:'',ask:a.ak==='a'?AK.a:'',fix:x||'',goal:a.gw==='a'?GW.a:'',day:dt(S.i.d),f:ok?`「${j.n}」這件事，${j.w||'負責的人'}可能${k[1]}，所以我會${x}。`:''}};
+const gap='<span class="sub">還沒有選</span>';
+const rows=()=>[['工作',S.c.job+(S.c.who?`（${S.c.who}負責）`:'')],['他可能會說',S.c.why],['先問他',S.c.ask],['我會怎麼做',S.c.fix],['要做到什麼程度',S.c.goal],['哪一天看有沒有改善',S.c.day]];
+const sheet=()=>`<div class="paper"><p style="font-size:19px"><b>執行表：${esc(T())||'（還沒有名稱）'}</b></p><p>怎麼讓大家願意做</p>${S.from==='ex'?'<p class="poor">這是範例練習，不是你自己的執行表。</p>':''}<div class="scroll" style="margin:0"><table>${rows().map(r=>`<tr><th style="width:9em">${r[0]}</th><td>${esc(r[1])||gap}</td></tr>`).join('')}</table></div></div>`;
+const plan=()=>[...(S.from==='ex'?['（這是範例練習，不是自己的執行表）']:[]),`執行表：${T()}`,'怎麼讓大家願意做',...rows().map(r=>`${r[0]}：${r[1]||''}`)].join('\n');
+const QS=[[FQ,'f',FO],[NQ,'n',NO],[HQ,'h',HO],[IQ,'i',IO],[EQ,'e',EO],[VQ,'v',VO],[LQ,'l',LO],[AQ,'a',AO]];
+const SCORE=()=>{const L=QS.flatMap(([Q,p])=>Q.map((t,i)=>[p+i,t[1]]));return [L.filter(([k,v])=>S.one[k]===v).length,L.length]};
+const sec=(i,q,h)=>`<div class="chk"><h3 style="margin-top:0">${i}. ${q}</h3>${h}</div>`;
+const form=()=>{const a=S.a,k=KW[a.wy];return `<div class="card"><h2>換你：怎麼讓大家願意做？</h2><p>快修站的四個人，不想做的原因都不一樣。你要辦的活動，也會有一件沒有人想做的工作。<b>現在先想好要怎麼辦。</b></p><p class="msg">${FROM[S.from]}</p>${S.from==='ex'?`<p><b>想做的事：</b>${esc(S.xp)}</p><p><button data-do="own">換成自己想做的事</button></p>`:`<label for="pt"><b>你想做什麼事？</b></label><input type="text" id="pt" style="width:100%;margin:4px 0 12px" value="${esc(S.pt)}" placeholder="例如：熱舞社成果展">${S.from?'':'<p><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}`}
+${sec(1,'哪一件工作，最沒有人想做？',pick('jk','選一件工作',Object.fromEntries(jobs().map((j,i)=>[i,esc(j.n)+(j.w?`<br><span class="sub">${esc(j.w)}負責</span>`:'')]))))}
+${sec(2,'他最可能會說哪一句話？',pick('wy','先猜一個，等一下再想怎麼問他',Object.fromEntries(Object.entries(KW).map(([x,v])=>[x,`<b>${v[0]}</b><br><span class="sub">${v[1]}</span>`])))+(k?fb(1,`這和<b>${k[2]}</b>的情形很像。`):''))}
+${k?sec(3,'你猜的不一定對。要先問他哪一句話？',pick('ak','選一句話',AK)+(a.ak?fb(a.ak==='a',AF[a.ak]):''))+sec(4,'如果他真的這樣想，你會怎麼做？',pick('fx','選一個做法',Object.fromEntries(k[3].map((x,i)=>[i,x]))))+sec(5,'怎麼告訴他，要做到什麼程度？',pick('gw','選一個說法',GW)+(a.gw?fb(a.gw==='a',GF[a.gw]):''))+sec(6,'哪一天看有沒有改善？',`<div class="nums"><label for="i_d"><b>選一天</b><input type="date" id="i_d" min="${iso(today())}" value="${esc(S.i.d)}"></label></div>`):''}
+<div class="chk"><h3 style="margin-top:0">你的執行表</h3><div id="sent">${sheet()}</div></div>
+${err}<button class="main" data-do="fin">完成我的執行表</button><p class="sub" style="margin:10px 0 0">五種原因和做法，是依照這一章的理論設計的練習。</p></div>`};
+
+function p6(){pull();comp();const a=S.a,m=a.m2,s=SCORE();return `<div class="story">${sc()}<p>現在，<b>回到 8 月 2 日（星期一）</b>，四個人告訴你他們在想什麼的那一天。如果可以再選一次，你會怎麼做？</p></div>
+<div class="card"><h2>再選一次</h2><p>第 1 步，你選的是<b>「${M[a.m1]?.[0]||''}」</b>。</p>${pick('m2','這一次，你要怎麼做？',two(M,'abcd'))}${m?`<div aria-live="polite"><h3>8 月 30 日（星期一）的結果</h3><p class="sub">發獎金以前，一星期修好 100 支，重修 5 支。7 月 26 日，修好 90 支，重修 12 支。</p>${res(MR,M[m][2])}<p class="msg${M[m][4]?'':' bad'}">${M[m][3]}</p><p>${a.m1===m?'你兩次選一樣的方案。':`你從「${M[a.m1]?.[0]}」改成「${M[m][0]}」。`}想一想：前面哪一件事，最影響你這次的決定？</p></div>
+<details><summary>比較四個方案</summary><div>${tb(['方案',...MR],Object.values(M).map(x=>[`<b>${x[0]}</b>`,...x[2]]))}<p>獎金不是沒有用。這次的問題是：只有一個人拿得到，也只數修好幾支。</p><p class="sub">結果是教學設計。</p></div></details>
+${m==='d'?`<h3>四個人後來怎麼樣？</h3>${tb(['誰','他不想做的原因','你改了什麼','後來'],[['<b>俊傑</b>','難修的會變慢，拿不到獎金','依難度算點數，修完要測試','接了泡水的手機。獎金變少，有一點不高興'],['<b>曉雯</b>','覺得不公平','點數寫在白板上，也讓她看到客人的回覆','願意教育誠修泡水的手機'],['<b>育誠</b>','覺得做不到','先教他，再一起訂目標','一星期從 14 支變成 18 支'],['<b>郁婷</b>','獎金不是她想要的','做到目標，可以選星期三準時下班','準時去上課，也負責教新人']])}`:''}
+<p>這一章有 ${s[1]} 題配對題，你第一次就選對 <b>${s[0]}</b> 題。</p>`:''}</div>
+${m?`<div class="story"><p><b>這一章只要記住一句話：獎勵要是他想要的，也要讓他做得到、拿得到、覺得公平。</b></p></div>
+${S.end?`<div class="card"><h2>你的執行表</h2>${sheet()}<p><button class="main" data-do="cpplan">複製執行表</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p><b>要注意：</b>這是你猜的原因。問過他以後，如果不一樣，就回來換一個做法。</p><p style="margin:0">第14章會接著想：什麼時候開會，怎麼回報？</p></div><div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:form()}`:''}`}
+function md(){const a=S.a,q=(...n)=>n.flatMap(i=>{const [Q,p,O]=QS[i];return Q.map((t,i)=>`- ${t[0].replace(/<[^>]+>/g,'')} → ${O[t[1]]}（${S.one[p+i]===t[1]?'第一次就選對':'第一次選的是別的答案'}）`)});return ['# 第13章 激勵',`完成時間：${S.t.end||''}`,'','## 兩次選擇',`- 第一次：${M[a.m1]?.[0]||''}`,`- 第二次：${M[a.m2]?.[0]||''}`,'','## 大家到底想要什麼',`- ${S2[a.s2]?.[0]||''}`,...q(0,1,2),'','## 曉雯覺得不公平',`- ${S3[a.s3]?.[0]||''}`,...q(3,4),'','## 努力真的有用嗎',`- ${S4[a.s4]?.[0]||''}`,...q(5,6),'','## AI 派工要怎麼用',`- ${S5[a.s5]?.[0]||''}`,...q(7),'','## 自己的執行表',plan()].join('\n')}
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>快修站、人物、日期、數字和結果，都是假設的。</li><li>三篇論文的數字都和全文核對過。</li><li>「算點數、寫在白板上」和「每天留 15 分鐘討論」，研究都沒有測試過，是推論。</li><li>每一題都可以一直換答案，計分只看第一次選的。</li><li>第 6 步自動帶入第12章的工作；沒有第12章，就用第11、10或1章的工作。範例練習不會帶到後面的章。</li><li>沒有放：動機強度和公平比值的計算、用理論辯論的教學活動、真實公司的案例。</li></ul></div></details>`;
+function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
+$('app').innerHTML=[p1,p2,p3,p4,p5,p6][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p><textarea id="note" rows="3" placeholder="例如：故事太長、這個說法看不懂">${esc(notes[S.step])}</textarea><div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
+const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
+const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const ALLQ=p=>QS.find(x=>x[1]===p)[0].map((_,i)=>p+i);
+const NEED=[[],['m1'],[...ALLQ('f'),...ALLQ('n'),'s2',...ALLQ('h'),'g1','g2'],[...ALLQ('i'),...ALLQ('e'),'s3','gs','gv'],[...ALLQ('v'),'s4',...ALLQ('l')],[...ALLQ('a'),'ga','gl','s5']];
+const miss=ks=>{const k=ks.find(x=>!S.a[x]);if(!k)return 0;const l=document.querySelector(`input[name="${k}"]`)?.closest('fieldset');say(`還有題目沒有選：${l?.querySelector('legend').textContent.replace('（選一個）','')||''}`);l?.scrollIntoView({block:'center'});l?.querySelector('input').focus({preventScroll:true});return 1};
+const bad=(id,t)=>{say(t);const e=$(id);e?.scrollIntoView({block:'center'});e?.focus({preventScroll:true});return 1};
+const DO={
+next(){if(miss(NEED[S.step]))return;S.step++;S.max=Math.max(S.max,S.step);draw(true)},
+fin(){const a=S.a;if(!T())return bad('pt','請寫下你想做什麼事。');if(miss(['jk','wy','ak']))return;if(a.ak!=='a')return bad('ak_a','第 3 題，請換成可以知道原因的問題。');if(miss(['fx','gw']))return;if(a.gw!=='a')return bad('gw_a','第 5 題，請選說得清楚，也問過他的說法。');
+if(!dt(S.i.d))return bad('i_d','第 6 題，請選哪一天看有沒有改善。');if(pd(S.i.d)<today())return bad('i_d','第 6 題，這一天已經過了，請選今天或以後的日期。');
+comp();S.end=true;S.t.end=now();draw();[...document.querySelectorAll('h2')].find(x=>x.textContent==='你的執行表')?.scrollIntoView()},
+ex(){DO.clr();S.pt='';S.xp='熱舞社成果展';S.from='ex';S.j=[{n:'借場地',w:'小美'},{n:'做海報',w:'大明'},{n:'活動結束以後打掃',w:'阿凱'}];const d=today();d.setDate(d.getDate()+7);S.i={d:iso(d)};Object.assign(S.a,{jk:'2',wy:'q',ak:'a',fx:'1',gw:'a'});draw()},
+clr(){['jk','wy','ak','fx','gw'].forEach(k=>delete S.a[k]);S.i={};S.j=[];S.end=false},
+own(){DO.clr();S.pt=S.xp=S.from='';draw()},
+edit(){S.end=false;draw()},cpplan(){clip(plan(),'cpp')},cpmd(){clip(md(),'cpm')},
+copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+$('app').addEventListener('input',e=>{const t=e.target;if(t.id==='note')notes[S.step]=t.value;else if(t.id==='pt'||t.id.startsWith('i_')){if(t.id==='pt')S.pt=t.value;else S.i[t.id.slice(2)]=t.value;comp();$('sent').innerHTML=sheet()}else if(t.type==='radio'){const y=t.getBoundingClientRect().top;S.a[t.name]=t.value;S.one[t.name]??=t.value;if(t.name==='wy')delete S.a.fx;draw();const n=$(t.id);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}save()});
+$('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
+$('reset').onclick=()=>{S=blank();draw(true)};
+$('go').onclick=()=>{const k=+$('jump').value;S=blank();const A={m1:'a',s2:'d',s3:'d',s4:'d',s5:'d',g1:'r',g2:'l',gs:'m',gv:'n',ga:'u',gl:'u'};QS.forEach(([Q,p])=>Q.forEach((t,i)=>A[p+i]=t[1]));
+NEED.slice(1,Math.min(k,6)).flat().forEach(x=>S.a[x]=S.one[x]=A[x]);if(k>6){S.a.m2='d';DO.ex();comp();S.end=true;S.t.end=now()}S.step=S.max=Math.min(k,6);draw(true)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
+const start=d=>{try{d=d?.S?.v===1?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
