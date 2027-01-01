@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第15章 控制、科技與創新預覽</title>
+<meta name="claude:search" content="管理學工具箱第15章「控制、科技與創新」的操作預覽。學生當便當店的店長，每天都在檢查，也裝了攝影機，裝錯的便當還是變多。先選一個方案，再處理四件事：什麼時候檢查才來得及、攝影機有沒有用、不出錯就夠了嗎、請 AI 想新菜，最後再選一次，並寫下自己的活動哪一天檢查什麼、沒達到怎麼辦。幾乎都是選擇題，按了馬上看到結果。淺色卡片版面，分六個步驟。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+header,main,.tool>div{max-width:980px;margin:auto;padding-inline:20px}
+h1{font-size:30px;line-height:1.3;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 8px}h3{font-size:18px;margin:14px 0 6px}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:24px}
+.sub{color:var(--sub);font-size:15px}a{color:var(--s);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 16px}
+button:hover{border-color:var(--sub)}button.main{background:var(--s);border-color:var(--s);color:var(--on);font-weight:600}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input[type=text],select,textarea{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px;max-width:100%}textarea{width:100%;display:block;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--bg)}
+.err{color:var(--p);font-weight:600}.err:empty{display:none}
+.tool{background:var(--pbg);padding-block:12px;font-size:15px}.tool button,.tool select{font-size:15px}
+header{padding-top:26px}
+nav{display:flex;gap:4px;margin:16px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;font-weight:600;color:var(--sub)}
+nav button[aria-current]{color:var(--ink);border-color:var(--s)}
+.story{font-size:18px;border-radius:12px;background:var(--sbg);color:var(--sink);padding:18px 22px;margin-bottom:18px}.story p:last-child{margin:0}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}.docs .card{margin:0}
+.num{font-size:26px!important;width:120px;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 8px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:6px 0;cursor:pointer;min-height:44px}.opt:has(input:checked){border-color:var(--s);background:var(--sbg);color:var(--sink)}.opt input{width:18px;height:18px;accent-color:var(--s);flex:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{padding:0;font-weight:600;margin-bottom:4px}
+.chk{border-top:1px solid var(--line);padding-top:16px}.say{font-size:20px;margin:4px 0;color:var(--p);font-weight:600}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:20px;margin:10px 0 16px}
+.q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;font-weight:700}.q small{font-size:14px;font-weight:400;color:var(--sub)}
+.q input{width:84px;text-align:center;font-weight:700}.q input.ok{border:2px solid var(--s);background:var(--sbg);color:var(--sink)}.q input.no{border:2px solid var(--p);background:var(--pbg)}.q .h{font-size:14px;font-weight:600;color:var(--p);max-width:150px;text-align:center}.q .h.g{color:var(--s)}
+.fr{display:inline-flex;flex-direction:column}.fr>span{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 8px}.fr>span+span{border-top:2px solid var(--ink)}
+.msg{background:var(--sbg);color:var(--sink);border-radius:10px;padding:14px 18px;font-size:19px;margin-bottom:14px}.msg.bad{background:var(--pbg);color:var(--ink)}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{cursor:pointer;padding:8px 12px;min-height:44px;font-weight:600;color:var(--s)}details>div{padding:0 14px 8px}
+.good{color:var(--s);font-weight:600}.poor{color:var(--p);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px;font:15px/1.7 inherit;max-height:420px;overflow:auto}
+.seg button[aria-pressed=true]{background:var(--s);color:var(--on);border-color:var(--s)}
+.note{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px}
+@media(max-width:600px){body{font-size:16px}h1{font-size:25px}table{font-size:14px}td,th{padding:6px}.card{padding:15px}.eq{font-size:17px}.q input{width:66px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.src{font-size:15px;color:var(--s);border-color:var(--s)}.src[aria-expanded=true]{background:var(--sbg);color:var(--sink)}
+.paper{border:1px dashed var(--sub);border-radius:8px;background:var(--bg);padding:12px 16px;margin:10px 0}.paper p:last-child{margin:0}
+.ai{border-top:1px solid var(--line);padding:14px 0}.ai>p{font-size:19px;margin:0 0 8px}
+.pick select{width:100%}
+@media(max-width:600px){.scroll td:last-child,.scroll th:last-child{min-width:4.8em}}
+.quote{font-size:17px!important;background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px!important}
+.nw{white-space:nowrap}
+.role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
+.scroll td .sub{line-height:1.5;display:inline-block}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}figure{margin:0}.pics svg{border-radius:10px;width:100%;display:block}figcaption{font-size:16px;margin-top:4px}
+.split{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;margin-bottom:8px}.grid{width:100%;max-width:320px}
+.opt .sub{display:inline-block;line-height:1.5}.opt:has(input:checked) .sub{color:inherit}.opts{align-items:stretch}.opt{height:calc(100% - 12px)}.ai .msg,.card .msg{font-size:17px}
+@media(max-width:600px){.split{grid-template-columns:1fr}.pics{gap:8px}figcaption{font-size:14px}}
+.org{width:100%;max-width:420px}.split .scroll{margin:0}@media(min-width:800px){.split:has(.org){grid-template-columns:400px 1fr}}
+.nums{display:flex;flex-wrap:wrap;gap:0 24px}.nums label{display:block;margin-bottom:12px}.nums input{display:block;margin-top:4px;width:220px}input[type=number],input[type=date]{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px}.tri{border-top:1px dashed var(--line);padding-top:10px}.tri label{flex:1 1 200px}.tri input{width:100%}</style>
+</head>
+<body>
+<div class="tool"><div class="bar"><b>預覽工具（正式網頁不會有）</b><label>直接看 <select id="jump"><option value="1">第 1 步</option><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步</option><option value="5">第 5 步</option><option value="6">第 6 步</option><option value="7">全部完成</option></select></label><button id="go">跳過去</button><button id="reset">從頭開始</button></div></div>
+<header><h1>第15章 控制、科技與創新：每天都在檢查，也裝了攝影機，為什麼裝錯的便當還是變多？</h1><p class="sub">便當店讓客人註明「不要蛋」「飯少一點」。三個星期以後，裝錯的從一星期 5 個變成 16 個。</p><nav id="nav" aria-label="步驟"></nav></header>
+<main id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V=s=>String(s??'').trim();
+// ===== 插圖 =====
+const X='#2b2320',man=(x,y,z,s,h,c,m='M-6 28 Q0 33 6 28')=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-26 84 L-24 58 Q-22 46 -10 44 L10 44 Q22 46 24 58 L26 84Z" fill="${c}"/><path d="M-6 34h12v10q-6 7 -12 0Z" fill="${s}"/><ellipse cy="19" rx="16" ry="19" fill="${s}"/><path d="M-17 17 Q-19 -4 0 -4 Q19 -4 17 17 Q13 6 0 6 Q-13 6 -17 17Z" fill="${h}"/><circle cx="-6" cy="19" r="1.9" fill="${X}"/><circle cx="6" cy="19" r="1.9" fill="${X}"/><path d="${m}" fill="none" stroke="${X}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const SK=['#f2cdae','#e9b98f','#edc4a0','#f2cdae'],HR=['#231512','#5a3524','#77706c','#8a5a2b'],CO=['#4a6fa5','#c98a2b','#a8536b','#5d7a3a'];
+const frame=(t,bg,g)=>`<svg viewBox="0 0 300 170" role="img" aria-label="${t}"><rect width="300" height="170" rx="10" fill="${bg}"/><rect y="146" width="300" height="24" fill="#0002"/>${g}</svg>`;
+const bub=(x,y,w,t,c)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}">${t}</text>`;
+// ===== 插圖：開始那天、裝錯那天 =====
+const HAIR=['#3a2620','#77706c','#4a2d20','#231512'],mini=(x,i,m,l)=>(l?`<path d="M${x-15} 64 Q${x-17} 50 ${x} 50 Q${x+17} 50 ${x+15} 64 L${x+17} 98 H${x-17}Z" fill="${HAIR[i]}"/>`:'')+man(x,56,.78,SK[i],HAIR[i],CO[i],m);
+const P4=[42,114,186,258],LG=[1,0,1,0],FLAT='M-5 29 H5',SAD='M-6 31 Q0 26 6 31',desk='<rect y="122" width="300" height="30" fill="#b98d5e"/>';
+const box=(x,y,z,egg)=>`<g transform="translate(${x} ${y}) scale(${z})"><rect x="-26" y="-15" width="52" height="30" rx="4" fill="#4a3326"/><rect x="-23" y="-12" width="22" height="24" rx="2" fill="#fffdf6"/><circle cx="-12" cy="0" r="3" fill="#b5342f"/><rect x="2" y="-12" width="21" height="11" rx="2" fill="#b5713c"/><rect x="2" y="1" width="21" height="11" rx="2" fill="#6f9a52"/>${egg?'<ellipse cx="12" cy="-5" rx="11" ry="8" fill="#fff" stroke="#0003"/><circle cx="12" cy="-5" r="4.5" fill="#f0a81e"/>':''}</g>`;
+const cam='<g transform="translate(272 44)"><rect x="-14" y="-7" width="26" height="14" rx="3" fill="#3b4650"/><circle cx="-15" cy="0" r="5" fill="#8fb7d6" stroke="#3b4650" stroke-width="2"/><path d="M6 -7 V-16" stroke="#3b4650" stroke-width="3"/><circle cx="7" cy="-2" r="2" fill="#e0473c"/></g>';
+const PICS=`<div class="pics"><figure>${frame('3 月 6 日：四位店員站在桌子後面裝便當，牆上有一台攝影機','#fbeed3',bub(132,10,214,'可以註明「不要蛋」了','#8a4b12')+cam+P4.map((x,i)=>mini(x,i,undefined,LG[i])).join('')+desk+P4.map(x=>box(x,134,.75)).join(''))}<figcaption><b>3 月 6 日（星期一）</b>　新的服務，新的攝影機</figcaption></figure><figure>${frame('3 月 29 日：一個便當裡有蛋，標籤上的字只印出一半','#f3ded6',bub(150,10,210,'我說過，不要蛋！','#7d2219')+`<g transform="translate(96 92)">${box(0,0,2.5,1)}</g><g transform="translate(232 92) rotate(4)"><rect x="-42" y="-30" width="84" height="60" rx="3" fill="#fff" stroke="#0004"/><text x="0" y="-10" text-anchor="middle" font-size="14" font-weight="700" fill="#222">排骨便當</text><text x="0" y="9" text-anchor="middle" font-size="12" fill="#222">1 個　110 元</text><svg x="-42" y="14" width="84" height="8"><text x="42" y="12" text-anchor="middle" font-size="11" fill="#222">不要蛋</text></svg></g>`)}<figcaption><b>3 月 29 日（星期三）</b>　不要蛋的便當裡有蛋</figcaption></figure></div>`;
+// ===== 第 1、6 步 =====
+const M={
+a:['再多裝三台攝影機，你每小時看一次','好處是每個地方都看得到。代價是你要花很多時間看。',['15 個','510 個','國華知道標籤看不清楚，還是沒有告訴你','你一天花三小時看錄影'],'攝影機看得到每個人的手，看不到標籤少印了一行。',0],
+b:['你自己檢查每一個便當','好處是你可以馬上改。代價是中午會很慢。',['6 個','480 個。中午來不及，很多客人不等了','子晴說：「反正店長會檢查。」','整個中午，你都不能做別的事'],'裝錯的變少了。可是全部靠你一個人，你請假的那天怎麼辦？',0],
+c:['拿掉攝影機，也不再檢查','好處是大家比較輕鬆。代價是你不知道哪裡做錯。',['15 個','510 個','大家不緊張了，可是標籤還是看不清楚','客人打電話來罵，你才知道裝錯'],'相信大家是好的。可是沒有人檢查，問題就一直都在。',0],
+d:['把標籤改清楚，蓋蓋子以前核對一次；每天一起看 5 分鐘，每個月試一道新菜','好處是當場就能改。代價是大家要多做一個動作。',['4 個','570 個','國華說：「標籤的字還有一點小，可以再放大嗎？」','每個便當多花 3 秒。新菜也可能賣不好'],'<b>比較合適。</b>問題在裝好以前就發現，大家也願意說出來。不過還是會裝錯，賣的也還沒有回到 600 個。',1]};
+const MR=['一星期裝錯幾個便當','一星期賣出幾個便當','四個人怎麼樣','代價'],MO='bdac';
+// ===== 第 2 步：控制的步驟、時機、三種決定 =====
+const CO_={e:'先說好，做到怎樣才算好',m:'看看實際上做得怎麼樣',c:'和說好的比一比',a:'決定接下來怎麼做'},CN={e:'建立標準（establish standards）',m:'監督實際的行為與結果（monitor ongoing organizational behavior and results）',c:'把實際情況和標準比較（compare actual behavior and results against standards）',a:'評估並採取行動（evaluate and take action）'};
+const CQ=[['上星期裝錯 16 個便當，比 5 個多了 11 個。','c',''],['子晴每天寫下來：今天裝錯幾個便當、錯在哪裡。','m',''],['你和四位店員說好：一星期裝錯的便當，不超過 5 個。','e','沒有這個數字，就不知道 16 個算不算多。'],['標籤的字太小。你請廠商把字放大。','a','做完以後，下星期再看一次，有沒有比較好。']];
+const TO={b:'開始做以前',d:'正在做的時候',p:'全部做完以後'},TN={b:'事前控制（precontrols）',d:'事中控制（concurrent controls）',p:'事後控制（postaction controls）'};
+const TQ=[['打烊以後，算一算今天裝錯幾個便當。','p','今天的便當已經來不及改，但是明天可以做得更好。'],['開店以前，先印一張標籤，看字清不清楚。','b','還沒有裝便當，就先發現標籤有問題。'],['蓋蓋子以前，看著標籤核對一次，沒有錯才能蓋。','d','通過了才能做下一步，也叫做<b>篩選式控制</b>（screening controls）。']];
+const DO_={k:'照原來的做',s:'改標準',f:'改做法'},DN={k:'維持現狀',s:'改變標準',f:'採取改正行動'};
+const DQ=[['標準是每天 11 點以前煮好飯。這個月每一天都做到了。','k','做得到，也沒有別的問題，就不用改。'],['一星期裝錯 16 個便當，標準是 5 個。2 月的時候做得到。','f','標準沒有問題，是 3 月開始，有一件事變了。先找出原因，再改。'],['標準是外送 10 分鐘要到。最近的客人家，騎車也要 15 分鐘。','s','再怎麼努力都做不到，是標準訂錯了。']];
+const S2={
+a:['月底再一次算清楚',['16 個','一個月以後。客人早就走了','平常不用花時間'],'算出來的數字是對的，可是已經來不及換便當了。',0],
+b:['裝錯一個便當，就扣那個人 100 元',['14 個','客人打電話來才知道。有人發現自己裝錯了，不敢說','國華說：「標籤看不清楚，為什麼扣我的錢？」'],'大家更小心了，可是標籤還是少印一行。',0],
+c:['把標準改成 20 個，就不會超過了',['16 個','客人打開便當才發現','客人一樣很生氣'],'數字合格了，便當還是裝錯了。這個標準以前做得到，不用放寬。',0],
+d:['把標籤的字放大，蓋蓋子以前再核對一次',['6 個','蓋蓋子以前。有 9 個便當，當場就換好了','每個便當多花 3 秒'],'<b>比較合適。</b>先改掉真正的原因，再放一個來得及改的檢查。',1]};
+// 計算：做錯的比例和偏差
+const CAL={e1:[5/600*100,'5 ÷ 600 × 100'],e2:[16/520*100,'16 ÷ 520 × 100'],d:[16/520*100-1,'3 月的比例 − 1']};
+const calOk=k=>{const v=V(S.n[k]);return v!==''&&Math.abs(+v-CAL[k][0])<=.05};
+const calm=k=>{const v=V(S.n[k]);return v===''?'':calOk(k)?'<span class="good">對了</span>':`<span class="poor">再算一次：${CAL[k][1]}，四捨五入到小數第一位</span>`};
+const calr=()=>['e1','e2','d'].every(calOk)?fb(1,'2 月是 <b>0.8%</b>，沒有超過 1%。3 月是 <b>3.1%</b>，超過上限 <b>2.1 個百分點</b>。')+'<p class="msg"><b>那又如何？</b>只看個數，16 個是 5 個的 3 倍多一點。可是 3 月賣的比較少，用比例來看，差不多是 <b>3.7 倍</b>。<b>每個星期賣的數量不一樣，就要比「比例」，不要只比「個數」。</b>超過上限，先找原因，不要先怪人。</p>':'';
+const cin=(k,l)=>`<label for="n_${k}"><b>${l}</b><input type="number" step="0.1" inputmode="decimal" id="n_${k}" value="${esc(S.n[k])}"><span id="m_${k}" style="font-size:15px">${calm(k)}</span></label>`;
+// 真實案例：標題、內容、和這一章的關係、問題、新聞
+const cas=(t,b,r,q,src,u)=>`<details><summary>真實案例：${t}</summary><div><p>${b}</p><p><b>和這一步有什麼關係：</b>${r}<span class="sub">這是這一頁的說明，報導沒有使用這些名詞。</span></p><p><b>想一想：</b>${q}</p><p class="sub"><a href="${u}">${src}</a></p></div></details>`;
+const R2=['下一個星期，客人拿到幾個裝錯的便當','什麼時候發現裝錯','代價'];
+// ===== 第 3 步：電子績效監控 =====
+const HP={u:'變好',n:'差不多',l:'變差'},HS={u:'變大',n:'差不多',l:'變小'};
+const FO={p:'為什麼要看',i:'會不會看得太多、太私人',s:'什麼時候記錄、什麼時候告訴大家',t:'大家知不知道怎麼看、誰會看'},FN={p:'目的（purpose）',i:'侵入性（invasiveness）',s:'同步性（synchronicity）',t:'透明度（transparency）'};
+const FQ=[['美琴休息時和女兒講電話，也被錄進去了。','i','休息和家裡的事，和裝便當沒有關係。'],['俊豪問：「裝這個，是要抓誰偷懶嗎？」你沒有回答。','p','你不說，大家就會往壞的地方想。'],['子晴不知道誰可以看錄影，也不知道會留多久。','t',''],['攝影機從早上錄到晚上。可是錄了三個星期，沒有人告訴大家看到什麼。','s','記錄得很快，回饋得很慢，大家不知道要改什麼。']];
+const OO={a:'正確：沒有漏掉，也沒有寫錯',o:'客觀：寫看得到的事，不寫感覺',t:'及時：還來得及改的時候就知道',g:'交給需要的人'},OQ=[['俊豪在紀錄上寫：「國華今天看起來很懶。」','o','換成：「國華停下來三次，每次都在看標籤。」'],['3 月 6 日那個星期裝錯的便當，到 3 月 27 日才告訴大家。','t','三個星期裡，同樣的錯一直發生。'],['裝錯的紀錄放在你的抽屜裡。印標籤的子晴，從來沒有看過。','g','最能改標籤的人是子晴，要讓她看到。'],['今天裝錯 2 個便當，子晴忘了寫，紀錄上是 0 個。','a','數字錯了，你會以為沒有問題。']];
+const S3={
+a:['連大家說的話，也一起錄下來',['美琴說：「我現在連話都不敢講了。」','不會。大家只說你想聽的話','你每天多聽兩個小時的錄音'],'你聽到更多聲音，卻更聽不到真話。',0],
+b:['把每個人花幾秒，貼在牆上比賽',['國華說：「那我就不要停下來看標籤了。」','不會。停下來說，就會輸','大家愈裝愈快，也愈容易錯'],'牆上比的是快，不是對。大家會照你比的去做。',0],
+c:['換成看不見的攝影機，不告訴大家',['兩天以後，俊豪發現了：「原來你不相信我們。」','不會。大家開始一起瞞著你','要再花很久，大家才會相信你'],'被偷偷看的人，很難再對你說真話。',0],
+d:['只拍蓋蓋子的桌子，說清楚要做什麼，大家也可以看',['子晴說：「原來是看標籤，不是看我們。」','會。國華當天就拿了三張印壞的標籤來','休息的地方看不到了，你要相信大家'],'<b>比較合適。</b>看得少一點，說清楚一點，大家就比較願意告訴你問題。',1]};
+const R3=['大家怎麼說','標籤有問題時，大家會告訴你嗎','代價'];
+// ===== 第 4 步：創新 =====
+const IO={p:'賣新的東西',r:'換新的做法'},IN={p:'產品創新',r:'流程創新'};
+const IQ=[['把筷子搬到蓋蓋子的桌子旁邊，少走十步。','r','便當還是一樣的便當，可是做得比較順。'],['賣一種新的便當：味噌烤鯖魚。','p',''],['標籤改成紅色的大字，貼在蓋子正中間。','r','換一個小小的做法，也是創新，不一定要買新機器。']];
+const WO={x:'向外面買，或和別人合作',n:'自己店裡慢慢試',b:'另外開一家新的店'},WN={x:'向外取得（external processes）',n:'內部研發（internal processes）',b:'開創新事業（new business/entrepreneurship）'};
+const WQ=[['國華想離開，自己開一家只賣飯糰的店。','b','店小，改變很快，可是風險最高。'],['付錢給有名的咖哩店，用他們的醬料和名字。','x','很快就有，可是口味要配合別人。'],['美琴試做三次鯖魚，找出最好吃的味道。','n','味道是自己的，可是比較花時間。']];
+const HU={u:'變多',n:'差不多',l:'變少'},HK={h:'一直比別人多',b:'慢慢變回和別人一樣'};
+const S4={
+a:['菜單不變，努力把裝錯的降到 0 個',['500 個','「都沒有裝錯，可是我吃膩了。」','不用花錢，可是客人慢慢變少'],'做得對很重要，可是客人想吃的東西會變。',0],
+b:['把 12 道菜，一次全部換掉',['430 個','「我最喜歡的排骨便當呢？」','多花 3 萬元買材料，很多都用不完'],'一次全部換掉，好賣的也不見了。失敗了，也不知道是哪一道菜的問題。',0],
+c:['花 80 萬元，買下對面那家店',['640 個，是兩家店加起來的','「怎麼和以前的味道不一樣？」','80 萬元要很久才賺得回來，兩家店的人也還合不來'],'很快就有新的菜。可是為了幾道新菜，買下一家店太貴了。',0],
+d:['先試一道鯖魚便當，賣兩個星期再決定',['560 個','「鯖魚很好吃，就是有一點鹹。」','有 12 個鯖魚便當沒有賣完'],'<b>比較合適。</b>花的錢少，也知道下一次要改什麼。賣得不好，就換下一道。',1]};
+const R4=['那個星期賣出幾個便當','客人怎麼說','代價'];
+// ===== 第 5 步：AI 想新菜 =====
+const HC={u:'比較高',n:'差不多',l:'比較低'},HD={a:'大約 90%',b:'大約 70%',c:'大約 40%'};
+const KO={e:'寫得下來，照著做就可以',t:'要靠經驗，很難說清楚'},KN={e:'外顯知識（explicit knowledge）',t:'隱性知識（tacit knowledge）'};
+const KQ=[['美琴聽油的聲音，就知道排骨可以起鍋了。','t','她做了十五年，也說不出來是哪一種聲音。'],['食譜寫著：醬油 30 毫升，糖 10 公克。','e','AI 也能寫出這樣的食譜。'],['國華看一眼客人，就知道他今天很趕，要先做他的。','t','AI 沒有站在櫃檯前面，不會知道。']];
+const LO={a:'每個人先自己想，再看 AI 的',m:'請 AI 多給幾個不同的方向',c:'把大家的點子放在一起比',t:'用經驗挑選，再少量試做'};
+const LQ=[['AI 說「檸檬雞腿」，大家就說好，沒有再問別的。','m','第一個答案，別人問也很可能得到一樣的。'],['AI 說這道菜一定好賣，你馬上買了 200 份材料。','t','先做 10 份，請客人吃吃看。'],['開會時，四個人第一件事就是打開 AI。','a','先看了 AI 的，就很難再想到別的。'],['四個人各自把點子交給你。沒有人發現，有三個人都寫檸檬雞腿。','c','放在一起看，馬上就知道太像了。']];
+const S5={
+a:['用 AI 的第一個答案就好',['檸檬雞腿','賣了 20 個。對面的店也在賣一樣的','只花一分鐘'],'AI 給你的，也很可能給了別人。',0],
+b:['不要用 AI，四個人自己想',['鯖魚、番茄牛肉、滷豆腐、咖哩','滷豆腐賣了 45 個','想了三個晚上，有兩道做不出來'],'可以這樣做，點子也很不一樣。只是 AI 可以幫忙補一些沒有想到的。',0],
+c:['四個人都問 AI 同一句話，再投票',['三個檸檬雞腿、一個檸檬魚','檸檬雞腿賣了 20 個','看起來有四個點子，其實只有一個'],'人變多了，點子沒有變多。',0],
+d:['四個人先自己想，再看 AI 的，放在一起比，選一道試做',['滷豆腐、番茄牛肉、南瓜雞肉、香菇油飯','南瓜雞肉賣了 60 個。美琴把 AI 寫的糖減了一半','花了兩個下午'],'<b>比較合適。</b>每個人的經驗都用到了，AI 再補上沒有想到的。',1]};
+const R5=['四個人交出什麼點子','選出來的菜，第一個星期怎麼樣','代價'];
+const NAMES=['先選一個方案','什麼時候檢查才來得及','攝影機有用嗎','不出錯就夠了嗎','請 AI 想新菜','再選一次，寫自己的'];
+const blank=()=>({v:1,step:1,max:1,a:{},one:{},pt:'',xp:'',from:'',j:[],i:{},n:{},c:{},end:false,t:{}});
+let S=blank(),notes={};
+const KEY='mgmt-ch15-preview-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}},now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>',todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(n,o)=>`<div class="opts">${Object.entries(o).map(([k,t])=>`<label class="opt"><input type="radio" name="${n}" id="${n}_${k}" value="${k}" ${S.a[n]===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const pick=(n,q,o)=>`<fieldset><legend>${q}（選一個）</legend>${opts(n,o)}</fieldset>`;
+const fb=(ok,t)=>`<p class="msg${ok?'':' bad'}" aria-live="polite">${t}</p>`;
+const quiz=(n,q,Q)=>pick(n,q,Q.q)+(S.a[n]?fb(+S.a[n]===Q.ok,Q.f[S.a[n]]):'');
+const ord=(o,k)=>[...k].map(x=>[x,o[x]]),two=(o,k)=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,`<b>${m[0]}</b><br><span class="sub">${m[1]}</span>`])),nm=(o,k='abcd')=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,m[0]]));
+const cl=(b,t)=>`<span class="${b?'good':'poor'}">${t}</span>`,tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const go=t=>err+`<button class="main" data-do="next">${t}</button>`;
+const hasL=(L,p)=>L.every((_,i)=>S.a[p+i]);
+// 一題一題配對。N 是答對以後才介紹的正式名稱
+const match=(L,p,q,O,N)=>L.map((t,i)=>{const k=S.a[p+i],ok=k===t[1];return `<div class="ai"><p>${t[0].includes('<b>')?t[0]:`<b>${t[0]}</b>`}</p>${pick(p+i,q,O)}${k?fb(ok,`${ok?'<b>正確。</b>':`比較合適的是<b>「${O[t[1]]}」</b>。`}${N?`正式的名稱是<b>${N[t[1]]}</b>。`:''}${t[2]||''}`):''}</div>`}).join('');
+const res=(R,x)=>tb(['看什麼','結果'],R.map((r,i)=>[`<b>${r}</b>`,x[i]]));
+const out=(R,x,ok,t)=>`<div aria-live="polite">${res(R,x)}<p class="msg${ok?'':' bad'}">${t}</p></div>`;
+const DOI=u=>`<a href="https://doi.org/${u}">https://doi.org/${u}</a>`;
+const sc=()=>'<p class="role">你現在是：<b>「好日子便當店」的店長</b></p>';
+const stage=(n,q,T,R,o)=>{const x=T[S.a[n]];return pick(n,q,nm(T,o))+(x?out(R,x[1],x[3],x[2]):'')};
+const BR='<p class="sub">Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i>. OpenStax.</p>';
+
+function p1(){const m=S.a.m1;return `<div class="story">${sc()}<p>「好日子便當店」在一棟辦公大樓旁邊，中午最忙。<b>你是店長，帶四位店員：</b></p><ul><li><b>子晴</b>，在櫃檯接訂單、印標籤。</li><li><b>美琴</b>，負責煮菜，做了十五年。</li><li><b>國華</b>，負責裝便當，做了十年。</li><li><b>俊豪</b>，負責蓋蓋子和外送。</li></ul></div>${PICS}
+<div class="story"><ul><li><b>2028 年 2 月：</b>一星期賣 600 個便當，裝錯的有 5 個。裝錯，就是客人拿到的和他訂的不一樣。</li><li><b>3 月 6 日（星期一）：</b>客人可以註明「不要蛋」「飯少一點」。你也裝了一台<b>攝影機</b>，記錄每個人裝一個便當要花幾秒。每天打烊以後，你都會檢查。</li><li><b>3 月 27 日（星期一）：</b>你算了上星期的數字。裝錯的變成 <b>16 個</b>，賣出去的只剩 <b>520 個</b>。</li><li><b>3 月 29 日（星期三）：</b>一位客人註明「不要蛋」。她打開便當，裡面有一顆蛋。</li></ul><p>你看了那天的錄影。每個人都很快，也很認真，<b>看不出哪裡做錯了</b>。</p><p>你想不通：<b>「我每天都在檢查，也裝了攝影機，為什麼裝錯的還是變多？」</b></p></div>
+<div class="card"><h2>接下來，你要怎麼做？</h2><p>你只能先選一個做法，做到 <b>4 月 24 日（星期一）</b>。</p>${todo('先憑你現在的想法選一個。最後一步會再選一次，看看你有沒有改變。')}${pick('m1','你選哪一個方案？',two(M,MO))}${m?fb(1,`你先選了<b>「${M[m][0]}」</b>。選得好不好，第 6 步會看到結果。現在先找出便當為什麼會裝錯。`):''}${go('下一步：什麼時候檢查才來得及')}</div>`}
+
+function p2(){return `<div class="story">${sc()}<p><b>3 月 30 日（星期四）</b>早上，你站在國華旁邊，和他一起裝便當。</p><p>國華拿起一張標籤給你看：<b>「不要蛋」三個字很小，還被切掉了一半。</b></p><p>原來 3 月 6 日以後，標籤上多了一行字，可是標籤紙的大小沒有變。</p><p>你每天打烊以後檢查，只知道「今天裝錯了 3 個」。那時候，便當早就送出去了。</p></div>
+<div class="card"><h2>檢查，要做哪四件事？</h2>${todo('每件事選一個。四個答案各用一次。')}${match(CQ,'c','這是哪一件事？',CO_,CN)}${hasL(CQ,'c')?`<p>監督和評估工作做得怎麼樣，再採取行動，讓成果維持或變得更好，叫做<b>控制</b>（controlling）。這四個步驟是<b>傳統控制模型</b>（the traditional control model；Bright 等人, 2019）。<span class="sub">控制不是管住人。做完第四步，還要回到第一步，下個星期再看一次。</span></p><p class="msg">你以前每天都做了「看」和「比」，可是沒有做最後一步：<b>找出原因，改掉它。</b></p>${BR}`:''}</div>
+<div class="card"><h2>3 月真的比較差嗎？算算看</h2><p>第三個步驟是「比一比」。可是 2 月賣 600 個，3 月只賣 520 個，<b>賣的數量不一樣，不能只比裝錯幾個。</b>要先算出比例。</p><div class="paper"><p><b>做錯的比例　E = w ÷ q × 100%</b></p><p><b>偏差　D = E − L</b></p><p class="sub" style="margin:0">E 是做錯的比例。w 是裝錯幾個便當。q 是一共賣出幾個便當。L 是可以接受的上限，這家店訂 <b>1%</b>。D 是超過上限多少；D 比 0 大，就是超過了。</p></div>
+${tb(['一星期','裝錯幾個（w）','賣出幾個（q）'],[['<b>2 月</b>','5','600'],['<b>3 月 27 日算的那個星期</b>','16','520']])}${todo('可以用計算機。算到小數第一位。')}<div class="nums">${cin('e1','2 月的 E 是多少 %？')}${cin('e2','3 月的 E 是多少 %？')}${cin('d','3 月的 D 是多少個百分點？')}</div><div id="calr" aria-live="polite">${calr()}</div><p class="sub">比較的步驟來自 Bright 等人（2019）。兩個公式和 1% 的上限，是為了練習寫的，不是餐飲業的標準。</p></div>
+<div class="card"><h2>什麼時候檢查？</h2>${todo('每件事選一個。三個答案各用一次。')}${match(TQ,'t','這是什麼時候檢查？',TO,TN)}${hasL(TQ,'t')?`<p>大部分的管理者，三種都會用（Bright 等人, 2019）。</p><p class="msg"><b>怎麼選？</b>先問：<b>「如果做錯了，到什麼時候還來得及改？」</b>在那個時候以前，至少要檢查一次。便當蓋上蓋子、送出去以後，就來不及了。<span class="sub">這個問句是教學設計。</span></p><details><summary>正在做的時候，還有一種檢查</summary><div><p>你站在新人旁邊，看到他飯裝太多，馬上提醒他，叫做<b>引導式控制</b>（steering controls）。它不用等做完一個步驟，看到問題就說。</p></div></details><details><summary>誰來檢查：店裡的人，還是外面的人？</summary><div>${tb(['種類','誰發現、誰改','在便當店'],[['<b>自我調節的控制</b>（cybernetic control）','做事的人自己發現，自己改','國華和俊豪互相核對標籤，裝錯了當場換'],['<b>非自我調節的控制</b>（noncybernetic control）','沒有參加這件工作的人來看','總公司的人每個月來店裡抽查一次']])}<p>用機器，不一定就是自我調節。攝影機會自己錄影，可是還要有人看、有人改。四個人自己會發現、自己會改，就算沒有機器，也是自我調節。</p><p>分類來自 Bright 等人（2019），便當店的例子是教學設計。</p></div></details>${cas('中聯油脂復工以後，怎麼檢查？','中聯油脂的大豆沙拉油，在 2026 年檢出苯駢芘超過標準，被勒令停工。台中市衛生局 12 月 18 日同意復工，可是不能馬上賣：要先試生產，確認油品合格；成品每一批都要抽驗；衛生局每個月去稽查；發現異常，要立刻停工。','試生產合格才能賣，像篩選式控制，通過了才能做下一步。成品抽驗，是做完以後的檢查。衛生局每個月稽查，是外面的人來檢查。','哪些檢查，公司自己做就可以？哪些一定要外面的人來做？','聯合報（2026 年 12 月 22 日），毒油案延燒半年 中聯油脂獲准復工！台中衛生局：不等於立即上市','https://udn.com/news/amp/story/7325/9956143')}`:''}</div>
+<div class="card"><h2>比完以後，要改什麼？</h2>${todo('每件事選一個。三個答案各用一次。')}${match(DQ,'d','接下來應該怎麼做？',DO_,DN)}${hasL(DQ,'d')?'<p>三種決定來自 Bright 等人（2019）。<span class="sub">沒有達到標準，不一定是店員的錯。也可能是標準訂錯了，或機器有問題。</span></p>':''}</div>
+<div class="card"><h2>裝錯的便當，你要怎麼處理？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價，可以多比較幾個。')}${stage('s2','你選哪一個方案？',S2,R2,'cdba')}</div>
+<div class="card"><p class="sub">店裡的事、數字和四個方案的結果，都是教學設計。</p>${go('下一步：攝影機有用嗎')}</div>`}
+
+function p3(){const a=S.a,g=a.hp&&a.hs;return `<div class="story">${sc()}<p><b>3 月 31 日（星期五）</b>，你問國華：「標籤看不清楚，你什麼時候知道的？」</p><p>國華小聲說：<b>「第一天就知道了。可是攝影機在算我花幾秒。我停下來問，就會變慢。」</b></p><p>攝影機錄了三個星期，每個人花幾秒都記得清清楚楚。<b>最重要的那件事，它沒有告訴你。</b></p></div>
+<div class="card"><h2>研究怎麼說：裝了監控，大家會做得更好嗎？</h2><p>用科技觀察、記錄和分析員工的工作表現，叫做<b>電子績效監控</b>（electronic performance monitoring）。攝影機、計時的軟體、記錄位置的手機，都算。</p><p>研究人員把以前的研究合在一起看，一共有 <b>94 組資料、23,461 人</b>。</p>${todo('先猜，再看結果。')}${pick('hp','有監控的人，工作表現怎麼樣？',HP)}${pick('hs','有監控的人，壓力怎麼樣？',HS)}
+${g?`<div aria-live="polite">${fb(a.hp==='n'&&a.hs==='u',a.hp==='n'&&a.hs==='u'?'<b>兩題都猜對了。</b>表現差不多，壓力變大。':`你猜的是表現「${HP[a.hp]}」，壓力「${HS[a.hs]}」。答案是<b>表現「差不多」，壓力「變大」</b>。`)}${tb(['和沒有監控的人比','結果','相關係數（95% 信賴區間）'],[['<b>工作表現</b>','沒有顯著的差別','−.01（−.05 到 .04）'],['<b>壓力</b>',cl(0,'比較大'),'.16（.13 到 .20）']])}<p>如果一定要監控，怎麼做，大家比較能接受？</p>${tb(['怎麼監控','大家對工作的態度','相關係數（95% 信賴區間）'],[['<b>說得愈清楚</b>',cl(1,'愈好'),'.25（.11 到 .39）'],['<b>員工愈能自己控制</b>，例如休息時可以關掉',cl(1,'愈好'),'.17（.08 到 .25）'],['<b>看得愈多、愈私人</b>',cl(0,'愈差'),'−.17（−.22 到 −.11）']])}<p>信賴區間沒有包含 0，就是有顯著的關係。</p>
+<p class="msg"><b>那又如何？</b>裝攝影機以前，先問：<b>「看到這些資料以後，我會改掉哪一件事？」</b>說不出來，就先不要裝。這家店要看的是標籤，不是每個人花幾秒。</p>
+<details><summary>想多了解這個研究</summary><div><ul><li>說得清楚，大家的態度比較好，可是沒有證據顯示表現會變好。</li><li>不管為了什麼目的監控，壓力都比較大。</li><li>每個研究的結果差很多，所以不能說每一家公司都會這樣。</li><li>94 組資料有實驗，也有問卷調查，問卷只能說「有關係」。</li><li>作者建議：不要期待裝了就會變好，只看和工作有關的事，說清楚資料怎麼用，讓員工有時間不被看到。</li></ul></div></details>
+<p class="sub">Ravid, D. M., White, J. C., Tomczak, D. L., Miles, A. F., &amp; Behrend, T. S. (2023). A meta-analysis of the effects of electronic performance monitoring on work outcomes. <i>Personnel Psychology, 76</i>(1), 5–40. ${DOI('10.1111/peps.12514')}</p></div>`:''}</div>
+<div class="card"><h2>這台攝影機，哪裡讓人不舒服？</h2><p>同樣是攝影機，有的讓人安心，有的讓人緊張。要看四件事。</p>${todo('每件事選一個。四個答案各用一次。')}${match(FQ,'f','問題出在哪裡？',FO,FN)}${hasL(FQ,'f')?'<p>四個特徵來自 Ravid 等人（2023）。例子是教學設計。</p>':''}</div>
+<div class="card"><h2>記下來的資料，真的有用嗎？</h2><p>要靠資料發現問題，資料要符合四個條件。下面四件事，都<b>少了一個</b>。</p>${todo('每件事選一個。四個答案各用一次。')}${match(OQ,'o','這份資料，少了哪一個條件？',OO,0)}${hasL(OQ,'o')?`<p>四個條件是正確（accurate）、客觀（objective）、及時（timely）、交給需要的人（Bright 等人, 2019）。<span class="sub">攝影機錄得很正確，也很客觀。可是太慢才說，也沒有告訴該知道的人。</span></p><p class="msg">看到一份紀錄，先問：<b>「誰看了這個，今天就可以改？」</b>把紀錄交給他。<span class="sub">這個問句是教學設計。</span></p>${BR}`:''}</div>
+<div class="card"><h2>這台攝影機，你要怎麼改？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價。')}${stage('s3','你選哪一個方案？',S3,R3,'adcb')}<details><summary>主管決定一切，還是大家一起檢查？</summary><div>${tb(['看什麼','控制導向（control-oriented）','參與導向（involvement-oriented）'],[['<b>誰訂標準、誰檢查</b>','主管','店員也一起訂，自己也檢查'],['<b>店員做什麼</b>','照規定做，接受檢查','一起想，一起改'],['<b>主管做什麼</b>','下命令、檢查','像教練，幫忙找人、找工具'],['<b>沒有達到標準時</b>','容易先找是誰的錯','先看哪裡卡住了'],['<b>標籤這件事</b>','你規定：裝錯要寫報告','四個人一起看標籤，你去找廠商改']])}<p>前四列整理自 Bright 等人（2019），最後一列是教學設計。Bright 等人<b>沒有說哪一種永遠比較好</b>。</p></div></details>${cas('掛在身上的電子工牌，會錄音','2026 年 12 月的報導說，中國有些汽車銷售店、美容院和藥店，請員工戴上電子工牌。很多工牌會錄下員工和客人說的話。汽車銷售店用 AI 分析錄音，計算員工說了多少標準用語，排名落後的人會被督促。有一位辦公室員工的工牌可以定位，離開指定的地方就會發出聲音，他覺得像被監視。','錄下談話、記錄位置，侵入性比較高。把排名用來督促人，和你裝攝影機的目的也不同。','報導沒有說，用了工牌以後業績有沒有變好。如果你是店長，要先知道什麼，才決定要不要用？','世界新聞網（2026 年 12 月 23 日），當電子工牌變成監視器','https://www.worldjournal.com/wj/story/121345/9953111')}</div>
+<div class="card"><p class="sub">店裡的事和四個方案的結果，都是教學設計。</p>${go('下一步：不出錯就夠了嗎')}</div>`}
+
+function p4(){const a=S.a,g=a.hu&&a.hk;return `<div class="story">${sc()}<p><b>4 月 10 日（星期一）</b>，你算了上星期的數字。裝錯的便當降到 <b>5 個</b>，和 2 月一樣好。</p><p>可是一星期只賣出 <b>530 個</b>，沒有回到 600 個。</p><p>一位老客人說：<b>「你們的菜單，三年都沒有變過。」</b>對面新開的店，每個月都有新的便當。</p></div>
+<div class="card"><h2>「新」，只有新產品嗎？</h2><p>在產品或做事的方法裡，加進新的東西，叫做<b>創新</b>（innovation；Bright 等人, 2019）。</p>${todo('每件事選一個。兩個答案都會用到。')}${match(IQ,'i','這是哪一種「新」？',IO,IN)}${hasL(IQ,'i')?'<p>你改標籤的那一天，其實已經在創新了。<span class="sub">分成「產品」和「流程」，是為了方便練習。</span></p>':''}</div>
+<div class="card"><h2>新的東西，從哪裡來？</h2>${todo('每件事選一個。三個答案各用一次。')}${match(WQ,'w','這是哪一種方法？',WO,WN)}${hasL(WQ,'w')?`${tb(['方法','好處','代價'],[['<b>向外取得</b>','比較快，常常花費比較少','兩邊做事的習慣不同，也有人不喜歡外來的做法'],['<b>內部研發</b>','東西是自己的','比較慢，可能很貴，重要的人也可能離開'],['<b>開創新事業</b>','有彈性，改變很快','風險最高，資源很少']])}<p>整理自 Bright 等人（2019）。已經落後別人很多、來不及自己做的時候，比較適合向外取得。</p><details><summary>平常要做哪五件事，才會一直有新點子？</summary><div>${tb(['要做什麼','在便當店'],[['廣泛留意外面的變化','每個月去吃一次別家的便當'],['替現有的產品找新的變化','排骨也可以切小塊，做成沙拉'],['建立願意接受新想法的文化','新人的點子，也先試試看'],['把知識傳到整個公司','試做失敗了，也寫下來告訴大家'],['有勇氣改變','賣得不好的老菜色，要捨得拿掉']])}<p>五件事來自 Bright 等人（2019），右邊的例子是教學設計。</p></div></details>${cas('高通為什麼買下一家台灣的新公司？','高通在 2026 年 12 月 7 日宣布，收購台灣的見臻科技。見臻做的是眼動追蹤，就是讓機器知道眼睛在看哪裡。高通想把它用在智慧眼鏡，也想要見臻的人才和經驗。兩家公司早就認識：2020 年，見臻參加高通的創新競賽，是入圍的十個團隊之一。報導沒有提到收購的金額。','這是「向外取得」。高通不是從頭自己做，是買下已經會做的公司。','什麼時候買下一家公司比較好，什麼時候合作就好？','台視財經（2026 年 12 月 7 日），高通收購見臻科技，強化眼動追蹤與XR布局','https://ttv.com.tw/finance/view/12202607102048BF746B4BB244D68D55A45C11082CE92DDD/588')}${BR}`:''}</div>
+<div class="card"><h2>研究怎麼說：一直被看著，還敢試新的做法嗎？</h2><p>中國有一家很大的手機工廠，主管從遠遠的地方，就看得到每一個人。研究人員請幾位大學生去當作業員，和大家一起工作。他們發現：<b>作業員有很多更快的方法，可是主管一走過來，就改回規定的做法。</b>每條生產線都有意見箱，裡面一直是空的。</p><p>後來，研究人員抽出 <b>4 組</b>作業員，在他們的生產線四周掛上布簾，另外 <b>28 組</b>不變。主管還是看得到每小時做出幾個，只是看不到每個人怎麼做。</p>${todo('先猜，再看結果。')}${pick('hu','掛上布簾以後，每小時做好的數量怎麼樣？',HU)}${pick('hk','五個月以後呢？',HK)}
+${g?`<div aria-live="polite">${fb(a.hu==='u',`${a.hu==='u'?'<b>第一題你猜對了。</b>':`第一題，你猜的是「${HU[a.hu]}」。`}答案是<b>「變多」</b>。`)}${fb(a.hk==='h',`${a.hk==='h'?'<b>第二題你猜對了。</b>':`第二題，你猜的是「${HK[a.hk]}」。`}答案是<b>「一直比別人多」</b>。`)}${tb(['每小時做好幾個（不算壞掉的）','掛布簾以前','掛布簾以後'],[['<b>掛布簾的 4 組</b>','216 個',cl(1,'240 個')],['<b>沒有布簾的 28 組</b>','219 個','218 個']])}<p>考慮兩邊原來的差別以後，掛布簾的每小時多做大約 21 個（p &lt; .05；準則是 p &lt; .10，達到顯著）。</p><p>作業員說，有三個原因：可以馬上解決小問題、可以先試新的做法再告訴主管、不用花時間躲主管。</p>
+<p class="msg"><b>那又如何？</b>不是什麼都不看。<b>看結果，不用看每一個動作。</b>想要有新點子，先問：<b>「大家有沒有一個地方，可以先試，做不好也不會被罵？」</b></p>
+<details><summary>想多了解這個研究</summary><div><ul><li>這個現象叫做<b>透明的矛盾</b>（the transparency paradox）：看得愈多，大家可能藏得愈多，你反而愈不了解。</li><li>只研究一家工廠，只有 4 組掛布簾。別的地方不一定一樣。</li><li>布簾圍的是一整組人，組裡的人還是看得到彼此，不是一個人躲起來做。</li><li>它看的是「做得多快」，沒有研究新產品，也沒有研究便當店。用在這裡是推論。</li></ul></div></details>
+<p class="sub">Bernstein, E. S. (2012). The transparency paradox: A role for privacy in organizational learning and operational control. <i>Administrative Science Quarterly, 57</i>(2), 181–216. ${DOI('10.1177/0001839212453028')}</p></div>`:''}</div>
+<div class="card"><h2>菜單，你要怎麼改？</h2><p>美琴說：「我一直想做味噌烤鯖魚，可是怕做不好。」</p>${todo('選一個方案，馬上看到結果。四個方案都有代價。')}${stage('s4','你選哪一個方案？',S4,R4,'bcda')}</div>
+<div class="card"><p class="sub">店裡的事、數字和四個方案的結果，都是教學設計。</p>${go('下一步：請 AI 想新菜')}</div>`}
+
+function p5(){const a=S.a,g=a.hc&&a.hd;return `<div class="story">${sc()}<p><b>4 月 12 日（星期三）</b>，你請四位店員各想一道下個月的新菜。</p><p>第二天，子晴、國華和俊豪都交了同一道菜：<b>檸檬雞腿</b>。三個人都說：「我問 AI 的。」</p></div>
+<div class="card"><h2>研究怎麼說：用 AI 想點子，會不會都一樣？</h2><p>研究人員請大家想一個玩具，送給 7 歲的小孩。材料只有紙袋、磚塊和電風扇。有些人自己想，有些人<b>和 ChatGPT 一起想</b>。</p><p>自己想的人，<b>100%</b> 的點子都和別人不一樣。</p>${todo('先猜，再看結果。')}${pick('hc','一個一個看，用 ChatGPT 想的點子，創意分數怎麼樣？',HC)}${pick('hd','全部放在一起看，用 ChatGPT 的人，有多少點子和別人不一樣？',HD)}
+${g?`<div aria-live="polite">${fb(a.hc==='u',`${a.hc==='u'?'<b>第一題你猜對了。</b>':`第一題，你猜的是「${HC[a.hc]}」。`}答案是<b>「比較高」</b>。`)}${fb(a.hd==='c',`${a.hd==='c'?'<b>第二題你猜對了。</b>':`第二題，你猜的是「${HD[a.hd]}」。`}答案是<b>「大約 40%」</b>。`)}${tb(['想什麼','沒有用 ChatGPT','和 ChatGPT 一起想','p 值'],[['<b>7 歲小孩的玩具</b>','100%',cl(0,'41%'),'p &lt; .001'],['<b>舊網球拍和水管的新用法</b>','92%',cl(0,'70%'),'p &lt; .001']])}<p>數字是「和別人不一樣的點子」占多少。另外，<b>完全由 ChatGPT 自己想</b>的玩具，只有 6% 不一樣，有 9 個連名字都相同。</p>
+<p class="msg"><b>那又如何？</b>先問：<b>「我只要一個好點子，還是要很多不一樣的點子？」</b>只要一個，可以直接問 AI。要比別人特別，先自己想，再問 AI。</p>
+<details><summary>想多了解這個研究</summary><div><ul><li>這是重新分析別人的五個實驗。五個實驗裡，用 ChatGPT 的點子都比較不多樣，作者說其中四個達到顯著。</li><li>沒有達到的是「送給少女的禮物」：兩種比較是 99% 到 100%，和 93% 到 94%（p = .096 和 p = .132）。作者認為，可能是因為大家的點子本來就很不一樣。用 p &lt; .10 來看，前一個達到顯著，後一個沒有。</li><li>「一樣」是用電腦算兩個點子的意思有多接近，超過 .80 就算一樣。</li><li>每個人只交一個點子，也沒有研究「先自己想，再問 AI」會不會比較好。這個建議是推論。</li><li>它研究的是想玩具，不是想新菜。用在便當店是推論。</li></ul></div></details>
+<p class="sub">Meincke, L., Nave, G., &amp; Terwiesch, C. (2024). <i>ChatGPT decreases idea diversity in brainstorming</i>. PsyArXiv. ${DOI('10.31234/osf.io/yqb29')}<br>這是預印本，2025 年刊登在 <i>Nature Human Behaviour</i>。這裡的數字來自預印本。</p></div>`:''}</div>
+<div class="card"><h2>AI 知道什麼，不知道什麼？</h2>${todo('每件事選一個。兩個答案都會用到。')}${match(KQ,'k','這是哪一種知識？',KO,KN)}${hasL(KQ,'k')?'<p>兩種知識的分法來自 Bright 等人（2019）。有些經驗可以慢慢寫下來，有些寫不下來。<span class="sub">AI 比較會用寫下來的東西，寫不下來的，要靠店裡的人。</span></p>':''}</div>
+<div class="card"><h2>三個點子，到底有多像？</h2><p>三個人都交檸檬雞腿，一看就知道很像。如果點子很多，可以用算的。</p><details><summary>點開看：怎麼算出點子有多像</summary><div><div class="paper"><p><b>兩個點子有多像　S = c ÷ √(a × b) × 100</b></p><p><b>整組點子有多像　M = 每一對的 S 加起來 ÷ k</b></p><p class="sub" style="margin:0">a 是第一個點子有幾個特徵，b 是第二個點子有幾個特徵，c 是一樣的特徵有幾個。k 是一共有幾對。S 和 M 都是 0 到 100，愈大愈像。</p></div>
+<p>每個點子寫 4 個特徵：</p>${tb(['','子晴','國華','俊豪'],[['<b>第一次：先問 AI</b>','檸檬、雞腿、烤、少油','檸檬、雞腿、炸、少油','檸檬、雞腿、烤、起司'],['<b>第二次：先自己想</b>','南瓜、雞肉、烤、少油','番茄、牛肉、燉、少油','香菇、糯米、蒸、少油']])}<p>每個點子都是 4 個特徵，所以 √(4 × 4) = 4。三個人可以配成 3 對，k = 3。</p>${tb(['哪兩個人','第一次','第二次'],[['<b>子晴和國華</b>','一樣的有 3 個：3 ÷ 4 × 100 = 75','一樣的有 1 個：1 ÷ 4 × 100 = 25'],['<b>子晴和俊豪</b>','一樣的有 3 個：3 ÷ 4 × 100 = 75','一樣的有 1 個：1 ÷ 4 × 100 = 25'],['<b>國華和俊豪</b>','一樣的有 2 個：2 ÷ 4 × 100 = 50','一樣的有 1 個：1 ÷ 4 × 100 = 25'],['<b>整組（M）</b>',cl(0,'(75 + 75 + 50) ÷ 3 = 66.7'),cl(1,'(25 + 25 + 25) ÷ 3 = 25.0')]])}<p class="msg"><b>那又如何？</b>數字很高，就請大家換一個方向再想。可是數字低，<b>不代表點子比較好</b>，還是要看客人喜不喜歡、做不做得出來。</p><ul><li>特徵要怎麼寫，是人決定的。要先說好寫法，才能比。</li><li>這三個人的點子是假設的，不能用來證明 AI 會讓點子變像。</li><li>Meincke 等人也是算相似程度，不過是用電腦把整句話變成數字。寫特徵來算，是為了方便練習。</li></ul></div></details></div>
+<div class="card"><h2>怎麼和 AI 一起想？</h2><p>有四個做法。下面四件事，都<b>少了一個</b>。</p>${todo('每件事選一個。四個答案各用一次。')}${match(LQ,'l','這件事，少了哪一個做法？',LO,0)}${hasL(LQ,'l')?'<p>四個做法是教學設計，不是研究測試過的步驟。</p>':''}</div>
+<div class="card"><h2>下個月的新菜，你要怎麼想？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價。')}${stage('s5','你選哪一個方案？',S5,R5,'cabd')}${cas('AI 想出來的酸黃瓜檸檬塔','日本的便利商店 LAWSON 請 AI 想新商品。公司給 AI 三個方向：食材的搭配以前沒有出現過、第一眼就讓人想問「這是什麼」、吃起來真的好吃。最後做出三種商品，其中一種是酸黃瓜口味的檸檬塔。AI 只負責想。開發人員要自己試做，調整酸味和甜味，確認品質，也確認能不能大量生產。','公司先給 AI 清楚的方向，再由有經驗的人挑選、試做。這就是隱性知識用得上的地方。','報導刊出時，商品還沒有開始賣，不知道賣得好不好。如果你是店長，要看什麼，才決定下一次還要不要請 AI 想？','工商時報（2026 年 9 月 23 日），AI想出「酸黃瓜檸檬塔」日本超商真的賣！3款獵奇新品曝光','https://www.ctee.com.tw/news/20260923700962-431401')}</div>
+<div class="card"><p class="sub">店裡的事和四個方案的結果，都是教學設計。</p>${go('最後一步：再選一次')}</div>`}
+// ===== 第 6 步：帶入前面幾章的工作，寫自己的「哪一天檢查什麼、沒達到怎麼辦」 =====
+// pt 題目；j 工作（n、w）；c.job、who、std、by、day、see、chk、ask、fix、f（合成的一段話）。from 是 ex 就是範例；範例的題目放在 xp。
+const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)&&k!==KEY).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;const l=n>=10?x.j:n===1?x.pj:[];return {pt,js:(Array.isArray(l)?l:[]).filter(j=>V(j?.n)).map(j=>({n:V(j.n),w:n>=10?V(j.w):''}))}}catch(e){}}};
+const pull=()=>{if(S.end||S.from||V(S.pt))return;const o=[14,13,12,11,10,9,8,7,6,5,4,3,2,1].map(old).filter(Boolean);if(!o.length)return;S.pt=o[0].pt;S.j=(o.find(x=>x.pt===S.pt&&x.js.length)?.js||[]).slice(0,6);S.from=S.j.length?'all':'some'};
+const HJ=['借場地','做海報','準備器材','收錢和記帳','活動結束以後打掃'];
+const jobs=()=>S.j.length?S.j:HJ.map(n=>({n,w:''}));
+const FROM={all:'你想做的事和工作，已經從前面幾章帶過來。其他用選的，再寫幾句話。',some:'你想做的事，已經從前面幾章帶過來。下面的工作是常見的例子，選最接近的一個。',ex:'<b>這是範例，不是你自己的執行表。</b>','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。寫下活動名稱，其他用選的，再寫幾句話。'};
+const T=()=>S.from==='ex'?S.xp:V(S.pt);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())},pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null},dt=s=>{const d=pd(s);return d?`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（星期${'日一二三四五六'[d.getDay()]}）`:''};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+// 誰來檢查
+const CK={a:['做這件工作的人自己檢查','最快，隨時都可以改。可是自己的錯，自己常常看不到。這是<b>自我調節的控制</b>。'],b:['另一個一起做的人','他會看到你沒有看到的。先說好要看哪裡。這也是<b>自我調節的控制</b>，你們自己發現，自己改。'],c:['沒有參加這件工作的人，例如老師','他看得最客觀。要提早約好時間。這是<b>非自我調節的控制</b>。']};
+const AK={a:'「哪裡卡住了？」',b:'「是誰拖到的？」',c:'「沒關係，再等等看。」'},AF={a:'先知道原因，才知道要改什麼。',b:'大家會急著說不是自己，你還是不知道原因。請換一句。',c:'沒有人被罵，可是問題還是在。請換一句。'};
+const gapd=()=>{const a=pd(S.i.d),b=pd(S.i.by);return a&&b?Math.round((b-a)/864e5):null};
+const gapm=()=>{const n=gapd();return n===null?'':n<1?fb(0,'檢查的那一天，要比最後期限早，才來得及改。'):n<3?fb(0,`檢查以後，只剩 <b>${n} 天</b>可以改。想一想，如果要重做，來得及嗎？`):fb(1,`檢查以後，還有 <b>${n} 天</b>可以改。`)};
+const comp=()=>{const a=S.a,i=S.i,j=jobs()[a.jk],ok=j&&V(i.std)&&dt(i.by)&&dt(i.d)&&gapd()>=1&&V(i.see)&&a.chk&&a.ask==='a'&&V(i.fix);S.c={job:j?.n||'',who:j?.w||'',std:V(i.std),by:dt(i.by),day:dt(i.d),see:V(i.see),chk:CK[a.chk]?.[0]||'',ask:a.ask==='a'?AK.a:'',fix:V(i.fix),f:ok?`「${j.n}」在${dt(i.by)}以前，要做到：${V(i.std)}。${dt(i.d)}先檢查：${V(i.see)}。沒有達到，先問${AK.a}，再${V(i.fix)}。`:''}};
+const gap='<span class="sub">還沒有寫</span>';
+const rows=()=>{const c=S.c;return [['要檢查的工作',c.job+(c.who?`（${c.who}負責）`:'')],['要做到什麼',c.std],['最後期限',c.by],['哪一天檢查',c.day],['那一天要看到什麼',c.see],['誰來檢查',c.chk],['沒有達到，先問',c.ask],['接下來怎麼做',c.fix]]};
+const sheet=()=>`<div class="paper"><p style="font-size:19px"><b>執行表：${esc(T())||'（還沒有名稱）'}</b></p><p>哪一天檢查什麼、沒有達到怎麼辦</p>${S.from==='ex'?'<p class="poor">這是範例練習，不是你自己的執行表。</p>':''}<div class="scroll" style="margin:0"><table>${rows().map(r=>`<tr><th style="width:9em">${r[0]}</th><td>${esc(r[1])||gap}</td></tr>`).join('')}</table></div></div>`;
+const plan=()=>[...(S.from==='ex'?['（這是範例練習，不是自己的執行表）']:[]),`執行表：${T()}`,'哪一天檢查什麼、沒有達到怎麼辦',...rows().map(r=>`${r[0]}：${r[1]||''}`)].join('\n');
+const QS=[[CQ,'c',CO_],[TQ,'t',TO],[DQ,'d',DO_],[FQ,'f',FO],[OQ,'o',OO],[IQ,'i',IO],[WQ,'w',WO],[KQ,'k',KO],[LQ,'l',LO]];
+const SCORE=()=>{const L=QS.flatMap(([Q,p])=>Q.map((t,i)=>[p+i,t[1]]));return [L.filter(([k,v])=>S.one[k]===v).length,L.length]};
+const sec=(i,q,h)=>`<div class="chk"><h3 style="margin-top:0">${i}. ${q}</h3>${h}</div>`;
+const tx=(k,l,p)=>`<label for="i_${k}" style="display:block;margin-bottom:10px"><b>${l}</b><input type="text" id="i_${k}" style="width:100%;margin-top:4px" value="${esc(S.i[k])}" placeholder="例如：${p}"></label>`;
+const dd=(k,l)=>`<div class="nums"><label for="i_${k}"><b>${l}</b><input type="date" id="i_${k}" min="${iso(today())}" value="${esc(S.i[k])}"></label></div>`;
+const form=()=>{const a=S.a,j=jobs()[a.jk];return `<div class="card"><h2>換你：哪一天檢查什麼？</h2><p>便當送出去以後，才發現裝錯，就來不及了。你要辦的活動也一樣。<b>現在先選好一天，還來得及改的時候就檢查。</b></p><p class="msg">${FROM[S.from]}</p>${S.from==='ex'?`<p><b>想做的事：</b>${esc(S.xp)}</p><p><button data-do="own">換成自己想做的事</button></p>`:`<label for="pt"><b>你想做什麼事？</b></label><input type="text" id="pt" style="width:100%;margin:4px 0 12px" value="${esc(S.pt)}" placeholder="例如：熱舞社成果展">${S.from?'':'<p><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}`}
+${sec(1,'哪一件工作，如果最後一天才發現沒做好，會最麻煩？',pick('jk','選一件工作',Object.fromEntries(jobs().map((j,i)=>[i,esc(j.n)+(j.w?`<br><span class="sub">${esc(j.w)}負責</span>`:'')]))))}
+${j?sec(2,`「${esc(j.n)}」，做到怎樣才算好？`,`<p>不要寫「做得很漂亮」，要寫出數量或地點，別人一看就知道有沒有做到。</p>${tx('std','要做到……','印好 30 張海報，貼在 5 個地方')}${dd('by','最後期限是哪一天？')}`)+sec(3,'哪一天先檢查？',`<p>選一個還來得及改的日子。</p>${dd('d','選一天')}<div id="gapm">${gapm()}</div>`)+sec(4,'那一天，要看到什麼？',`<p>那一天還沒有全部做完。寫出應該先做好的部分。</p>${tx('see','要看到……','海報已經畫好，時間和地點都沒有寫錯')}`)+sec(5,'誰來檢查？',pick('chk','選一個人，三個都可以',Object.fromEntries(Object.entries(CK).map(([k,v])=>[k,v[0]])))+(a.chk?fb(1,CK[a.chk][1]):''))+sec(6,'沒有達到時，你的第一句話是什麼？',pick('ask','選一句話',AK)+(a.ask?fb(a.ask==='a',AF[a.ask]):''))+sec(7,'知道原因以後，接下來怎麼做？',`<p>現在先想好一個辦法，到時候就不會慌。</p>${tx('fix','就……','請小美一起畫，改成只印 15 張')}`):''}
+<div class="chk"><h3 style="margin-top:0">你的執行表</h3><div id="sent">${sheet()}</div></div>
+${err}<button class="main" data-do="fin">完成我的執行表</button><p class="sub" style="margin:10px 0 0">題目依照控制的四個步驟排列（Bright 等人, 2019）。問句和範例是教學設計。</p></div>`};
+
+function p6(){pull();comp();const a=S.a,m=a.m2,s=SCORE();return `<div class="story">${sc()}<p>現在，<b>回到 3 月 29 日（星期三）</b>，客人在便當裡看到蛋的那一天。如果可以再選一次，你會怎麼做？</p></div>
+<div class="card"><h2>再選一次</h2><p>第 1 步，你選的是<b>「${M[a.m1]?.[0]||''}」</b>。</p>${pick('m2','這一次，你要怎麼做？',two(M,MO))}${m?`<div aria-live="polite"><h3>4 月 24 日（星期一）的結果</h3><p class="sub">2 月，一星期裝錯 5 個，賣出 600 個。3 月 27 日，裝錯 16 個，賣出 520 個。</p>${res(MR,M[m][2])}<p class="msg${M[m][4]?'':' bad'}">${M[m][3]}</p><p>${a.m1===m?'你兩次選一樣的方案。':`你從「${M[a.m1]?.[0]}」改成「${M[m][0]}」。`}想一想：前面哪一件事，最影響你這次的決定？</p></div>
+<details><summary>比較四個方案</summary><div>${tb(['方案',...MR],[...MO].map(k=>M[k]).map(x=>[`<b>${x[0]}</b>`,...x[2]]))}<p>攝影機和店長檢查，不是沒有用。這次的問題是：大家早就知道哪裡錯了，卻沒有機會說，也沒有在來得及的時候改。</p><p class="sub">結果是教學設計。</p></div></details>
+<p>這一章有 ${s[1]} 題配對題，你第一次就選對 <b>${s[0]}</b> 題。</p>`:''}</div>
+${m?`<div class="story"><p><b>這一章只要記住一句話：檢查是為了早一點發現問題、一起改，不是為了抓人。</b></p></div>
+${S.end?`<div class="card"><h2>你的執行表</h2>${sheet()}<p><button class="main" data-do="cpplan">複製執行表</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p><b>要注意：</b>把檢查的那一天，現在就寫進手機的行事曆，也告訴一起做的人。</p><p style="margin:0">這是最後一章。你的企劃書和執行表，到這裡都寫過一次了。接下來，就去做吧。</p></div><div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:form()}`:''}`}
+function md(){const a=S.a,q=(...n)=>n.flatMap(i=>{const [Q,p,O]=QS[i];return Q.map((t,i)=>`- ${t[0].replace(/<[^>]+>/g,'')} → ${O[t[1]]}（${S.one[p+i]===t[1]?'第一次就選對':'第一次選的是別的答案'}）`)});return ['# 第15章 控制、科技與創新',`完成時間：${S.t.end||''}`,'','## 兩次選擇',`- 第一次：${M[a.m1]?.[0]||''}`,`- 第二次：${M[a.m2]?.[0]||''}`,'','## 什麼時候檢查才來得及',`- ${S2[a.s2]?.[0]||''}`,...q(0,1,2),`- 做錯的比例：2 月 ${S.n.e1||''}%，3 月 ${S.n.e2||''}%，超過上限 ${S.n.d||''} 個百分點`,'','## 攝影機有用嗎',`- ${S3[a.s3]?.[0]||''}`,...q(3,4),'','## 不出錯就夠了嗎',`- ${S4[a.s4]?.[0]||''}`,...q(5,6),'','## 請 AI 想新菜',`- ${S5[a.s5]?.[0]||''}`,...q(7,8),'','## 自己的執行表',plan()].join('\n')}
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>好日子便當店、人物、日期、數字和結果，都是假設的。</li><li>Ravid 等人（2023）和 Bernstein（2012）的數字，和期刊全文核對過。Meincke 等人的數字，和預印本核對過，還沒有和期刊版核對。</li><li>「先自己想，再問 AI」研究沒有測試過，是推論。</li><li>每一題都可以一直換答案，計分只看第一次選的。</li><li>第 6 步自動帶入第 14 章的工作；沒有第 14 章，就用更前面的章。範例練習不會帶進來。</li><li>做錯的比例、控制需要的資訊要做完，才能到下一步。自我調節和外部監督、控制導向和參與導向、點子的相似程度、四則真實案例，點開才看。</li><li>四則案例都和新聞報導核對過。</li></ul></div></details>`;
+function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
+$('app').innerHTML=[p1,p2,p3,p4,p5,p6][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p><textarea id="note" rows="3" placeholder="例如：故事太長、這個說法看不懂">${esc(notes[S.step])}</textarea><div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
+const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
+const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const ALLQ=p=>QS.find(x=>x[1]===p)[0].map((_,i)=>p+i);
+const NEED=[[],['m1'],[...ALLQ('c'),...ALLQ('t'),...ALLQ('d'),'s2'],['hp','hs',...ALLQ('f'),...ALLQ('o'),'s3'],[...ALLQ('i'),...ALLQ('w'),'hu','hk','s4'],['hc','hd',...ALLQ('k'),...ALLQ('l'),'s5']];
+const miss=ks=>{const k=ks.find(x=>!S.a[x]);if(!k)return 0;const l=document.querySelector(`input[name="${k}"]`)?.closest('fieldset');say(`還有題目沒有選：${l?.querySelector('legend').textContent.replace('（選一個）','')||''}`);l?.scrollIntoView({block:'center'});l?.querySelector('input').focus({preventScroll:true});return 1};
+const bad=(id,t)=>{say(t);const e=$(id);e?.scrollIntoView({block:'center'});e?.focus({preventScroll:true});return 1};
+const DO={
+next(){if(S.step===2){if(miss(ALLQ('c')))return;const k=['e1','e2','d'].find(k=>!calOk(k));if(k)return bad('n_'+k,'「3 月真的比較差嗎」還沒有算對，請看欄位下面的提示。')}if(miss(NEED[S.step]))return;S.step++;S.max=Math.max(S.max,S.step);draw(true)},
+fin(){const a=S.a;if(!T())return bad('pt','請寫下你想做什麼事。');if(miss(['jk']))return;
+if(!V(S.i.std))return bad('i_std','第 2 題，請寫下要做到什麼。');if(!dt(S.i.by))return bad('i_by','第 2 題，請選最後期限。');
+if(!dt(S.i.d))return bad('i_d','第 3 題，請選哪一天檢查。');if(pd(S.i.d)<today())return bad('i_d','第 3 題，這一天已經過了，請選今天或以後的日期。');if(gapd()<1)return bad('i_d','第 3 題，檢查的那一天，要比最後期限早。');
+if(!V(S.i.see))return bad('i_see','第 4 題，請寫下那一天要看到什麼。');if(miss(['chk','ask']))return;if(a.ask!=='a')return bad('ask_a','第 6 題，請換成可以知道原因的話。');if(!V(S.i.fix))return bad('i_fix','第 7 題，請寫下沒有達到時要怎麼做。');
+comp();S.end=true;S.t.end=now();draw();[...document.querySelectorAll('h2')].find(x=>x.textContent==='你的執行表')?.scrollIntoView()},
+ex(){DO.clr();S.pt='';S.xp='熱舞社成果展';S.from='ex';S.j=[{n:'借場地',w:'小美'},{n:'做海報',w:'大明'},{n:'活動結束以後打掃',w:'阿凱'}];const p=n=>{const d=today();d.setDate(d.getDate()+n);return iso(d)};S.i={std:'印好 30 張海報，貼在 5 個地方',by:p(14),d:p(7),see:'海報已經畫好，時間和地點都沒有寫錯',fix:'請小美一起畫，改成只印 15 張'};Object.assign(S.a,{jk:'1',chk:'b',ask:'a'});draw()},
+clr(){['jk','chk','ask'].forEach(k=>delete S.a[k]);S.i={};S.j=[];S.end=false},
+own(){DO.clr();S.pt=S.xp=S.from='';draw()},
+edit(){S.end=false;draw()},cpplan(){clip(plan(),'cpp')},cpmd(){clip(md(),'cpm')},
+copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+$('app').addEventListener('input',e=>{const t=e.target;if(t.id==='note')notes[S.step]=t.value;else if(t.id.startsWith('n_')){const k=t.id.slice(2);S.n[k]=t.value;$('m_'+k).innerHTML=calm(k);$('calr').innerHTML=calr()}else if(t.id==='pt'||t.id.startsWith('i_')){if(t.id==='pt')S.pt=t.value;else S.i[t.id.slice(2)]=t.value;comp();$('sent').innerHTML=sheet();if($('gapm'))$('gapm').innerHTML=gapm()}else if(t.type==='radio'){const y=t.getBoundingClientRect().top;S.a[t.name]=t.value;S.one[t.name]??=t.value;draw();const n=$(t.id);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}save()});
+$('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
+$('reset').onclick=()=>{S=blank();draw(true)};
+$('go').onclick=()=>{const k=+$('jump').value;S=blank();const A={m1:'a',s2:'d',s3:'d',s4:'d',s5:'d',hp:'n',hs:'u',hu:'u',hk:'h',hc:'u',hd:'c'};QS.forEach(([Q,p])=>Q.forEach((t,i)=>A[p+i]=t[1]));
+NEED.slice(1,Math.min(k,6)).flat().forEach(x=>S.a[x]=S.one[x]=A[x]);if(k>2)S.n={e1:'0.8',e2:'3.1',d:'2.1'};if(k>6){S.a.m2='d';DO.ex();comp();S.end=true;S.t.end=now()}S.step=S.max=Math.min(k,6);draw(true)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
+const start=d=>{try{d=d?.S?.v===1?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
