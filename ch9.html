@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第9章 策略預覽</title>
-<meta name="claude:search" content="管理學工具箱第9章「策略」的操作預覽。學生先當趕著上課的庭瑋，在三家很像的早餐店選一家；再當店長，用 VRIO 的四個問題檢查店裡的五件事、選一個競爭的做法、看資源與績效和 AI 點子的研究、判斷三件事是不是長處，最後替自己的企劃書寫「和別人的做法有什麼不同」。淺色卡片版面，分五個步驟，也可以看範例答案。">
+<meta name="claude:search" content="管理學工具箱第9章「策略」的操作預覽。學生當早餐店店長，先選一個方案，再處理四件事：壓力從哪裡來、哪些事別人學不走、要比便宜還是比特別、AI 寫的 SWOT 要不要照做，最後再選一次，並用選的寫出自己的企劃書和別人有什麼不同。幾乎都是選擇題，按了馬上看到結果。淺色卡片版面，分六個步驟。">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -54,171 +54,221 @@ details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{c
 .nw{white-space:nowrap}
 .role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
 .scroll td .sub{line-height:1.5;display:inline-block}
-</style>
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}figure{margin:0}.pics svg{border-radius:10px;width:100%;display:block}figcaption{font-size:16px;margin-top:4px}
+.split{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;margin-bottom:8px}.grid{width:100%;max-width:320px}
+.opt .sub{display:inline-block;line-height:1.5}.opt:has(input:checked) .sub{color:inherit}.opts{align-items:stretch}.opt{height:calc(100% - 12px)}.ai .msg,.card .msg{font-size:17px}
+@media(max-width:600px){.split{grid-template-columns:1fr}.pics{gap:8px}figcaption{font-size:14px}}
+.org{width:100%;max-width:420px}.split .scroll{margin:0}@media(min-width:800px){.split:has(.org){grid-template-columns:400px 1fr}}
+.nums{display:flex;flex-wrap:wrap;gap:0 24px}.nums label{display:block;margin-bottom:12px}.nums input{display:block;margin-top:4px;width:220px}input[type=number],input[type=date]{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px}.tri{border-top:1px dashed var(--line);padding-top:10px}.tri label{flex:1 1 200px}.tri input{width:100%}</style>
 </head>
 <body>
-<div class="tool"><div class="bar">
-<b>預覽工具（正式網頁不會有）</b>
-<label>用 <select id="who"><option value="z">別人很快學會的選法</option><option value="j">比較合適的選法</option></select></label>
-<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3" selected>第 3 步：選一個做法</option><option value="4">第 4 步：研究怎麼說</option><option value="4.3">第 4 步：決定三件事</option><option value="4.4">第 4 步：結果</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
-<button id="go">跳過去</button><button id="reset">從頭開始</button>
-</div></div>
-<header><h1>第9章 策略：別人學得會，還算不同嗎？</h1><p class="sub">三家早餐店都寫「好吃、便宜、用心」，客人要怎麼選？</p><nav id="nav" aria-label="步驟"></nav></header>
+<div class="tool"><div class="bar"><b>預覽工具（正式網頁不會有）</b><label>直接看 <select id="jump"><option value="1">第 1 步</option><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步</option><option value="5">第 5 步</option><option value="6">第 6 步</option><option value="7">全部完成</option></select></label><button id="go">跳過去</button><button id="reset">從頭開始</button></div></div>
+<header><h1>第9章 策略：客人一樣多，為什麼錢愈賺愈少？</h1><p class="sub">三家早餐店都降價，客人沒有變多，每一家都賺得更少。</p><nav id="nav" aria-label="步驟"></nav></header>
 <main id="app"></main>
 <script>
 {
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const SAY={a:'比價錢：哪一家便宜，就買哪一家',w:'看排隊：哪一家人少，就買哪一家',o:'隨便選：反正三家都一樣'};
-// 四個問題，照順序問；K 是卡在哪一題
-const Q4=[['客人在乎嗎？','有價值'],['別家很少有嗎？','少見'],['別家很難學會嗎？','難模仿'],['店裡準備好了嗎？','有組織好']];
-const K={a:'第 1 題：客人不在乎',b:'第 2 題：別家也有',c:'第 3 題：別家很快學得會',d:'第 4 題：店裡還沒準備好'};
-// 店裡的五件事：名稱、四題的資料、答案、說明
-const P=[
-['牆上的 200 個公仔',['你問了 20 位客人，沒有人是為了看公仔才來買早餐。','另外兩家都沒有公仔。','你收集了 10 年，很多已經買不到。','公仔都擺好了，每天都看得到。'],'a','公仔很特別，也很難學。但是客人不在乎，所以不會因此來買早餐。'],
-['手機點餐',['客人說，先用手機點餐很方便。','大滿和早安吧也都有手機點餐。','向軟體公司付月費，就可以用。','每位店員都會看手機的訂單。'],'b','手機點餐很有用，但是三家都有。沒有它會吃虧，有了它也不會比別家好。'],
-['泡菜起司蛋餅',['上個月賣了 300 份，客人很喜歡。','目前只有你們店在賣。','泡菜和起司在超市就買得到，看一次就會做。','每位店員都會做。'],'c','現在只有你們有，但是別家明天就能賣一樣的蛋餅。'],
-['店面離校門最近',['趕著上課的人，會先走到最近的店。','目前你們離校門最近。','隔壁有一間空店面，5 月就可以租。','店面已經在營業。'],'c','位置很好，但是別家付租金，就可以開在隔壁。'],
-['雅芬阿姨記得熟客的口味',['熟客一到門口，阿姨就開始做，3 分鐘就拿到。其他人要等 10 分鐘。','另外兩家的店員都不認識客人。','阿姨花了 6 年，才記得 80 位熟客的口味。','只有阿姨一個人會。她每星期休息 2 天，那兩天熟客也要等 10 分鐘。'],'d','客人在乎，別家沒有，也很難學。只差一件事：其他店員還不會。']];
-// 三種客人
-const T=[['庭瑋','早上 8 點 10 分要上課，最怕來不及'],['思妤','每個月的餐費很少，最在乎便宜'],['王老師','每天都來的熟客，希望不用等']];
-// 四個做法：名稱、怎麼做、三位客人 [會來嗎, 發生什麼]、早安吧多久學會、小結
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V=s=>String(s??'').trim();
+// ===== 插圖 =====
+const X='#2b2320',man=(x,y,z,s,h,c,m='M-6 28 Q0 33 6 28')=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-26 84 L-24 58 Q-22 46 -10 44 L10 44 Q22 46 24 58 L26 84Z" fill="${c}"/><path d="M-6 34h12v10q-6 7 -12 0Z" fill="${s}"/><ellipse cy="19" rx="16" ry="19" fill="${s}"/><path d="M-17 17 Q-19 -4 0 -4 Q19 -4 17 17 Q13 6 0 6 Q-13 6 -17 17Z" fill="${h}"/><circle cx="-6" cy="19" r="1.9" fill="${X}"/><circle cx="6" cy="19" r="1.9" fill="${X}"/><path d="${m}" fill="none" stroke="${X}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const SK=['#f2cdae','#e9b98f','#edc4a0','#f2cdae'],HR=['#231512','#5a3524','#77706c','#8a5a2b'],CO=['#4a6fa5','#c98a2b','#a8536b','#5d7a3a'];
+const frame=(t,bg,g)=>`<svg viewBox="0 0 300 170" role="img" aria-label="${t}"><rect width="300" height="170" rx="10" fill="${bg}"/><rect y="146" width="300" height="24" fill="#0002"/>${g}</svg>`;
+const bub=(x,y,w,t,c)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}">${t}</text>`;
+// ===== 插圖：三家店的價錢 =====
+const shop=(x,n,p,c)=>`<g transform="translate(${x} 56)"><rect width="78" height="84" rx="4" fill="#fff" stroke="${c}" stroke-width="2"/><path d="M-4 0h86l-6 22h-74Z" fill="${c}"/><text x="39" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${n}</text><text x="39" y="50" text-anchor="middle" font-size="13" fill="${X}">蛋餅</text><text x="39" y="72" text-anchor="middle" font-size="19" font-weight="700" fill="${c}">${p} 元</text></g>`;
+const shops=(a,b,c)=>shop(14,'晨光',a,'#0f6e56')+shop(111,'大滿',b,'#4a6fa5')+shop(208,'早安吧',c,'#a8536b');
+const PICS=`<div class="pics"><figure>${frame('4 月 12 日：三家的蛋餅都賣 35 元，晨光一天賺 3,000 元','#dff1e9',shops(35,35,35)+bub(150,10,200,'晨光一天賺 3,000 元','#0f6e56'))}<figcaption><b>4 月 12 日（星期一）</b>　三家都賣 35 元</figcaption></figure><figure>${frame('4 月 26 日：三家的蛋餅都賣 30 元，晨光一天只賺 2,000 元','#f3ded6',shops(30,30,30)+bub(150,10,216,'晨光一天只賺 2,000 元','#7d2219'))}<figcaption><b>4 月 26 日（星期一）</b>　三家又一樣了</figcaption></figure></div>`;
+// ===== 第 1、6 步 =====
 const M={
-a:['跟著降價','蛋餅從 35 元降到 30 元。為了省錢，每天早上少請一位店員。',[[0,'三家又一樣貴。他還是要等，所以隨便選一家'],[1,'便宜 5 元，她願意來'],[0,'少了一位店員，他也要等 10 分鐘，後來改去便利商店']],'當天就可以再降價','你們的成本沒有比別家低，只是少賺 5 元。早安吧再降一次，你就要再降一次。'],
-b:['買早安吧也在用的 AI 推薦系統','早安吧已經用 AI 推薦餐點。你也向同一家公司買一套。',[[0,'兩家推薦的餐點差不多，他看不出哪裡不同'],[1,'AI 推薦她比較便宜的套餐，她願意來'],[0,'每次都要先看手機上的推薦，他覺得比直接跟阿姨說還慢']],'早安吧已經在用','AI 可以幫一點忙，但是別家也買得到同一套，所以你們還是一樣。'],
-c:['又要最便宜，又要最特別','蛋餅降到 33 元，同時用進口起司，菜單從 20 種增加到 60 種。',[[0,'菜單太多，店員來不及做，他要等 15 分鐘'],[0,'33 元還是比早安吧的 30 元貴，她去早安吧'],[1,'他喜歡新的口味，願意多等一下']],'降價當天就會，新口味一個星期就會','材料變貴，價錢卻變低，每一份都賺得更少。想省錢的人覺得不夠便宜，趕時間的人覺得太慢。'],
-d:['把熟客的口味寫成卡片，教會每位店員','先問客人願不願意登記常點的早餐。願意的人，由雅芬阿姨教店員照卡片做，一到門口就開始做。',[[1,'他登記了常點的蛋餅，7 點 45 分到門口，3 分鐘就拿到'],[0,'價錢沒有變便宜，她去早安吧'],[1,'阿姨休息的日子，他也不用等']],'至少要好幾個月，因為要一位一位認識客人','庭瑋和王老師都會來，別家也不容易學。但是最在乎便宜的思妤不會來，你沒有辦法讓每個人都滿意。']};
-const mn=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,m[0]])),got=k=>M[k][2].filter(r=>r[0]).length;
-const GUESS={a:'差不多一樣',b:'大約 2 倍',c:'將近 4 倍'};
-const A={y:'已經是長處',r:'先準備好，才是長處',n:'不能當作長處'};
-const F=[
-['請 AI 想的集點活動','你問 AI：「早餐店怎麼做，才會和別家不同？」AI 建議：「集滿 10 點，送一杯飲料。」店員試了一個星期，客人都說喜歡。早安吧問了 AI，也得到差不多的建議，下星期就要開始。','n','客人喜歡，可以做。但是早安吧也要做一樣的活動，所以不能當作和別家不同的地方。'],
-['你媽媽做的辣醬','很多客人為了辣醬才來。別家試過，做不出一樣的味道。但是只有你媽媽會做，一天只夠 20 位客人用，中午以前就沒有了。','r','客人在乎，別家沒有，也很難學。只差店裡還沒準備好，要先教會店員，讓每天都夠用。'],
-['籃球隊的固定早餐','籃球隊 15 個人，每星期練球 3 天，練完就來拿早餐。你們花了 3 個月，記下誰要加蛋、誰不吃花生。卡片已經寫好，每位店員都會照著做。別家還沒有人做過。','y','四個問題的答案都是「是」。別家想學，也要花好幾個月認識這 15 個人。']];
-const NAMES=['如果你是庭瑋','找店裡的長處','選一個做法','看研究，再決定三件事','寫自己的「不同」'];
-const blank=()=>({v:1,step:1,max:1,q1:'',w0:'',k:{},s2:1,m:'',w1:'',s4:1,guess:'',f:{},w2:'',pt:'',from:'',p8:null,c:{goal:'',kind:''},end:false,t:{}});
-let S=blank(),notes={};
-const KEY='mgmt-ch9-preview-1';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}};
-const now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
-const err='<p class="err" id="err" role="alert"></p>';
-const todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
-const opts=(name,obj,val,lock)=>`<div class="opts">${Object.entries(obj).map(([k,t])=>`<label class="opt"><input type="radio" name="${name}" id="${name}_${k}" value="${k}" ${val===k?'checked':''} ${lock?'disabled':''}><span>${t}</span></label>`).join('')}</div>`;
-const ta=(id,val,lock,ph='',rows=3)=>`<textarea id="${id}" rows="${rows}" ${lock?'readonly':''} placeholder="${ph}">${esc(val)}</textarea>`;
-const LOCK='<p class="sub">已經送出，不能修改。</p>';
-const right=()=>P.filter((p,i)=>S.k[i]===p[2]).length,fok=i=>S.f[i]===F[i][2],fr=()=>F.filter((p,i)=>fok(i)).length,okm=()=>S.m==='d';
-const BR=c=>`<p class="sub">Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i> (Chapter 8). OpenStax.</p>`;
-const res=k=>`<div aria-live="polite"><h3>5 月 14 日（星期五）的結果：3 位客人，有 ${got(k)} 位會來</h3><p><b>怎麼做：</b>${M[k][1]}</p><div class="scroll"><table><tr><th>客人</th><th>用這個做法，會發生什麼</th><th>會來嗎</th></tr>${T.map((t,i)=>{const r=M[k][2][i];return `<tr><td><b class="nw">${t[0]}</b></td><td>${r[1]}</td><td><span class="nw ${r[0]?'good':'poor'}">${r[0]?'會來':'不會來'}</span></td></tr>`}).join('')}<tr><td><b>早安吧</b></td><td colspan="2"><b>多久學會？</b>${M[k][3]}</td></tr></table></div><p>${M[k][4]}</p></div>`;
-
-function p1(){const L=S.max>1;return `<div class="card"><h2>這一頁要做什麼？</h2><p>做完以後，你的企劃書的<b>「目標」</b>會多出一兩句話：<b>和別人的做法有什麼不同</b>。</p><ol style="margin:0;padding-left:28px"><li>先看三家很像的早餐店，客人會怎麼選。</li><li>用四個問題，找出別人學不走的長處。</li><li>寫出自己想做的事，和別人哪裡不同。</li></ol></div>
-<div class="story"><p class="role">你現在是：<b>大二學生庭瑋</b></p><p><b>2027 年 4 月 12 日（星期一）</b>早上 7 點 45 分，你走到校門口。8 點 10 分要上課，你還沒有吃早餐。</p><p>校門口有三家早餐店：<b>晨光、大滿、早安吧</b>。三家的招牌都寫「好吃、便宜、用心」，蛋餅都是 35 元，都可以用手機點餐，也都要等 10 分鐘。</p></div>
-<div class="card"><h2>你會怎麼選？</h2>${todo('把自己當成庭瑋，選一個最接近的想法，再寫一句話。')}<fieldset><legend>三家都一樣，你會怎麼選早餐店？（選一個）</legend>${opts('q1',SAY,S.q1,L)}</fieldset><label for="w0"><b>晨光的店長問你：「你為什麼不一定來我們店？」你想對店長說什麼？</b></label>${ta('w0',S.w0,L,'我想說……',2)}${L?LOCK:err+'<button class="main" data-do="s1">送出</button>'}</div>`}
-
-function p2(){const L=S.s2>1;return `<div class="story"><p class="role">你現在是：<b>晨光早餐店的店長</b></p><p>現在換一個角色，你不是庭瑋了。你是店長，店裡有三位店員，其中雅芬阿姨做了 6 年。</p><p><b>4 月 13 日（星期二）</b>，對面的早安吧貼出公告：<b>「4 月 19 日（星期一）起，蛋餅 30 元。」</b>你們賣 35 元。</p><p>庭瑋說的話，你一直記得：三家都一樣。你想找出：<b>我們店有什麼，是別人學不走的？</b></p></div>
-<div class="card"><h2>先看一個例子：考試前借筆記</h2><p>期中考以前，班上同學想借筆記。大明有老師的投影片，小美有自己寫的筆記。大家會想找誰借？照順序問四個問題：</p><div class="scroll"><table><tr><th>問題</th><th>大明：老師的投影片</th><th>小美：自己寫的筆記</th></tr><tr><td><b>1. 同學在乎嗎？</b></td><td>是，考試會用到</td><td>是，考試會用到</td></tr><tr><td><b>2. 別人很少有嗎？</b></td><td><span class="poor">不是，每個人都可以下載</span></td><td>是，只有小美有</td></tr><tr><td><b>3. 別人很難學會嗎？</b></td><td>不用再問</td><td>是，她每一堂都到，也會把重點畫成圖</td></tr><tr><td><b>4. 準備好了嗎？</b></td><td>不用再問</td><td>是，已經整理好，也拍成照片</td></tr></table></div><p style="margin:0">大明<b>卡在第 2 題</b>，所以投影片不是他的長處。小美四題都是「是」，筆記就是她的長處。<b>找店裡的長處，也是照順序問這四題。</b></p></div>
-<div class="card"><h2>店裡的五件事，各卡在哪一題？</h2><p><b>為什麼要做這一題？</b>店長常常覺得自己的店很特別。一題一題問，才知道哪一件事別人真的學不走。</p>${todo('每一件事從第 1 題看到第 4 題，找出第一個答案「不是」的題目。每一件只選一個。')}${P.map((p,i)=>`<div class="ai"><p><b>${i+1}. ${p[0]}</b></p><div class="paper">${Q4.map((q,j)=>`<p style="margin:0 0 6px"><b>${j+1}. ${q[0]}</b>${p[1][j]}</p>`).join('')}</div><fieldset><legend>「${p[0]}」最先卡在哪一題？</legend>${opts('k'+i,K,S.k[i],L)}</fieldset>${L?`<p style="font-size:17px;margin:6px 0 0"><span class="${S.k[i]===p[2]?'good':'poor'}">${S.k[i]===p[2]?'正確。':`答案是「${K[p[2]]}」。`}</span>${p[3]}</p>`:''}</div>`).join('')}${L?`<p class="msg">五件事，沒有一件四題都是「是」。<b>最接近的是雅芬阿姨記得熟客的口味</b>：只差教會其他店員。</p><p>你剛才問的四個問題，就是 VRIO。</p><p><b>VRIO</b> 是評估公司資源與能力的工具，依序看四件事：有沒有價值（value）、是不是少見（rarity）、是不是很難模仿（imitation）、公司有沒有組織好（organization）。四題都是「是」，才可以成為競爭優勢的來源（Bright 等人, 2019）。<span class="sub">就是檢查手上的東西，是不是別人學不走、自己也用得上的長處。</span></p><p><b>競爭優勢</b>（competitive advantage）是指：和競爭者相比，能吸引更多顧客、賺到更多利潤，或替股東帶來更多價值（Bright 等人, 2019）。<span class="sub">就是客人有理由選你，不選隔壁。</span></p><p><b>特別，不一定有用。</b>公仔很特別，但是客人不在乎。<b>有用，也不一定不同。</b>手機點餐很有用，但是三家都有。</p>${BR()}${S.max>2?'':'<button class="main" data-do="s3">下一步：選一個做法</button>'}`:err+'<button class="main" data-do="s2">送出，看答案</button>'}</div>`}
-
-function p3(){const L=S.max>3;return `<div class="story"><p class="role">你現在是：<b>晨光早餐店的店長</b></p><p><b>4 月 14 日（星期三）</b>，三位店員問你：<b>「早安吧下星期就要降價了，我們要怎麼辦？」</b></p><p>店裡的錢和人都不多，只能先選一個做法，試到 5 月 14 日（星期五）。</p></div>
-<div class="card"><h2>晨光要怎麼和早安吧競爭？</h2><p>三位客人在乎的事不一樣：</p><div class="scroll"><table><tr><th>客人</th><th>他在乎什麼</th></tr>${T.map(t=>`<tr><td><b class="nw">${t[0]}</b></td><td>${t[1]}</td></tr>`).join('')}</table></div>${todo('按一個做法，馬上看到結果。可以換另一個再看，最後留下 1 個。')}<fieldset><legend>晨光要選哪一個做法？（選一個）</legend>${opts('m',mn,S.m,L)}</fieldset>${S.m?`${res(S.m)}<h3>這四個做法，各是哪一種競爭策略？</h3><div class="scroll"><table><tr><th>競爭策略</th><th>正式的說法（Bright 等人, 2019）</th><th>晨光的做法</th></tr><tr><td><b class="nw">成本領導</b></td><td>嚴格控制成本，用比競爭者低的價格賣，還能賺錢</td><td>「跟著降價」想用便宜來競爭，但是成本沒有比別家低</td></tr><tr><td><b class="nw">差異化</b></td><td>增加產品或服務的價值，讓顧客願意付比較高的價格</td><td>「把口味寫成卡片」，讓熟客不用等</td></tr><tr><td><b class="nw">集中</b></td><td>只服務比較小的一群顧客，再選低成本或差異化</td><td>「把口味寫成卡片」，先照顧趕時間的常客</td></tr><tr><td><b class="nw">卡在中間</b></td><td>同時追求低成本和差異化，可能兩邊都做不好</td><td>「又要最便宜，又要最特別」</td></tr></table></div><p class="sub">「AI 推薦系統」是一個工具，不是競爭策略。同一個工具，大家都買得到。</p>${BR()}<label for="w1"><b>你為什麼選這個做法？</b></label>${ta('w1',S.w1,L,'我選這個做法，因為……會來。但是……不會來，因為……')}${L?LOCK:err+'<button class="main" data-do="s4">送出決定，去看研究</button>'}`:'<p class="sub">選了以後，下面會出現結果。</p>'}</div>`}
-
-function research(){const sh=S.s4>1;return `<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>先看一個假設的例子。甲店和乙店都想贏過別家：</p><div class="scroll"><table><tr><th></th><th>甲店</th><th>乙店</th></tr><tr><td><b>有什麼長處？</b></td><td>花 20 萬元買最新的煎台</td><td>五位店員一起工作 3 年，很有默契</td></tr><tr><td><b>別家想學，要怎麼做？</b></td><td><span class="poor">花 20 萬元，買一樣的煎台</span></td><td><span class="good">花錢也買不到，要重新培養 3 年</span></td></tr></table></div><p>煎台是<b>看得到、買得到</b>的東西；默契在<b>人</b>的身上。</p><p>研究人員整理了 125 篇研究，一共有 29,561 個組織。他們比較：組織有的東西，和組織的表現（例如獲利、銷售成長），關係有多強。</p><fieldset><legend>猜猜看：「人」和表現的關係，是「看得到的東西」的幾倍？（選一個）</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>
-${sh?`<div class="card"><h2>「人」的關係，將近 4 倍</h2><p>${S.guess==='c'?'<span class="good">你猜對了。</span>':`<span class="poor">你猜的是「${GUESS[S.guess]}」。</span>`}下面的數字愈大，表示和組織表現的關係愈強；0 表示沒有關係。</p><div class="scroll"><table><tr><th>組織有什麼</th><th>和表現的關係</th></tr><tr><td>看得到的東西，例如設備</td><td>0.08</td></tr><tr><td>看不到的東西，例如名聲</td><td>0.24</td></tr><tr><td><b>人，例如員工的能力</b></td><td><b>0.30</b></td></tr></table></div><p>研究人員也照「有沒有價值、別人難不難學」，把這些東西分成兩組：</p><div class="scroll"><table><tr><th>組織有的東西</th><th>和表現的關係</th></tr><tr><td>沒有價值，或別人容易學</td><td>0.12</td></tr><tr><td><b>有價值，而且別人很難學</b></td><td><b>0.26</b></td></tr></table></div><p class="msg"><b>那又如何？</b>有一筆錢的時候，不要只想買什麼。先問：<b>別人花錢，買得到一樣的嗎？</b>買得到，就很難靠它贏過別人。</p>
-<h3>請 AI 想點子，會比較不同嗎？</h3><p>另外兩位研究人員請 293 個人寫很短的故事，一篇只有 8 句話。有些人完全自己想，有些人可以先看 AI 給的點子，最多 5 個。再請另外 600 個人評分。</p><div class="scroll"><table><tr><th>比較什麼</th><th>最多可以看 5 個 AI 點子的人，和完全自己想的人比</th></tr><tr><td>一篇一篇看</td><td><span class="good">故事的新奇程度高 8.1%，有用程度高 9.0%</span></td></tr><tr><td>全部放在一起看</td><td><span class="poor">故事彼此比較像</span></td></tr></table></div><p>早餐店也可能一樣：三家店都問 AI「怎麼和別家不同」，每一家都得到不錯的點子，但是<b>三家會愈來愈像</b>。<span class="sub">研究的是寫故事，用在早餐店是本工具的推論。</span></p>
-<details><summary>想多了解第一個研究</summary><div><h3>差別明不明顯？</h3><div class="scroll"><table><tr><th>比較什麼</th><th>結果</th><th>準則</th><th>判定</th></tr><tr><td>有價值而且難學（0.26）和不符合的（0.12）</td><td>p &lt; .01</td><td>p &lt; .10</td><td>有明顯的差別</td></tr><tr><td>人（0.30）和看得到的東西（0.08）</td><td>p &lt; .01</td><td>p &lt; .10</td><td>有明顯的差別</td></tr><tr><td>看不到的東西（0.24）和看得到的東西（0.08）</td><td>p &lt; .01</td><td>p &lt; .10</td><td>有明顯的差別</td></tr></table></div><p>全部放在一起，關係是 0.22，p &lt; .01。這些數字都是校正測量誤差以後的相關係數。</p><h3>怎麼知道別人難不難學？</h3><p>研究人員看三件事：是不是要很多年才能累積、是不是說不清楚怎麼做到的、是不是靠人和人的關係。只要符合一件，就算難學。</p><p>「很少見」沒有另外檢查，因為他們認為很難學的東西，本來就很少見。「公司有沒有準備好」也沒有檢查。</p><p>「人、看不到的東西、看得到的東西」這個比較，是研究人員後來加做的，原本沒有預測結果。表裡的設備、名聲、員工的能力，是本工具舉的例子。</p></div></details>
-<details><summary>想多了解第二個研究</summary><div><p>寫故事的人分成三組：完全自己想、可以看 1 個 AI 點子、最多可以看 5 個 AI 點子。要不要看，由他們自己決定，兩組一共有 88.4% 的人看了。</p><div class="scroll"><table><tr><th>和完全自己想的人比</th><th>可以看 1 個點子</th><th>最多可以看 5 個點子</th><th>準則</th><th>判定</th></tr><tr><td>新奇程度</td><td>高 5.4%，p = .021</td><td>高 8.1%，p &lt; .001</td><td>p &lt; .10</td><td>有明顯的差別</td></tr><tr><td>有用程度</td><td>高 3.7%，p = .039</td><td>高 9.0%，p &lt; .001</td><td>p &lt; .10</td><td>有明顯的差別</td></tr><tr><td>故事彼此相似的程度（0 到 100 分）</td><td>多 0.871 分，p &lt; .001</td><td>多 0.718 分，p = .003</td><td>p &lt; .10</td><td>有明顯的差別</td></tr></table></div><p>完全自己想的故事，相似分數最高和最低只差 8.10 分。所以 0.871 分和 0.718 分，分別是這個差距的 10.7% 和 8.9%。</p><p>「有用程度」是評分的人認為：故事適不適合目標讀者、能不能寫成一本書、出版社會不會想出版。</p><p>本來就很有創意的人，看了 AI 點子，分數沒有明顯變高；進步比較多的，是本來比較沒有創意的人。</p></div></details>
-<p><b>這兩個研究沒有告訴我們的事：</b></p><ul><li>第一個研究看的是關係，不能證明有了這些東西，表現就一定會變好。</li><li>0.26 不是很大的數字。除了長處，還有很多事會影響表現。</li><li>第二個研究只請人寫 8 句話的故事，也不能和 AI 來回討論。</li><li>兩個研究都不是研究早餐店。</li></ul><p class="sub">Crook, T. R., Ketchen, D. J., Jr., Combs, J. G., &amp; Todd, S. Y. (2008). Strategic resources and performance: A meta-analysis. <i>Strategic Management Journal, 29</i>(11), 1141–1154. <a href="https://doi.org/10.1002/smj.703">https://doi.org/10.1002/smj.703</a></p><p class="sub">Doshi, A. R., &amp; Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. <i>Science Advances, 10</i>(28), eadn5290. <a href="https://doi.org/10.1126/sciadv.adn5290">https://doi.org/10.1126/sciadv.adn5290</a></p></div>`:''}`}
-
-function final(){const L=S.s4>2;return `<div class="card"><h2>這三件事，是不是晨光的長處？</h2><p><b>5 月 17 日（星期一）</b>，店裡開會。你想印一張傳單，寫上<b>「晨光和別家不同的地方」</b>。店員提出三件事，你要決定哪一件可以寫。</p><p>決定以前，照順序問四題：<b>客人在乎嗎？別家很少有嗎？別家很難學會嗎？店裡準備好了嗎？</b></p>${todo('每一件事只選一個答案。')}${F.map((p,i)=>`<div class="ai"><p><b>${i+1}. ${p[0]}</b></p><div class="paper"><p>${p[1]}</p></div><fieldset><legend>${p[0]}，是不是晨光的長處？</legend>${opts('f'+i,A,S.f[i],L)}</fieldset></div>`).join('')}<label for="w2"><b>選一件你覺得最難決定的事，寫下你的理由</b></label>${ta('w2',S.w2,L,'最難決定的是……，因為客人……。但是別家……，所以我決定……')}${L?LOCK:err+'<button class="main" data-do="fin">送出，看結果</button>'}</div>`}
-const TIP={a:'降價可以吸引在乎便宜的客人，但是別家當天就能跟著降。要先讓成本真的比別家低，才適合比便宜。',b:'AI 可以用，但是別家也買得到。可以想一想：店裡有什麼資料或經驗，是別家沒有的？例如熟客常點的早餐。',c:'想讓每個人都滿意，可能兩邊都做不好。可以先選一種客人，把他最在乎的事做好。',d:'這個做法讓店裡的長處每天都用得上。但是要先問客人願不願意登記，也要接受最在乎便宜的客人可能不會來。'};
-function diag(){const r=right(),n=fr(),g=(b,y,x)=>`<span class="nw ${b?'good':'poor'}">${b?y:x}</span>`;return `<div class="card"><h2>你的結果</h2><p class="msg${n===3?'':' bad'}">會議上的三件事，${n?`你有 <b>${n} 件</b>判斷得合適`:'都還要再想一想'}。</p><div class="scroll"><table><tr><th>店員提出的事</th><th>你的判斷</th><th>為什麼</th></tr>${F.map((p,i)=>`<tr><td><b>${p[0]}</b></td><td><span class="${fok(i)?'good':'poor'}">${A[S.f[i]]}</span><br><span class="sub">${fok(i)?'合適':`比較合適：${A[p[2]]}`}</span></td><td>${p[3]}</td></tr>`).join('')}</table></div><p><b>不能當作長處，不表示不要做。</b>集點活動還是可以做，只是不能靠它贏過早安吧。</p><div class="scroll"><table><tr><th>檢查什麼</th><th>你的結果</th><th>準則</th><th>判定</th></tr><tr><td>第 2 步：找出五件事各卡在哪一題</td><td>你判斷了 5 件事，答對 ${r} 件</td><td>5 件都答對</td><td>${g(r===5,'全對',`答錯 ${5-r} 件`)}</td></tr><tr><td>第 3 步：選的做法，別家難不難學</td><td>${okm()?'早安吧要好幾個月才學得會':'早安吧很快就能做一樣的事'}</td><td>別家不能馬上學會</td><td>${g(okm(),'做到了','還沒做到')}</td></tr><tr><td>第 4 步：判斷會議上的三件事</td><td>${n?`有 ${n} 件合適`:'都還不合適'}</td><td>3 件都合適</td><td>${g(n===3,'全部合適',`有 ${3-n} 件要再想`)}</td></tr></table></div>${n<3?'<p>想改變會議上的判斷嗎？可以回去改，再送出一次。</p><p><button data-do="redo">修改三件事的判斷</button></p>':''}<p><b>第 3 步的做法，可以再想一想：</b>${TIP[S.m]}</p><p class="sub" style="margin:0">早餐店的資料、四個做法的結果和判定準則，都是本工具的教學設計，不是研究結果。</p></div>
-<div class="card"><h2>四個做法，各有什麼依據</h2><div class="scroll"><table><tr><th>做法</th><th>依據</th></tr>
-<tr><td>跟著降價</td><td>要用低價競爭，成本要先比別人低（Bright 等人, 2019）。<span class="sub">上面兩個研究沒有比較降價。</span></td></tr>
-<tr><td>買早安吧也在用的 AI 推薦系統</td><td>可以先看 AI 點子的人，寫出來的故事彼此比較像（Doshi &amp; Hauser, 2024）。<span class="sub">用在 AI 推薦系統是推論。</span></td></tr>
-<tr><td>又要最便宜，又要最特別</td><td>Porter 認為，這樣可能會卡在中間（Bright 等人, 2019）。<span class="sub">是「可能」，不是一定會失敗。</span></td></tr>
-<tr><td><b>把熟客的口味寫成卡片，教會每位店員</b></td><td>有價值而且很難學的東西，和組織表現的關係比較強（Crook 等人, 2008）。<span class="sub">研究沒有測試「寫成卡片」這個做法。</span></td></tr></table></div></div>
-<div class="story"><p><b>這一章只要記住一句話：別人馬上就能照做的，不算真正的不同。</b></p><p>以後你說「我們和別人不同」，可以先問自己：<b>別人明天就能照做嗎？</b></p></div>
-<div class="card"><h2>庭瑋後來怎麼了？</h2><p><b>5 月 18 日（星期二）</b>早上，庭瑋又走到校門口，問你：「你們三家到底哪裡不一樣？」你回覆他：</p><p class="quote" style="margin:0!important">「你說得對，以前我們和別家都一樣。${REF[S.m]}你如果願意，可以登記常點的早餐。以後你一到門口，我們就開始做，大約 3 分鐘就可以拿走，不用怕上課遲到。我們不是最便宜的，想省錢的時候，早安吧比較適合。」</p></div>${S.max>4?'':'<button class="main" data-do="s5a">最後一步：寫自己的「不同」</button>'}`}
-function p4(){return `<div class="story"><p class="role">你現在是：<b>晨光早餐店的店長</b></p><p><b>5 月 15 日（星期六）</b>，做水電的鄰居阿國來吃早餐。他說：「我認識賣煎台的老闆。<b>買一台最新的，你們就贏過別家了！</b>」</p><p>你找到兩篇研究，剛好可以回答他。</p></div>${research()}${S.s4>1?final():''}${S.s4>2?diag():''}`}
-
-const REF={a:'我們原本想跟著降價，但是別家當天就能再降，所以要改變做法。',b:'我們原本買了 AI 推薦系統，但是早安吧也有一樣的，所以要改變做法。',c:'我們原本想又便宜又特別，結果讓你等更久，所以要改變做法。',d:'現在每位店員都會看卡片，照你登記的口味做早餐。'};
-// 第 5 步：學生自己的「不同」。每一種不同有三格的例子：別人怎麼做、自己怎麼做、手上有什麼
-const KD={w:'對象：照顧別人沒有照顧到的人',t:'時間或地點：在別人沒有做的時候或地方做',c:'內容：做別人沒有做的東西',s:'過程：讓參加的人更方便，或更容易參加',o:'其他'};
-const KE={
-w:['例如：別的社團只教已經會跳舞的人','例如：開一班給完全沒有學過的同學','例如：有 3 位社員當過國小舞蹈班的助教，教材也寫好了'],
-t:['例如：別的社團都在晚上 7 點表演','例如：中午在系館加演 15 分鐘','例如：有 6 位社員中午都沒有課，已經一起練了兩個月'],
-c:['例如：別的社團都跳流行歌','例如：把學校附近夜市的聲音編成一支舞','例如：有 2 位社員會錄音和編曲，已經錄好 10 段聲音'],
-s:['例如：別的社團要先填表單，再到辦公室拿票','例如：表演前一天，社員到各班教室送票','例如：有 12 位社員，分別在 8 個系上課'],
-o:['例如：別人通常怎麼做這件事','例如：你們有哪一個地方和別人不同','例如：你們已經有的人、經驗、資料或合作對象']};
-const V=x=>String(x||'').trim();
-// 前面幾章寫過的內容，存在同一個瀏覽器裡。範例練習（from 是 ex）不帶；目標只帶同一件事的。第8章的格式不同：wt 是題目，w 是五格
-const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;return {pt,goal:V(n===8?x.w?.[1]:n===5?x.c?.f:n>5?x.c?.goal:''),w:n===8&&x.end?[0,1,2,3,4].map(i=>V(x.w?.[i])):null}}catch(e){}}};
-const pull=()=>{const c=S.c;if(S.end||S.from||V(S.pt)||V(c.goal))return;const o=[8,7,6,5,4,3,2,1].map(old).filter(Boolean);S.pt=o[0]?.pt||'';c.goal=o.find(x=>x.pt===S.pt&&x.goal)?.goal||'';S.p8=o[0]?.w||null;S.from=S.pt&&c.goal?'all':S.pt?'some':''};
-const FROM={all:'下面兩格是你在前面幾章寫過的，已經幫你帶過來。想改可以直接改。',some:'你想做的事，已經從前面幾章帶過來。第二格還是空白的，請直接寫。',ex:'<b>這是範例，不是你自己的企劃書。</b>先用熱舞社的例子練習，以後再換成自己想做的事。','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。如果你有存企劃書，可以貼上；沒有的話，直接在下面寫就可以。'};
+a:['再降到 28 元，比別家都便宜','好處是馬上就能做。代價是每賣一份，賺得更少。',['200 份','1,600 元','當天就可以'],'你降到 28 元，大滿和早安吧當天也降到 28 元。客人一樣多，每份卻只賺 8 元。',0],
+b:['買一套 AI 推薦系統','好處是可以推薦客人多買一點。代價是每個月要付 6,000 元。',['210 份','1,900 元','早安吧早就在用'],'AI 有幫忙，一天多賣 10 份。但是早安吧也用同一套，客人看不出哪裡不同。付完系統的錢，賺得比現在還少。',0],
+c:['又要最便宜，又要最特別','好處是兩種客人都想要。代價是材料變貴，價錢卻不能變貴。',['240 份','1,200 元','降價當天就可以，新口味一個星期'],'蛋餅還是賣 30 元，但是改用進口起司，一份的材料從 20 元變成 25 元。賣得最多，賺得最少。',0],
+d:['先照顧趕時間的熟客，讓他們不用等','好處是別家不容易學。代價是要花時間教店員，想省錢的客人可能會離開。',['180 份','2,700 元','至少要好幾個月'],'<b>比較合適。</b>你把蛋餅調回 35 元。有些想省錢的客人走了，但是趕時間的熟客願意多付 5 元，因為 3 分鐘就拿得到。還沒有回到原來的 3,000 元，可是別家不容易照做。',1]};
+const MR=['一天賣幾份蛋餅','一天賺多少錢','早安吧多久可以做一樣的事'];
+// ===== 第 2 步：五力 =====
+const FO={r:'同行搶客人',n:'新的店跑進來',s:'客人改買別種東西',p:'賣材料給你的人喊價',b:'客人要求更便宜，不然就走'},FN={r:'同業競爭（industry rivalry）',n:'新進入者的威脅（threat of new entrants）',s:'替代品的威脅（threat of substitutes）',p:'供應商的力量（supplier power）',b:'買方的力量（buyer power）'};
+const FQ=[['你一降價，大滿和早安吧就跟著降到 30 元。','r','這個壓力<b>很強</b>。三家賣的東西差不多，只好一直比價錢，結果三家都賺得更少。'],['隔壁有一間空店面，付得出房租的人，都可以來開早餐店。','n','這個壓力<b>很強</b>。開早餐店不難，隨時可能多一家。'],['便利商店的飯糰加咖啡賣 49 元，不用等。','s','這個壓力<b>中等</b>，要繼續觀察。飯糰不是蛋餅，但是一樣可以吃飽。'],['附近有 6 家雞蛋批發商，價錢差不多。這一家漲價，你就可以換另一家。','p','這個壓力<b>很弱</b>。你有很多家可以選。'],['庭瑋是大二的學生，常來買早餐。他說：「走 10 步就有另一家，你們比較貴，我就去那裡買。」','b','這個壓力<b>很強</b>。客人有很多家可以選。']];
+const RO={r:'競爭者：賣一樣的東西',s:'替代品：東西不同，但是一樣可以解決客人的需要'};
+const RQ=[['大滿的火腿蛋餅','r','大滿也是早餐店，和你直接搶客人。要贏它，就要想：客人為什麼選我的蛋餅？'],['庭瑋放在宿舍的燕麥片','s','燕麥片不是早餐店賣的，但是一樣可以吃飽。要贏它，就要想：客人為什麼要出門買早餐？']];
+const BO={e:'別人要來開店，難不難？',w:'客人要換一家，麻不麻煩？'},BN={e:'進入障礙（barriers to entry）',w:'轉換成本（switching costs）'};
+const BQ=[['租一間小店面，買一台煎台，兩個星期就可以開早餐店。','e','進入障礙很低，所以新的店很容易跑進來。'],['庭瑋在晨光集了 8 點，再 2 點就換到一份蛋餅。這時候換去別家，點數就用不到了。','w','集點讓換店變得麻煩一點，轉換成本就變高一點。']];
+const S2={
+a:['租下隔壁的空店面，不讓別人來開店',['隔壁不會有新的店，但是對面還有一間空店面','和以前一樣，走 10 步就換一家','每個月多付 20,000 元房租'],'你擋住了一間，擋不住另一間。錢花完了，客人還是沒有理由留下來。',0],
+b:['給常客集點，集滿 10 點換一份蛋餅',['還是可能有新的店','有些人會為了點數留下來','每 10 份要送 1 份，早安吧下星期也可以開始集點'],'<b>比較合適。</b>客人換店變得麻煩一點。但是集點誰都會做，所以<b>只靠集點還不夠</b>。還要找到別家學不走的事。',1],
+c:['換一家更便宜的雞蛋批發商',['還是可能有新的店','和以前一樣，走 10 步就換一家','花三天比價，一天省下 100 元'],'可以省一點錢，值得做。但是雞蛋本來就不是最大的壓力，客人還是會走。',0],
+d:['先不管，等別家自己漲回來',['還是可能有新的店','和以前一樣，走 10 步就換一家','不用花錢，但是每天少賺 1,000 元'],'三家都在等別人先漲價。沒有人敢先漲，就一直停在 30 元。',0]};
+const R2=['別人還會不會來開店','客人會不會留下來','代價'];
+const WK={q:{1:'同行搶客人',2:'新的店跑進來',3:'賣雞蛋的人喊價'},ok:3,f:{1:'三家一直比價錢，這是很強的壓力，要先處理。',2:'隔壁就有空店面，這是很強的壓力。',3:'<b>正確。</b>有 6 家批發商可以選，這個壓力很弱。力氣要先用在強的壓力上。'}};
+// ===== 第 3 步：VRIO =====
+const S3={
+a:['買一台最新的煎台',['快一點，從等 10 分鐘變成等 9 分鐘','一個星期，花錢就買得到','30,000 元'],'煎台有用，但是別家付錢就買得到一樣的。',0],
+b:['推出新口味的蛋餅',['很新鮮，前兩個星期賣得很好','看一次就會做','材料和試做，一共 30,000 元'],'客人喜歡，可以做。但是別家下星期就可以賣一樣的口味。',0],
+c:['重新裝潢',['店裡變漂亮了，但是一樣要等 10 分鐘','一個月，請同一家設計公司就可以','30,000 元，還要停業 5 天'],'趕著上課的人，買了就走，不會坐下來看裝潢。',0],
+d:['把雅芬阿姨記得的熟客口味，教給每位店員',['熟客不管哪一天來，都只要等 3 分鐘','至少好幾個月，要一位一位認識客人','兩個星期的加班費，一共 30,000 元。也要先問客人，願不願意讓店裡記下口味'],'<b>比較合適。</b>客人在乎，別家也不容易學。本來就有的長處，只差教會大家。',1]};
+const R3=['客人的感覺','別家多久可以做一樣的事','代價'];
+const ZO={r:'店裡有的東西',c:'店裡會做的事'},ZN={r:'資源（resources）',c:'能力（capabilities）'};
+const ZQ=[['三位店員、兩台煎台，還有 30,000 元現金。','r','人、設備和錢，都是公司用來做事的東西。'],['客人最多的時候，10 分鐘可以做好 20 份蛋餅。','c','有了人和煎台，還要會一起做，才做得到。']];
+const VO={a:'客人不在乎',b:'別家也有',c:'別家很快就學得會',d:'店裡還沒有準備好',e:'四題都沒有問題'};
+const q4=(a,b,c,d)=>`<ul style="font-weight:400;font-size:17px"><li><b>客人在乎嗎？</b>${a}</li><li><b>別家很少有嗎？</b>${b}</li><li><b>別家很難學會嗎？</b>${c}</li><li><b>店裡準備好了嗎？</b>${d}</li></ul>`;
+const VT=['牆上的 200 個公仔','手機點餐','泡菜起司蛋餅','雅芬阿姨記得 80 位熟客的口味','籃球隊的口味卡片'];
+const VQ=[[`<b>${VT[0]}</b>${q4('你問了 20 位客人，沒有人是為了看公仔來的。','另外兩家都沒有公仔。','你收集了 10 年，很多已經買不到。','公仔都擺好了。')}`,'a','很特別，不一定有用。客人不在乎，就不會因此來買早餐。'],
+[`<b>${VT[1]}</b>${q4('客人說，先點餐很方便。','大滿和早安吧也有。','付月費就可以用。','每位店員都會用。')}`,'b','很有用，不一定和別家不同。沒有它會吃虧，有了它也不會贏。'],
+[`<b>${VT[2]}</b>${q4('上個月賣了 300 份。','目前只有你們在賣。','材料在超市就買得到，看一次就會做。','每位店員都會做。')}`,'c','現在只有你們有，但是別家明天就可以賣。'],
+[`<b>${VT[3]}</b>${q4('熟客 3 分鐘就拿到，其他人要等 10 分鐘。','另外兩家的店員不認識客人。','阿姨花了 6 年才記住。','只有阿姨一個人會。她一星期休息 2 天。')}`,'d','客人在乎，別家沒有，也很難學。只差一件事：其他店員還不會。'],
+[`<b>${VT[4]}</b>${q4('籃球隊 15 個人，練完球就來拿早餐，不用等。','別家沒有人做過。','你們花了 3 個月，才記下誰要加蛋、誰不吃花生。','卡片寫好了，每位店員都會照著做。')}`,'e','這是店裡真正的長處。熟客的口味，也可以照這個方法教給大家。']];
+const GC={a:'差不多一樣',b:'大約 2 倍',c:'將近 4 倍'};
+// ===== 第 4 步：競爭策略 =====
+const S4={
+a:['全部的客人都要，賣得比別家便宜',['會來，28 元最便宜','會來，但是要等 10 分鐘','菜單從 20 種減到 6 種。大滿一次買 12 家店的材料，成本比你更低'],'比便宜可以是好策略，但是<b>成本要真的比別家低</b>。大滿是連鎖店，有 12 家店，可以再降價，你不行。',0],
+b:['全部的客人都要，做得比別家特別',['不會來，45 元太貴','不會來，手工餅皮要等 15 分鐘','要多請一位會做餅皮的師傅'],'有人願意為了好吃多付錢。但是早上 8 點的校門口，大部分的人要的是快。',0],
+c:['只先照顧趕時間的熟客，讓他們不用等',['有些會去別家，35 元比較貴','會來，3 分鐘就拿到','熟客的人數有限，一天大約 180 份'],'<b>比較合適。</b>這是店裡本來就有的長處，別家也不容易學。代價是，你要接受有些客人不會來。',1],
+d:['賣得最便宜，也做得最特別',['嫌不夠便宜','嫌太慢，菜單太多，要等 15 分鐘','材料變貴，價錢卻變低'],'想省錢的人覺得不夠便宜，趕時間的人覺得太慢。兩邊都沒有做好。',0]};
+const R4=['想省錢的客人','趕時間的客人','代價'];
+const TO={l:'賣得比別人便宜',d:'做得比別人特別',f:'只照顧一小群人',m:'兩邊都想要'},TN={l:'成本領導（cost leadership）',d:'差異化（differentiation）',f:'集中（focus）',m:'卡在中間（stuck in the middle）'};
+const TQ=[['飲料店只賣 5 種茶，一次買半年的茶葉。一杯賣 25 元，還是有賺錢。','l','嚴格控制成本，所以價錢低也能賺錢。'],['咖啡店請比賽得獎的人來煮咖啡，一杯 150 元，還是很多人排隊。','d','客人覺得值得，願意付比較高的價錢。'],['自習室只租給準備考研究所的學生，開到半夜兩點。','f','先選比較小的一群客人，再決定要比便宜，還是比特別。'],['便當店用最貴的牛肉，又想賣全街最低的價錢。每賣一個，幾乎沒有賺錢。','m','Porter 認為，同時追求便宜和特別，<b>可能</b>兩邊都做不好。是「可能」，不是一定會失敗。']];
+const LO={b:'這一家店，要怎麼贏過同行？',c:'公司要做哪幾種生意？'},LN={b:'事業層級策略（business-level strategy）',c:'公司層級策略（corporate-level strategy）'};
+const LQ=[['「我們的蛋餅，要怎麼和早安吧不同？」','b','只看早餐店這一種生意。'],['「除了早餐店，要不要再開一家自助洗衣店？」','c','要決定做哪些生意，也可以不用只靠早餐賺錢。']];
+const YO={g:'往前衝',s:'守住現在的',d:'先縮小，想辦法活下來'},YN={g:'成長策略（growth）',s:'穩定策略（stability）',d:'防禦策略（defensive）'};
+const YQ=[['「明年再開兩家分店。」','g','要擴大生意。'],['「今年不開新店，先把熟客照顧好。」','s','要維持現在的客人和收入。這也比較接近晨光現在的情況。'],['「三家分店，有一家一直賠錢，先關掉那一家。」','d','生意遇到困難時，先減少損失。']];
+const HO={v:'我們為什麼要開這家店？',m:'我們要賣什麼，賣給誰？'},HN={v:'願景（vision）',m:'使命（mission）'};
+const HQ=[['「讓每個人的早晨，都有人記得他。」','v','說的是理想，所以很廣，沒有提到賣什麼。'],['「替趕著上課的熟客，3 分鐘做好現煎的早餐。」','m','寫出了賣什麼、賣給誰。策略就是要想：怎麼做到這件事，還要做得比別家好。']];
+// ===== 第 5 步：AI 和 SWOT =====
+const S5={
+a:['全部照 AI 說的做',['有一項寫錯：手機點餐不是優勢，三家都有','早安吧問了 AI，也要做「集點送飲料」','5 分鐘就做好'],'AI 沒有看過你店裡的資料，只能寫每一家早餐店都適用的話。三家都照做，又會變得一樣。',0],
+b:['不用 AI，自己重新寫',['店裡的事寫得很清楚，但是漏掉了便利商店','和別家不一樣','花了 5 小時'],'可以做，但是一個人想，很容易漏掉外面的事。',0],
+c:['請 AI 再多寫 20 個點子',['點子很多，不知道哪一個適合晨光','有 15 個點子，早安吧也可以做','花 2 小時，還是選不出來'],'點子變多了，但是沒有一個用到晨光自己的長處。',0],
+d:['用第 2、3 步找到的事，修改 AI 的表',['拿掉了手機點餐，加上熟客和籃球隊','寫的是晨光自己的事，別家不能照抄','花 1 小時，也要請店員一起看'],'<b>比較合適。</b>AI 幫你先寫一份，你再用店裡的資料檢查。代價是要自己先做過功課。',1]};
+const R5=['寫得對不對','和別家像不像','代價'];
+const WO={s:'優勢：店裡做得很好的事',w:'劣勢：店裡還沒有做好的事',o:'機會：外面對我們有利的事',t:'威脅：外面對我們不利的事'};
+const WQ=[['籃球隊的口味卡片，每位店員都會照著做','s','這是店裡面的事，四個問題都是「是」。'],['80 位熟客的口味，只有雅芬阿姨一個人記得','w','這是店裡面的事。本來可以變成長處，只是還沒有教會大家。'],['附近有 6 家雞蛋批發商可以選','o','這是外面的事，而且壓力很弱，可以比較價錢。'],['另外兩家也降到 30 元','t','這是外面的事，而且壓力很強。'],['隔壁有空店面，誰都可以來開早餐店','t','這是外面的事，而且壓力很強。']];
+const UO={a:'別家買得到一樣的 AI 嗎？',b:'我們有沒有別家沒有的資料？',c:'店員會不會和 AI 一起工作？'};
+const UQ=[['早安吧每個月付 6,000 元，就可以用同一套 AI 推薦系統。','a','買得到，所以只靠 AI 系統，很難贏過別家。'],['籃球隊 15 個人的口味，只有晨光有紀錄。','b','這是別家沒有的。但是要客人同意，才可以拿來用。'],['AI 推薦花生厚片給籃球隊的隊長。工讀生小如記得他不吃花生，就改成火腿蛋餅。','c','小如沒有照單全收，也沒有不用 AI。']];
+const LM={q:{1:'四格都寫滿了，表示什麼都想到了，可以開始做',2:'拿給店員看，問他們漏了什麼，再選一件最重要的先做',3:'表上的每一件事，都馬上開始做'},ok:2,f:{1:'寫滿了，還是可能漏掉。沒有人可以想到全部的事。',2:'<b>正確。</b>SWOT 寫得好不好，要看寫的人知道多少。它也<b>不會告訴你哪一件最重要</b>，要自己決定。',3:'店裡只有三位店員，做不完。SWOT 只是把事情列出來，還要自己選。'}};
+const GD={a:'彼此比較像',b:'彼此比較不像',c:'差不多'};
+// ===== 第 6 步：自己的「不同」。每一種不同有三組：別人怎麼做、我們怎麼做 =====
+const KD={w:'對象：照顧別人沒有照顧到的人',t:'時間或地點：在別人沒有做的時候或地方做',c:'內容：做別人沒有做的東西',s:'過程：讓參加的人更方便'};
+const KE={w:[['只教已經會的人','開一場給完全沒有學過的人'],['只找自己認識的人','請別系的同學一起來'],['不知道有人想來卻來不了','先問誰來不了，再替他想辦法']],
+t:[['都在晚上辦','中午再加辦一場短的'],['都在學校裡辦','到學校附近的社區辦'],['只辦一次，一次很久','分成三次，每次短一點']],
+c:[['內容都差不多','用這個地方自己的故事當內容'],['參加的人只能在旁邊看','讓參加的人自己動手做'],['用現成的東西','用自己做的東西']],
+s:[['要先填很多資料','到現場就可以參加'],['不會特別照顧第一次來的人','派一個人帶第一次來的人'],['辦完就結束了','把成果整理好，再送給參加的人']]};
+const HA={p:['人','例如：6 位社員中午都沒有課，已經一起練了兩個月'],e:['經驗','例如：去年辦過三次，知道哪裡會出錯'],d:['資料','例如：我們有去年 50 位參加的人寫的意見'],q:['願意幫忙的人或單位','例如：系學會答應借我們場地']};
+const GW={a:'第一次參加的同學',b:'沒有時間的同學',c:'別系的同學',d:'學校附近的居民'},GG={a:'學會一件新的事',b:'認識新的朋友',c:'看到我們的成果',d:'解決一個平常的困難'};
 const P5=['現況','目標','根據','時程','備案'];
-const rows=()=>{const c=S.c;return S.p8?P5.map((t,i)=>[t,i===1?`${V(c.goal)}\n和別人的不同：${V(c.f)}`:S.p8[i]]):[['目標',`${V(c.goal)}\n和別人的不同：${V(c.f)}`]]};
-const plan=()=>{const c=S.c;return [...(S.from==='ex'?['（這是範例練習，不是自己的企劃書）']:[]),`企劃書：${V(S.pt)}`,...rows().map(r=>`${r[0]}：${r[1]}`)].join('\n')};
-const inp=(id,ph)=>`<input type="text" id="${id}" style="width:100%;margin:4px 0 12px" value="${esc(id==='pt'?S.pt:S.c[id.slice(2)])}" placeholder="${ph}">`;
-const lab=(id,t)=>`<label for="${id}"><b>${t}</b></label>`;
-const verdict=()=>{const c=S.c;if(!c.a||!c.b)return '<p class="sub">兩個問題都回答以後，下面會告訴你接著要做什麼。</p>';
-if(c.a==='n')return '<p class="msg bad" aria-live="polite"><b>還不能寫進企劃書。</b>這個不同，就像牆上的公仔，參加的人不在乎。請在上面換一個他們在乎的不同，再回答第 1 題。</p>';
-if(c.a==='g')return '<p class="msg bad" aria-live="polite"><b>先去問 3 個人。</b>找 3 位可能會參加的人，問他：「有沒有這個不同，會不會影響你要不要來？」問完再回答第 1 題。</p>';
-if(c.b==='y')return '<p class="msg bad" aria-live="polite"><b>還不能寫進企劃書。</b>別人明天就能照做，就不算真正的不同。請在上面改寫「你們手上有什麼」，找出你們已經有、別人沒有的人、經驗、資料或合作對象，再回答第 2 題。</p>';
-return `<p class="msg" aria-live="polite"><b>可以寫進企劃書。</b>請把三格的內容寫成一兩句話。</p>${lab('c_f','寫成一兩句話（要寫出別人怎麼做、你們怎麼做，也要寫出為什麼你們做得到）')}${ta('c_f',c.f||'',false,'例如：別的社團都在晚上 7 點表演；我們中午在系館加演 15 分鐘，讓晚上要打工的同學也看得到。因為有 6 位社員中午都沒有課，已經一起練了兩個月。',4)}`};
-function p5(){pull();const c=S.c,e=KE[c.kind];return `<div class="story"><p class="role">你現在是：<b>你自己</b></p><p>早餐店的故事結束了，現在輪到你。</p><p>別人可能也在辦類似的活動。就像庭瑋在三家早餐店前面，參加的人也會想：<b>「為什麼要來你們這一個？」</b></p></div>
-${S.end?`<div class="card"><h2>你的「目標」</h2><div class="paper">${S.from==='ex'?'<p class="poor">這是範例練習，不是你自己的企劃書。</p>':''}<p style="font-size:19px"><b>企劃書：${esc(S.pt)}</b></p>${S.p8?'<p class="sub">其他四格，是你在第8章寫好的。</p>':''}<div class="scroll" style="margin:0"><table>${rows().map(r=>`<tr><th style="width:4.6em">${r[0]}</th><td style="white-space:pre-line">${esc(r[1])}</td></tr>`).join('')}</table></div></div><p><button class="main" data-do="cpplan">複製企劃書</button> <button data-do="edit">回去修改</button> ${S.from==='ex'?'<button data-do="own">換成自己想做的事</button>':''} <span id="cpp" class="sub" role="status"></span></p><p><b>接著要做一件事：</b>${S.p8?'把這一頁念給一位同學聽，請他說出你們和別人哪裡不同。說不出來，就把那一句改得更清楚。':'把「和別人的不同」加到第8章那一頁企劃書的「目標」後面。'}</p><p><b>請把它存起來。</b>企劃書寫到這裡，第10章開始寫執行表：誰負責什麼。</p><p class="sub" style="margin:0">兩個問題和判定的方式，是本工具的教學設計，不是研究結果。</p></div>
-<div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre id="rec">${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`
-:`<div class="card"><h2>先看一個例子：熱舞社成果展</h2><p>每個學期都有很多社團辦表演。熱舞社要說清楚，自己和別的社團哪裡不同。</p><div class="scroll"><table><tr><th>原本寫的</th><td><span class="poor">我們的表演很精彩，大家一定會喜歡。</span></td></tr><tr><th>別人怎麼做</th><td>別的社團都在晚上 7 點表演。</td></tr><tr><th>你們怎麼做</th><td>中午在系館加演 15 分鐘，讓晚上要打工的同學也看得到。</td></tr><tr><th>手上有什麼</th><td>有 6 位社員中午都沒有課，已經一起練了兩個月。</td></tr></table></div><p style="margin:0">原本那一句，每個社團都可以寫，看不出哪裡不同。改好以後，<b>別的社團想學，也要先找到人，再練兩個月</b>。<span class="sub">這個例子是假設的。</span></p></div>
-<div class="card"><h2>你想做的事</h2>${todo('看一看，或寫下這兩格。')}<p class="msg">${FROM[S.from]}</p>${lab('pt',S.from?'你想做什麼事？':'你最近想辦什麼活動，或想完成什麼事？')}${inp('pt','例如：熱舞社成果展')}${lab('c_goal','你想讓誰得到什麼？')}${ta('c_goal',c.goal,false,'例如：讓晚上要打工、想看卻來不了的同學，中午也看得到成果展',2)}${S.from==='ex'?'<button data-do="own">換成自己想做的事</button>':S.from?'':'<p style="margin:0"><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}</div>
-<div class="card"><h2>你想在哪裡和別人不同？</h2>${todo('選一個就好。不用每個地方都不同。')}<fieldset><legend>最想在哪裡不同？（選一個）</legend>${opts('kind',KD,c.kind)}</fieldset>${e?'':'<p class="sub" style="margin:0">選了以後，下面會告訴你接著要寫什麼。</p>'}</div>
-${e?`<div class="card"><h2>寫出哪裡不同</h2>${todo('寫下面三格。')}${lab('c_oth','別人通常怎麼做？（去看一個類似的活動，或問參加過的人）')}${inp('c_oth',e[0])}${lab('c_dif','你們要怎麼做？')}${inp('c_dif',e[1])}${lab('c_has','你們手上有什麼，所以做得到？（寫已經有的人、經驗、資料或合作對象）')}${inp('c_has',e[2])}</div>
-<div class="card"><h2>檢查你的「不同」</h2>${todo('回答兩個問題，看看能不能寫進企劃書。')}<fieldset><legend>1. 參加的人在乎這個不同嗎？（選一個）</legend>${opts('ca',{y:'在乎，我問過他們',g:'應該在乎，但是我還沒有問',n:'不在乎'},c.a)}</fieldset><fieldset><legend>2. 別人明天就能照做嗎？（選一個）</legend>${opts('cb',{n:'不能，要有我們手上的東西才做得到',y:'可以，誰都能做'},c.b)}</fieldset>${verdict()}${err}<button class="main" data-do="s5">寫好了</button></div>`:''}`}`}
-function md(){const c=S.c;return ['# 第9章 策略','','## 第 1 步 如果你是庭瑋',`送出時間：${S.t.s1||''}`,`怎麼選：${SAY[S.q1]}`,`想說的話：${S.w0}`,'','## 第 2 步 找店裡的長處',...P.map((p,i)=>`- ${p[0]} → ${K[S.k[i]]}（${S.k[i]===p[2]?'正確':'解答是'+K[p[2]]}）`),'','## 第 3 步 選一個做法',`決定：${mn[S.m]}（3 位客人，有 ${got(S.m)} 位會來）`,`理由：${S.w1}`,'','## 第 4 步 看研究，再決定三件事',`猜測：${GUESS[S.guess]}`,...F.map((p,i)=>`- ${p[0]} → ${A[S.f[i]]}（${fok(i)?'合適':'比較合適的是'+A[p[2]]}）`),`理由：${S.w2}`,'','## 第 5 步 寫自己的「不同」',`送出時間：${S.t.s5||''}`,plan(),'',`在哪裡不同：${KD[c.kind]||''}`,`別人怎麼做：${V(c.oth)}`,`我們怎麼做：${V(c.dif)}`,`手上有什麼：${V(c.has)}`].join('\n')}
+const NAMES=['先選一個方案','壓力從哪裡來','別人學不走的事','比便宜還是比特別','AI 的表要不要照做','再選一次，寫自己的'];
+const blank=()=>({v:2,step:1,max:1,a:{},one:{},pt:'',from:'',p8:null,o9:'',c:{goal:'',kind:''},end:false,t:{}});
+let S=blank(),notes={};
+const KEY='mgmt-ch9-preview-2',save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}},now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>',todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(n,o)=>`<div class="opts">${Object.entries(o).map(([k,t])=>`<label class="opt"><input type="radio" name="${n}" id="${n}_${k}" value="${k}" ${S.a[n]===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const pick=(n,q,o)=>`<fieldset><legend>${q}（選一個）</legend>${opts(n,o)}</fieldset>`;
+const fb=(ok,t)=>`<p class="msg${ok?'':' bad'}" aria-live="polite">${t}</p>`;
+const quiz=(n,q,Q)=>pick(n,q,Q.q)+(S.a[n]?fb(+S.a[n]===Q.ok,Q.f[S.a[n]]):'');
+const ord=(o,k)=>k.split('').map(x=>[x,o[x]]),two=(o,k)=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,`<b>${m[0]}</b><br><span class="sub">${m[1]}</span>`])),nm=(o,k='abcd')=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,m[0]]));
+const cl=(b,t)=>`<span class="${b?'good':'poor'}">${t}</span>`,tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const go=t=>err+`<button class="main" data-do="next">${t}</button>`;
+const BR=(c,ch)=>`<p class="sub">${c?c+' ':''}Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i> (${/、/.test(ch)?'Chapters '+ch.replace('、',' & '):'Chapter '+ch}). OpenStax.</p>`;
+const has=(...k)=>k.every(x=>S.a[x]);
+// 一題一題配對。N 是答對以後才介紹的正式名稱
+const match=(L,p,q,O,N)=>L.map((t,i)=>{const k=S.a[p+i],ok=k===t[1];return `<div class="ai"><p>${t[0].includes('<b>')?t[0]:`<b>${t[0]}</b>`}</p>${pick(p+i,q,O)}${k?fb(ok,`${ok?'<b>正確。</b>':`比較合適的是<b>「${O[t[1]]}」</b>。`}${N?`正式的名稱是<b>${N[t[1]]}</b>。`:''}${t[2]||''}`):''}</div>`}).join('');
+const res=(R,x)=>tb(['看什麼','結果'],R.map((r,i)=>[`<b>${r}</b>`,x[i]]));
+const out=(R,x,ok,t)=>`<div aria-live="polite">${res(R,x)}<p class="msg${ok?'':' bad'}">${t}</p></div>`;
 
-const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>三家早餐店、人物、日期和所有數字都是假設的。</li><li>五件事都沒有通過四個問題，學生才會發現：長處也要先準備好。</li><li>「把口味寫成卡片」比較合適，但是思妤不會來，因為不能讓每個人都滿意。</li><li>第 4 步的三件事換成新題目：AI 想的集點活動、辣醬、籃球隊的早餐。原本想放的換招牌拿掉了，因為答案太明顯。</li><li>兩篇論文的數字都和全文核對過。</li><li>第 5 步會自動帶入第1到8章寫過的內容，要用同一個瀏覽器。範例練習的內容不會帶過來。第8章已經寫好五格，最後會合成一整頁。</li><li>「應該在乎，但是還沒有問」不能送出，要先問 3 個人。3 個人是本工具訂的，沒有文獻依據。</li><li>五力分析、SWOT 表、公司層級策略沒有放，因為和這一章的那句話比較遠。</li></ul></div></details>`;
+const DOI=u=>`<a href="https://doi.org/${u}">https://doi.org/${u}</a>`;
+const sc=()=>'<p class="role">你現在是：<b>「晨光早餐店」的店長</b></p>';
+const five=()=>{const t=(x,y,a,b,c)=>`<g><rect x="${x-62}" y="${y-24}" width="124" height="48" rx="8" fill="${c}"/><text x="${x}" y="${y-4}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${a}</text><text x="${x}" y="${y+15}" text-anchor="middle" font-size="13" fill="#fff">${b}</text></g>`,R='#993c1d',G='#0f6e56',B='#5f5a2a';return `<svg class="org" viewBox="0 0 420 220" role="img" aria-label="五種壓力：中間是同業競爭，很強；上面是新進入者，很強；下面是替代品，中等；左邊是供應商，很弱；右邊是買方，很強"><path d="M210 52V86M210 134V168M130 110H148M272 110H290" stroke="currentColor" stroke-width="2"/>${t(210,28,'新進入者','很強',R)+t(210,110,'同業競爭','很強',R)+t(210,192,'替代品','中等',B)+t(66,110,'供應商','很弱',G)+t(354,110,'買方','很強',R)}</svg>`};
+function p1(){const m=S.a.m1;return `<div class="story">${sc()}<p>晨光開在大學的校門口，賣蛋餅和飲料。旁邊還有兩家早餐店：<b>大滿</b>是連鎖店，一共有 12 家；<b>早安吧</b>去年才開。三家賣的東西差不多。</p><p>你的店裡有三位店員：</p><ul><li><b>雅芬阿姨</b>，做了 6 年，負責煎蛋餅，也認識很多熟客。</li><li><b>阿哲</b>，負責飲料和手機訂單。</li><li><b>小如</b>，工讀生，大一學生，負責包裝和收錢。</li></ul></div>${PICS}
+<div class="story"><ul><li><b>2027 年 4 月 12 日（星期一）：</b>三家的蛋餅都賣 35 元。一份的材料是 20 元，所以賣一份賺 15 元。你一天賣 200 份，賺 <b>3,000 元</b>。</li><li><b>4 月 19 日（星期一）：</b>你想多賣一點，先降到 30 元，賣一份賺 10 元。客人變多了，一天賣 250 份，可是只賺 <b>2,500 元</b>。</li><li><b>4 月 26 日（星期一）：</b>大滿和早安吧也降到 30 元。你又回到一天賣 200 份，只賺 <b>2,000 元</b>。</li></ul><p>小如問你：「客人和以前一樣多，為什麼錢愈賺愈少？」</p><p>你也想不通：<b>「別家馬上就跟著降價，我要靠什麼贏過別家？」</b></p></div>
+<div class="card"><h2>接下來，你要怎麼做？</h2><p>店裡的人和錢都不多，只能先做一件事，做到 <b>6 月 4 日（星期五）</b>。</p>${todo('先憑你現在的想法選一個。最後一步會再選一次，看看你有沒有改變。')}${pick('m1','你選哪一個方案？',two(M,'abcd'))}${m?fb(1,`你先選了<b>「${M[m][0]}」</b>。選得好不好，第 6 步會看到結果。現在先看看，壓力是從哪裡來的。`):''}${go('下一步：壓力從哪裡來')}</div>`}
+
+function p2(){const x=S2[S.a.s2],ok=has('f0','f1','f2','f3','f4');return `<div class="story">${sc()}<p><b>4 月 27 日（星期二）</b>，你站在店門口看了一個早上，把看到和聽到的事寫下來。</p></div>
+<div class="card"><h2>這些壓力，是從哪裡來的？</h2><p>你一直以為，對手只有大滿和早安吧。其實壓力不只一種。</p>${todo('每件事選一種壓力。五個答案各用一次。')}${match(FQ,'f','這是哪一種壓力？',FO,FN)}${ok?`<div class="chk"><h3 style="margin-top:0">晨光的五種壓力</h3><div class="split">${five()}<div><p><b>五力分析</b>（Porter’s Five Forces）是指：看一個產業裡的五種力量有多強，用來判斷公司可以賺多少錢（Bright 等人, 2019）。<span class="sub">就是看看四周，有誰會讓你賺得更少。</span></p></div></div></div>${quiz('wk','哪一種壓力，可以最後再處理？',WK)}`:''}</div>
+<div class="card"><h2>這是競爭者，還是替代品？</h2>${todo('每件事選一個。')}${match(RQ,'r','這是哪一種？',RO,0)}</div>
+<div class="card"><h2>為什麼壓力這麼強？</h2>${todo('每件事，回答的是哪一個問題？兩個答案各用一次。')}${match(BQ,'b','這件事回答哪一個問題？',BO,BN)}</div>
+<div class="card"><h2>要先處理哪一件事？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價。')}${pick('s2','你選哪一個方案？',nm(S2))}${x?out(R2,x[1],x[3],x[2]):''}</div>
+<div class="card">${BR('五力分析、替代品、進入障礙和轉換成本：','8')}<p class="sub">早餐店的故事、壓力的強弱和四個方案的結果，都是教學設計。</p>${go('下一步：找出別人學不走的事')}</div>`}
+
+function p3(){const a=S.a,x=S3[a.s3],g=a.gc,ok=has('v0','v1','v2','v3','v4');return `<div class="story">${sc()}<p><b>4 月 28 日（星期三）</b>，外面的壓力看清楚了。現在換看自己：晨光有什麼，是別家學不走的？</p><p>做水電的鄰居阿國來吃早餐，他說：「買一台最新的煎台，你們就贏了！」</p></div>
+<div class="card"><h2>30,000 元，要花在哪裡？</h2><p>店裡存了 30,000 元，只夠做一件事。</p>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${pick('s3','你選哪一個方案？',nm(S3))}${x?out(R3,x[1],x[3],x[2]):''}</div>
+<div class="card"><h2>先分清楚：「有的東西」和「會做的事」</h2>${todo('每件事選一個。')}${match(ZQ,'z','這是哪一種？',ZO,ZN)}</div>
+<div class="card"><h2>店裡的五件事，哪一件是真正的長處？</h2><p>店長常常覺得自己的店很特別。一題一題問，才知道哪一件事別家真的學不走。</p>${todo('照順序看四個問題，找出第一個有問題的地方。五個答案各用一次。')}${match(VQ,'v','最先遇到的問題是哪一個？',VO,0)}${ok?`<div class="msg"><p><b>你剛才問的四個問題，叫做 VRIO。</b></p><p style="margin:0"><b>VRIO</b> 是評估公司資源和能力的工具，依序看四件事：有沒有價值（value）、是不是少見（rarity）、是不是很難模仿（imitation）、公司有沒有組織好（organization）。四題都是「是」，才可以成為競爭優勢的來源（Bright 等人, 2019）。<span class="sub" style="color:inherit">就是檢查手上的東西，別人學不學得走，自己用不用得上。</span></p></div><p><b>競爭優勢</b>（competitive advantage）是指：和競爭者相比，能吸引更多顧客、賺到更多利潤，或替股東帶來更多價值（Bright 等人, 2019）。<span class="sub">就是客人有理由選你，不選隔壁。</span></p>`:''}</div>
+<div class="card"><h2>研究怎麼說：買設備，還是培養人？</h2><p>研究人員整理了 125 篇研究，一共有 29,561 個組織。他們比較：組織有的東西，和組織的表現（例如獲利、銷售成長），關係有多強。</p>${todo('先猜，再看結果。')}${pick('gc','「人」和表現的關係，是「設備」這類看得到的東西的幾倍？',GC)}
+${g?`<div aria-live="polite">${fb(g==='c',g==='c'?'<b>你猜對了。</b>「人」的關係，將近 4 倍。':`你猜的是「${GC[g]}」，答案是<b>將近 4 倍</b>。`)}<p>下面的數字愈大，表示和組織表現的關係愈強；0 表示沒有關係。</p>${tb(['組織有什麼','和表現的關係'],[['看得到的東西，例如設備',cl(0,'0.08')],['看不到的東西，例如名聲','0.24'],['<b>人，例如員工的能力</b>',cl(1,'0.30')]])}<p>研究人員也照「有沒有價值、別人難不難學」，分成兩組：</p>${tb(['組織有的東西','和表現的關係'],[['沒有價值，或別人容易學',cl(0,'0.12')],['<b>有價值，而且別人很難學</b>',cl(1,'0.26')]])}<p class="msg"><b>那又如何？</b>花錢以前，先問：<b>「別家花一樣的錢，買得到一樣的東西嗎？」</b>買得到，就很難靠它贏過別家。阿國說的煎台，就是買得到的東西。</p>
+<details><summary>想多了解這個研究</summary><div>${tb(['比較什麼','結果','準則','判定'],[['有價值而且難學（0.26）和不符合的（0.12）','p &lt; .01','p &lt; .10','有明顯的差別'],['人（0.30）和看得到的東西（0.08）','p &lt; .01','p &lt; .10','有明顯的差別'],['看不到的東西（0.24）和看得到的東西（0.08）','p &lt; .01','p &lt; .10','有明顯的差別']])}<ul><li>研究看的是關係，不能證明有了這些東西，表現就一定會變好。</li><li>0.26 不是很大的數字。除了長處，還有很多事會影響表現。</li><li>研究人員沒有檢查「公司有沒有組織好」，也沒有另外檢查「是不是少見」。</li><li>「人」和「看得到的東西」這個比較，是研究人員後來加做的。</li><li>研究的不是早餐店，用在早餐店是推論。設備、名聲和員工的能力，是本工具舉的例子。</li></ul></div></details><p class="sub">Crook, T. R., Ketchen, D. J., Jr., Combs, J. G., &amp; Todd, S. Y. (2008). Strategic resources and performance: A meta-analysis. <i>Strategic Management Journal, 29</i>(11), 1141–1154. ${DOI('10.1002/smj.703')}</p></div>`:''}</div>
+<div class="card">${BR('資源與能力、VRIO 和競爭優勢：','8')}<p class="sub">四個方案的結果是教學設計。</p>${go('下一步：要比便宜，還是比特別')}</div>`}
+
+function p4(){const x=S4[S.a.s4];return `<div class="story">${sc()}<p><b>4 月 29 日（星期四）</b>，打烊以後，你和三位店員開會。</p><p>阿哲說：「我們要比別家便宜！」雅芬阿姨說：「我們要比別家好吃！」小如說：「不能兩個都要嗎？」</p></div>
+<div class="card"><h2>晨光要怎麼和別家競爭？</h2>${todo('選一個方案，看看兩種客人會不會來。可以多比較幾個。')}${pick('s4','你選哪一個方案？',nm(S4))}${x?out(R4,x[1],x[3],x[2]):''}${S.a.s4==='c'?`<p><b>策略定位</b>（strategic positioning）是指：公司看過外面的競爭和自己的長處以後，決定要怎麼服務顧客、怎麼和別人競爭（Bright 等人, 2019）。<span class="sub">就是先選好位置，讓客人知道你和別家哪裡不同。</span>要回答四件事：</p>${tb(['要決定什麼','晨光的答案'],[['怎麼競爭','只先照顧一群人，做別家沒有做的事'],['賣什麼','不用等的現煎蛋餅'],['賣給誰','趕著上課的熟客'],['在哪裡賣','大學的校門口']])}`:'<p class="sub">也看看第三個方案，下面會多一張表。</p>'}</div>
+<div class="card"><h2>別的店，用的是哪一種策略？</h2>${todo('每家店選一個。四個答案各用一次。')}${match(TQ,'t','這家店的做法是哪一種？',TO,TN)}</div>
+<div class="card"><h2>你在想「一家店」，還是「整家公司」？</h2><p>生意變大以後，要決定的事也不一樣。</p>${todo('每句話選一個。')}${match(LQ,'l','這句話在決定什麼？',LO,LN)}</div>
+<div class="card"><h2>要往前衝，還是先守住？</h2>${todo('每句話選一個。三個答案各用一次。')}${match(YQ,'y','這是哪一種方向？',YO,YN)}</div>
+<div class="card"><h2>貼在牆上的兩句話，有什麼不同？</h2><p>小如想在牆上貼兩句話，讓客人認識晨光。</p>${todo('每句話選一個。')}${match(HQ,'h','這句話在回答哪一個問題？',HO,HN)}</div>
+<div class="card">${BR('三種競爭策略、卡在中間和策略定位（第 8 章）；策略的層級和方向、願景和使命（第 9 章）：','8、9')}<p class="sub">四個方案的結果是教學設計。</p>${go('下一步：AI 寫的表，要不要照做')}</div>`}
+
+function p5(){const a=S.a,x=S5[a.s5],g=a.gd,ok=has('w0','w1','w2','w3','w4');return `<div class="story">${sc()}<p><b>4 月 30 日（星期五）</b>，你想把這幾天找到的事，整理成一張表。你問 AI：「我在大學旁邊開早餐店，請幫我寫 SWOT，再給我一個建議。」</p></div>
+<div class="card"><h2>AI 寫的表</h2><p><b>SWOT</b> 是把四種事放在一起看的工具：公司內部的優勢（strengths）和劣勢（weaknesses），公司外部的機會（opportunities）和威脅（threats）（Bright 等人, 2019）。<span class="sub">就是自己好的、不好的，外面好的、不好的，各寫一格。</span></p>${tb(['哪一格','AI 寫的'],[['優勢','有手機點餐，很方便'],['劣勢','價錢沒有比別家低'],['機會','愈來愈多人想吃健康的早餐'],['威脅','附近有很多早餐店'],['<b>AI 的建議</b>','集滿 10 點，送一杯飲料']])}${todo('選一個方案，馬上看到結果。')}${pick('s5','這張表，你要怎麼用？',nm(S5))}${x?out(R5,x[1],x[3],x[2]):''}</div>
+<div class="card"><h2>用你找到的事，重新寫一張</h2><p>先問：這是<b>店裡面</b>的事，還是<b>外面</b>的事？再問：對我們有利，還是不利？</p>${todo('把第 2、3 步找到的五件事，放進四格。有一格會用到兩次。')}${match(WQ,'w','要放進哪一格？',WO,0)}${ok?`<div class="chk"><h3 style="margin-top:0">晨光自己的 SWOT</h3>${tb(['','有利','不利'],[['<b>店裡面</b>','<b>優勢：</b>籃球隊的口味卡片','<b>劣勢：</b>熟客的口味，只有雅芬阿姨記得'],['<b>外面</b>','<b>機會：</b>有 6 家雞蛋批發商可以選','<b>威脅：</b>另外兩家也降價；隔壁可能有新的店']])}<p class="msg"><b>把四格連起來，就是策略：</b>用籃球隊卡片的方法（優勢），把熟客的口味教給每位店員（改善劣勢），讓客人不會只看價錢（面對威脅）。這是一個可能的答案，不是唯一的答案。</p><p class="sub">怎麼放：壓力強的放威脅，壓力弱的放機會；四個問題都是「是」的放優勢，只差店裡沒有準備好的放劣勢。便利商店的壓力中等，先觀察。手機點餐和公仔先不放。這個放法是教學設計。</p></div>`:''}</div>
+<div class="card"><h2>表寫好了，接下來呢？</h2>${quiz('lm','你要怎麼做？',LM)}</div>
+<div class="card"><h2>用 AI 以前，先問三個問題</h2>${todo('每件事，回答的是哪一個問題？三個答案各用一次。')}${match(UQ,'u','這件事回答哪一個問題？',UO)}</div>
+<div class="card"><h2>研究怎麼說：大家都問 AI，會怎麼樣？</h2><p>兩位研究人員請 293 個人寫很短的故事，一篇只有 8 句話。有些人完全自己想，有些人可以先看 AI 給的點子，最多看 5 個。再請另外 600 個人評分。</p><p>一篇一篇看，可以看 5 個 AI 點子的人，故事比較新奇，也比較有用。</p>${todo('先猜，再看結果。')}${pick('gd','把可以看 AI 點子的人寫的故事，全部放在一起看，會怎麼樣？',GD)}
+${g?`<div aria-live="polite">${fb(g==='a',g==='a'?'<b>你猜對了。</b>故事彼此比較像。':`你猜的是「${GD[g]}」，答案是<b>彼此比較像</b>。`)}${tb(['怎麼看','可以看 5 個 AI 點子的人，和完全自己想的人比'],[['一篇一篇看',cl(1,'故事的新奇程度高 8.1%，有用程度高 9.0%')],['全部放在一起看',cl(0,'故事彼此比較像')]])}<p class="msg"><b>那又如何？</b>AI 的點子可能不錯，但是別家也會得到差不多的點子。用 AI 的建議以前，先問：<b>「別家問 AI，會不會得到一樣的答案？」</b>會的話，就要加上只有自己才有的資料。</p>
+<details><summary>想多了解這個研究</summary><div>${tb(['和完全自己想的人比','最多可以看 5 個點子','準則','判定'],[['新奇程度','高 8.1%，p &lt; .001','p &lt; .10','有明顯的差別'],['有用程度','高 9.0%，p &lt; .001','p &lt; .10','有明顯的差別'],['故事彼此相似的程度（0 到 100 分）','多 0.718 分，p = .003','p &lt; .10','有明顯的差別']])}<ul><li>要不要看 AI 的點子，由寫故事的人自己決定。</li><li>完全自己想的故事，相似分數最高和最低只差 8.10 分，0.718 分是這個差距的 8.9%。</li><li>研究的是寫故事，也不能和 AI 來回討論。用在早餐店是推論。</li></ul></div></details><p class="sub">Doshi, A. R., &amp; Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. <i>Science Advances, 10</i>(28), eadn5290. ${DOI('10.1126/sciadv.adn5290')}</p></div>`:''}</div>
+<div class="card">${BR('SWOT 和它的限制：','8')}<p class="sub">AI 寫的表、四個方案的結果和三個問題是教學設計。</p>${go('最後一步：再選一次')}</div>`}
+// ===== 帶入前面幾章，也帶入舊版第9章寫過的「不同」。範例練習（from 是 ex）不帶；目標只帶同一件事的 =====
+const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)&&k!==KEY).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;return {pt,f:n===9?V(x.c?.f):'',goal:V(n===8?x.w?.[1]:n===5?x.c?.f:n>5?x.c?.goal:''),w:n===8&&x.end?[0,1,2,3,4].map(i=>V(x.w?.[i])):null}}catch(e){}}};
+const pull=()=>{const c=S.c;if(S.end||S.from||V(S.pt))return;const o=[8,9,7,6,5,4,3,2,1].map(old).filter(Boolean);if(!o.length)return;S.pt=o[0].pt;const L=o.filter(x=>x.pt===S.pt);c.goal=L.find(x=>x.goal)?.goal||'';S.p8=L.find(x=>x.w)?.w||null;S.o9=L.find(x=>x.f)?.f||'';S.hg=!!c.goal;S.from=c.goal?'all':'some'};
+const FROM={all:'你想做的事和目標，已經從前面幾章帶過來。想改可以直接改。',some:'你想做的事，已經從前面幾章帶過來。其他的用選的就可以。',ex:'<b>這是範例，不是你自己的企劃書。</b>','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。寫下活動名稱，其他大部分用選的。'};
+// 用選的內容合成句子，存在 c（goal、kind、oth、dif、has、f），格式和舊版相同
+const tail=s=>V(s).replace(/[。，、；\s]+$/,'');
+const comp=()=>{const c=S.c,a=S.a,e=KE[a.kd]?.[a.kp];c.kind=a.kd||'';if(!S.hg)c.goal=GW[a.gw]&&GG[a.gg]?`讓${GW[a.gw]}${GG[a.gg]}。`:'';c.oth=e?.[0]||'';c.dif=e?.[1]||'';c.a=a.ca||'';c.b=a.cb||'';const t=tail(c.has);c.f=e&&t?`別人通常${e[0]}，我們要${e[1]}。我們做得到，因為${/^[0-9]/.test(t)?' ':''}${t}。`:''};
+const rows=()=>{const c=S.c,g=[V(c.goal),c.f?`和別人的不同：${c.f}`:''].filter(Boolean).join('\n');return S.p8?P5.map((t,i)=>[t,i===1?g:S.p8[i]]):[['目標',g]]};
+const sheet=()=>`<div class="paper"><p style="font-size:19px"><b>企劃書：${esc(V(S.pt))||'（還沒有名稱）'}</b></p>${S.from==='ex'?'<p class="poor">這是範例練習，不是你自己的企劃書。</p>':''}${S.p8?'<p class="sub">其他四格，是你在第8章寫好的。</p>':''}<div class="scroll" style="margin:0"><table>${rows().map(r=>`<tr><th style="width:4.6em">${r[0]}</th><td style="white-space:pre-line">${esc(r[1])||'<span class="sub">還沒有寫</span>'}</td></tr>`).join('')}</table></div></div>`;
+const plan=()=>[...(S.from==='ex'?['（這是範例練習，不是自己的企劃書）']:[]),`企劃書：${V(S.pt)}`,...rows().map(r=>`${r[0]}：${r[1]}`)].join('\n');
+const QS=[[FQ,'f',FO],[RQ,'r',RO],[BQ,'b',BO],[ZQ,'z',ZO],[VQ,'v',VO],[TQ,'t',TO],[LQ,'l',LO],[YQ,'y',YO],[HQ,'h',HO],[WQ,'w',WO],[UQ,'u',UO]];
+const SCORE=()=>{const L=QS.flatMap(([Q,p])=>Q.map((t,i)=>[p+i,t[1]]));return [L.filter(([k,v])=>S.one[k]===v).length,L.length]};
+const sec=(i,q,h)=>`<div class="chk"><h3 style="margin-top:0">${i}. ${q}</h3>${h}</div>`;
+const form=()=>{const a=S.a,c=S.c,K=KE[a.kd];return `<div class="card"><h2>換你：你和別人有什麼不同？</h2><p>很多社團都在辦活動。參加的人也會想：<b>「為什麼要來你們這一個？」</b></p><p class="msg">${FROM[S.from]}</p><label for="pt"><b>你想做什麼事？</b></label><input type="text" id="pt" style="width:100%;margin:4px 0 12px" value="${esc(S.pt)}" placeholder="例如：熱舞社成果展">${S.from==='ex'?'<p><button data-do="own">換成自己想做的事</button></p>':S.from?'':'<p><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}${S.o9?`<details><summary>你以前寫過的「不同」</summary><div><p>${esc(S.o9)}</p></div></details>`:''}
+${sec(1,'你想讓誰，得到什麼？',S.hg?`<label for="c_goal"><b>這是你以前寫的目標，可以直接改</b></label><textarea id="c_goal" rows="3">${esc(c.goal)}</textarea>`:pick('gw','你想讓誰參加？',GW)+pick('gg','他可以得到什麼？',GG))}
+${sec(2,'你想在哪裡和別人不同？',pick('kd','選一個就好，不用每個地方都不同。你選哪一個？',KD)+(K?pick('kp','別人通常怎麼做？你要怎麼做？',Object.fromEntries(K.map((e,i)=>[i,`<span class="sub">別人${e[0]}</span><br><b>我們${e[1]}</b>`]))):''))}
+${sec(3,'你們手上有什麼，所以做得到？',`<p>寫已經有的，不要寫以後才要找的。</p>${pick('ha','你們有哪一種？',nm(HA,'pedq'))}${HA[a.ha]?`<label for="c_has"><b>寫清楚一點：</b></label><input type="text" id="c_has" style="width:100%;margin:4px 0 12px" value="${esc(c.has)}" placeholder="${HA[a.ha][1]}">`:''}`)}
+<div class="chk"><h3 style="margin-top:0">你的「目標」</h3><div id="sent">${sheet()}</div>${pick('ca','參加的人在乎這個不同嗎？',{y:'在乎，我問過他們',g:'應該在乎，但是我還沒有問',n:'不在乎'})}${a.ca==='g'?fb(0,'可以先寫下來。完成以後，去問 3 個可能會參加的人。'):a.ca==='n'?fb(0,'這就像牆上的公仔，很特別，但是沒有人在乎。請在第 2 題換一個不同，再選一次。'):''}${pick('cb','別人明天就能照做嗎？',{n:'不能，要有我們手上的東西才做得到',y:'可以，誰都能做'})}${a.cb==='y'?fb(0,'別人明天就能照做，就不算真正的不同。請改第 3 題，找出你們已經有、別人沒有的東西，再選一次。'):''}</div>
+${err}<button class="main" data-do="fin">完成我的「不同」</button><p class="sub" style="margin:10px 0 0">兩個檢查的問題，來自 VRIO 的「有沒有價值」和「是不是很難模仿」。選項是教學設計。</p></div>`};
+function p6(){pull();comp();const a=S.a,m=a.m2,s=SCORE();return `<div class="story">${sc()}<p>現在，<b>回到 4 月 26 日（星期一）</b>，三家都降到 30 元的那一天。如果可以再選一次，你會怎麼做？</p></div>
+<div class="card"><h2>再選一次</h2><p>第 1 步，你選的是<b>「${M[a.m1]?.[0]||''}」</b>。</p>${pick('m2','這一次，你要怎麼做？',two(M,'abcd'))}${m?`<div aria-live="polite"><h3>6 月 4 日（星期五）的結果</h3><p class="sub">4 月 26 日，一天賣 200 份，賺 2,000 元。</p>${res(MR,M[m][2])}<p class="msg${M[m][4]?'':' bad'}">${M[m][3]}</p><p>${a.m1===m?'你兩次選一樣的方案。':`你從「${M[a.m1]?.[0]}」改成「${M[m][0]}」。`}想一想：前面哪一件事，最影響你這次的決定？</p></div>
+<details><summary>比較四個方案</summary><div>${tb(['方案',...MR],Object.values(M).map(x=>[`<b>${x[0]}</b>`,...x[2]]))}<p>如果你的成本真的比別家低很多，降價也可以是好方法。晨光沒有這個條件。</p><p class="sub">結果是教學設計。算法是：一份賺的錢 × 一天賣幾份；AI 推薦系統每個月 6,000 元，一天是 200 元。</p></div></details>
+<p>這一章有 ${s[1]} 題配對題，你第一次就選對 <b>${s[0]}</b> 題。</p>`:''}</div>
+${m?`<div class="story"><p><b>這一章只要記住一句話：別人馬上就能照做的，不算真正的不同。</b></p></div>
+${S.end?`<div class="card"><h2>你的企劃書</h2>${sheet()}<p><button class="main" data-do="cpplan">複製企劃書</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p style="margin:0"><b>接著要做一件事：</b>${a.ca==='g'?'找 3 個可能會參加的人，問他：「有沒有這個不同，會不會影響你要不要來？」':'念給一位同學聽，請他說出你們和別人哪裡不同。他說不出來，就改得更清楚。'}${S.p8?'':'再把這一格加到第8章企劃書的「目標」。'}第10章開始寫執行表：誰負責什麼。</p></div><div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:form()}`:''}`}
+function md(){const a=S.a,nmv=(p,i,t)=>p==='v'?VT[i]:t[0].replace(/<[^>]+>/g,''),L=([Q,p,O])=>Q.map((t,i)=>`- ${nmv(p,i,t)} → ${O[t[1]]}（${S.one[p+i]===t[1]?'第一次就選對':'第一次選的是別的答案'}）`),q=(...n)=>n.flatMap(i=>L(QS[i]));return ['# 第9章 策略',`完成時間：${S.t.end||''}`,'','## 兩次選擇',`- 第一次：${M[a.m1]?.[0]||''}`,`- 第二次：${M[a.m2]?.[0]||''}`,'','## 壓力從哪裡來',`- ${S2[a.s2]?.[0]||''}`,...q(0,1,2),'','## 別人學不走的事',`- ${S3[a.s3]?.[0]||''}`,...q(3,4),'','## 比便宜還是比特別',`- ${S4[a.s4]?.[0]||''}`,...q(5,6,7,8),'','## AI 的表要不要照做',`- ${S5[a.s5]?.[0]||''}`,...q(9,10),`- 表寫好以後：${LM.q[a.lm]||''}`,'','## 企劃書',plan()].join('\n')}
+
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>早餐店、人物、日期、數字和結果都是假設的。沿用舊版的晨光早餐店，故事重新寫過。</li><li>Crook 等人（2008）和 Doshi 與 Hauser（2024）的數字，沿用舊版已和全文核對的數字。</li><li>比較合適的方案，賺的錢也沒有回到原來的 3,000 元，因為好的策略也有代價。</li><li>每個配對題可以一直換答案，計分只看第一次選的。</li><li>第 6 步自動帶入第1到8章的內容，也會顯示舊版第9章寫過的「不同」。範例練習不會帶過來。</li><li>「參加的人在不在乎」如果還沒有問，也可以完成，但是會提醒去問 3 個人。</li><li>沒有放：策略管理的五項活動、策略群組、讓 AI 變成公司專用的三種活動、生成式 AI 的五個管理項目、真實公司的案例。</li></ul></div></details>`;
 function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
-$('app').innerHTML=[p1,p2,p3,p4,p5][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p>${ta('note',notes[S.step],false,'例如：故事太長、這個說法看不懂',3)}<div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+$('app').innerHTML=[p1,p2,p3,p4,p5,p6][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p><textarea id="note" rows="3" placeholder="例如：故事太長、這個說法看不懂">${esc(notes[S.step])}</textarea><div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
 if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
 const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
-const next=n=>{S.max=Math.max(S.max,n);S.step=n;draw(true)};
-const to=sel=>{draw();[...document.querySelectorAll('main h2')].find(x=>x.textContent.startsWith(sel))?.scrollIntoView({block:'start'})};
 const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const ALLQ=p=>QS.find(x=>x[1]===p)[0].map((_,i)=>p+i);
+const NEED=[[],['m1'],[...ALLQ('f'),'wk',...ALLQ('r'),...ALLQ('b'),'s2'],['s3',...ALLQ('z'),...ALLQ('v'),'gc'],['s4',...ALLQ('t'),...ALLQ('l'),...ALLQ('y'),...ALLQ('h')],['s5',...ALLQ('w'),'lm',...ALLQ('u'),'gd']];
+const miss=ks=>{const k=ks.find(x=>!S.a[x]);if(!k)return 0;const l=document.querySelector(`input[name="${k}"]`)?.closest('fieldset');say(`還有題目沒有選：${l?.querySelector('legend').textContent.replace('（選一個）','')||''}`);l?.scrollIntoView({block:'center'});l?.querySelector('input').focus({preventScroll:true});return 1};
+const bad=(id,t)=>{say(t);const e=$(id);e?.scrollIntoView({block:'center'});e?.focus({preventScroll:true});return 1};
 const DO={
-s1(){if(!S.q1)return say('請先選一個想法。');if(!S.w0.trim())return say('請寫一句話。');S.t.s1=now();next(2)},
-s2(){const m=P.findIndex((p,i)=>!S.k[i]);if(m>=0)return say(`第 ${m+1} 件事還沒有選。`);S.s2=2;to('店裡的五件事')},
-s3(){next(3)},
-s4(){if(!S.w1.trim())return say('請寫下理由。');next(4)},
-guess(){if(!S.guess)return say('先猜一個答案。');S.s4=2;to('「人」的關係')},
-fin(){const m=F.findIndex((p,i)=>!S.f[i]);if(m>=0)return say(`第 ${m+1} 件事還沒有選。`);if(!S.w2.trim())return say('請寫下理由。');S.s4=3;to('你的結果')},
-redo(){S.s4=2;to('這三件事')},
-s5a(){next(5)},
-s5(){const c=S.c;if(!V(S.pt))return say('請寫下你想做什麼事。');const m=[['goal','你想讓誰得到什麼'],['oth','別人通常怎麼做'],['dif','你們要怎麼做'],['has','你們手上有什麼，所以做得到']].find(x=>!V(c[x[0]]));if(m)return say(`還沒有寫「${m[1]}」。`);if(!c.a||!c.b)return say('還有問題沒有回答。');if(c.a==='n')return say('請先換一個參加的人在乎的不同，再回答第 1 題。');if(c.a==='g')return say('請先問 3 個人，再回答第 1 題。');if(c.b==='y')return say('請先改寫「你們手上有什麼」，再回答第 2 題。');if(!V(c.f))return say('請寫成一兩句話。');S.end=true;S.t.s5=now();to('你的「目標」')},
-ex(){S.pt='熱舞社成果展';S.c.goal='讓晚上要打工、想看卻來不了的同學，中午也看得到成果展。';S.from='ex';S.p8=null;to('你想做的事')},
-own(){S.pt='';S.from='';S.p8=null;S.c={goal:'',kind:''};S.end=false;to('你想做的事')},
-edit(){S.end=false;to('你想做的事')},
-cpplan(){clip(plan(),'cpp')},
-cpmd(){clip(md(),'cpm')},
+next(){if(miss(NEED[S.step]))return;S.step++;S.max=Math.max(S.max,S.step);draw(true)},
+fin(){const c=S.c,a=S.a;
+if(!V(S.pt))return bad('pt','請寫下你想做什麼事。');
+if(S.hg?!V(c.goal)&&bad('c_goal','「你想讓誰，得到什麼」還沒有寫。'):miss(['gw','gg']))return;
+if(miss(['kd','kp','ha']))return;if(!tail(c.has))return bad('c_has','第 3 題，請寫清楚你們手上有什麼。');
+if(miss(['ca','cb']))return;if(a.ca==='n')return bad('kd_'+a.kd,'參加的人不在乎這個不同。請在第 2 題換一個，再回答一次。');if(a.cb==='y')return bad('c_has','別人明天就能照做。請改第 3 題，再回答一次「別人明天就能照做嗎」。');
+comp();S.end=true;S.t.end=now();draw();[...document.querySelectorAll('h2')].find(x=>x.textContent==='你的企劃書')?.scrollIntoView()},
+ex(){S.pt='熱舞社成果展';S.from='ex';S.p8=null;S.hg=false;S.o9='';S.c={has:'6 位社員中午都沒有課，已經一起練了兩個月'};Object.assign(S.a,{gw:'b',gg:'c',kd:'t',kp:'0',ha:'p'});draw()},
+own(){S.pt='';S.from='';S.c={goal:'',kind:''};S.p8=null;S.hg=false;['gw','gg','kd','kp','ha','ca','cb'].forEach(k=>delete S.a[k]);S.end=false;draw()},
+edit(){S.end=false;draw()},cpplan(){clip(plan(),'cpp')},cpmd(){clip(md(),'cpm')},
 copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
-$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]();});
-$('app').addEventListener('input',e=>{const t=e.target,i=t.id;
-if(i==='note')notes[S.step]=t.value;
-else if(['w0','w1','w2','pt'].includes(i))S[i]=t.value;
-else if(i.startsWith('c_'))S.c[i.slice(2)]=t.value;
-else if(['kind','ca','cb'].includes(t.name)){S.c[t.name==='kind'?'kind':t.name[1]]=t.value;draw()}
-else if(t.type==='radio'){if(/^[kf]\d$/.test(t.name))S[t.name[0]][t.name[1]]=t.value;else S[t.name]=t.value;if(t.name==='m')draw()}
-save()});
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+$('app').addEventListener('input',e=>{const t=e.target;if(t.id==='note')notes[S.step]=t.value;else if(t.id==='pt'||t.id.startsWith('c_')){if(t.id==='pt')S.pt=t.value;else S.c[t.id.slice(2)]=t.value;comp();$('sent').innerHTML=sheet();}else if(t.type==='radio'){const y=t.getBoundingClientRect().top;if(t.name==='kd'&&S.a.kd!==t.value){delete S.a.kp;delete S.a.ca;delete S.a.cb}if(t.name==='ha'&&S.a.ha&&S.a.ha!==t.value)S.c.has='';S.a[t.name]=t.value;S.one[t.name]??=t.value;draw();const n=$(t.id);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}save()});
 $('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
 $('reset').onclick=()=>{S=blank();draw(true)};
-$('go').onclick=()=>{const z=$('who').value==='z',k=+$('jump').value;S=blank();S.q1=z?'o':'a';S.w0=z?'沒有特別的原因。':'你們三家賣的都一樣，我只好看哪一家比較便宜。';S.t.s1=now();S.max=S.step=Math.min(5,Math.floor(k));
-if(k>=3){P.forEach((p,i)=>S.k[i]=z&&i!==1?'b':p[2]);S.s2=2}
-if(k>=3)S.m=z?'a':'d';
-if(k>=4)S.w1=z?'早安吧降價，我們也要降價。':'我選這個做法，因為庭瑋和王老師會來。但是思妤不會來，因為價錢沒有變便宜。';
-if(k>4){S.guess=z?'a':'c';S.s4=2}
-if(k>4.3){F.forEach((p,i)=>S.f[i]=z?'y':p[2]);S.w2=z?'集點活動客人喜歡，應該就是長處。':'最難決定的是辣醬，因為客人很喜歡。但是只有一個人會做，所以我決定先教會店員。';S.s4=3}
-if(k>=5){S.pt='熱舞社成果展';S.from='all';S.c.goal='讓晚上要打工、想看卻來不了的同學，中午也看得到成果展。'}
-if(k>5){Object.assign(S.c,{kind:'t',oth:'別的社團都在晚上 7 點表演。',dif:'中午在系館加演 15 分鐘。',has:'有 6 位社員中午都沒有課，已經一起練了兩個月。',a:'y',b:'n',f:'別的社團都在晚上 7 點表演；我們中午在系館加演 15 分鐘，讓晚上要打工的同學也看得到。因為有 6 位社員中午都沒有課，已經一起練了兩個月。'});S.end=true;S.t.s5=now()}
-if(k===4.3)to('這三件事');else if(k===4.4)to('你的結果');else draw(true)};
-
+$('go').onclick=()=>{const k=+$('jump').value;S=blank();const A={m1:'a',wk:'3',s2:'b',s3:'d',gc:'c',s4:'c',s5:'d',lm:'2',gd:'a'};QS.forEach(([Q,p])=>Q.forEach((t,i)=>A[p+i]=t[1]));
+NEED.slice(1,Math.min(k,6)).flat().forEach(x=>S.a[x]=S.one[x]=A[x]);if(k>6){S.a.m2='d';DO.ex();Object.assign(S.a,{ca:'y',cb:'n'});comp();S.end=true;S.t.end=now()}S.step=S.max=Math.min(k,6);draw(true)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
-const start=d=>{try{d=d?.S?.v===1?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+const start=d=>{try{d=d?.S?.v===2?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===2){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
 h?.ready?h.ready(start):start(h?.data);
 }
 </script>
