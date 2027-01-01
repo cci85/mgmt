@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第12章 領導預覽</title>
+<meta name="claude:search" content="管理學工具箱第12章「領導」的操作預覽。學生當寵物美容公司的區經理，先選一個方案，再處理四件事：店長靠什麼影響別人、四位美容師各要怎麼帶、怎麼推動新服務、哪些事可以交給系統，最後再選一次，並替自己的活動選出有人進度落後時的帶法。幾乎都是選擇題，按了馬上看到結果。淺色卡片版面，分六個步驟。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+header,main,.tool>div{max-width:980px;margin:auto;padding-inline:20px}
+h1{font-size:30px;line-height:1.3;margin:0}h2{font-size:22px;line-height:1.4;margin:0 0 8px}h3{font-size:18px;margin:14px 0 6px}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:24px}
+.sub{color:var(--sub);font-size:15px}a{color:var(--s);overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 16px}
+button:hover{border-color:var(--sub)}button.main{background:var(--s);border-color:var(--s);color:var(--on);font-weight:600}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input[type=text],select,textarea{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px;max-width:100%}textarea{width:100%;display:block;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.scroll{overflow-x:auto;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:var(--bg)}
+.err{color:var(--p);font-weight:600}.err:empty{display:none}
+.tool{background:var(--pbg);padding-block:12px;font-size:15px}.tool button,.tool select{font-size:15px}
+header{padding-top:26px}
+nav{display:flex;gap:4px;margin:16px 0 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 12px;font-weight:600;color:var(--sub)}
+nav button[aria-current]{color:var(--ink);border-color:var(--s)}
+.story{font-size:18px;border-radius:12px;background:var(--sbg);color:var(--sink);padding:18px 22px;margin-bottom:18px}.story p:last-child{margin:0}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}.docs .card{margin:0}
+.num{font-size:26px!important;width:120px;text-align:center;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 8px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:6px 0;cursor:pointer;min-height:44px}.opt:has(input:checked){border-color:var(--s);background:var(--sbg);color:var(--sink)}.opt input{width:18px;height:18px;accent-color:var(--s);flex:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{padding:0;font-weight:600;margin-bottom:4px}
+.chk{border-top:1px solid var(--line);padding-top:16px}.say{font-size:20px;margin:4px 0;color:var(--p);font-weight:600}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:20px;margin:10px 0 16px}
+.q{display:inline-flex;flex-direction:column;align-items:center;line-height:1.3;font-weight:700}.q small{font-size:14px;font-weight:400;color:var(--sub)}
+.q input{width:84px;text-align:center;font-weight:700}.q input.ok{border:2px solid var(--s);background:var(--sbg);color:var(--sink)}.q input.no{border:2px solid var(--p);background:var(--pbg)}.q .h{font-size:14px;font-weight:600;color:var(--p);max-width:150px;text-align:center}.q .h.g{color:var(--s)}
+.fr{display:inline-flex;flex-direction:column}.fr>span{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 8px}.fr>span+span{border-top:2px solid var(--ink)}
+.msg{background:var(--sbg);color:var(--sink);border-radius:10px;padding:14px 18px;font-size:19px;margin-bottom:14px}.msg.bad{background:var(--pbg);color:var(--ink)}
+details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{cursor:pointer;padding:8px 12px;min-height:44px;font-weight:600;color:var(--s)}details>div{padding:0 14px 8px}
+.good{color:var(--s);font-weight:600}.poor{color:var(--p);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:14px;font:15px/1.7 inherit;max-height:420px;overflow:auto}
+.seg button[aria-pressed=true]{background:var(--s);color:var(--on);border-color:var(--s)}
+.note{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px}
+@media(max-width:600px){body{font-size:16px}h1{font-size:25px}table{font-size:14px}td,th{padding:6px}.card{padding:15px}.eq{font-size:17px}.q input{width:66px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.src{font-size:15px;color:var(--s);border-color:var(--s)}.src[aria-expanded=true]{background:var(--sbg);color:var(--sink)}
+.paper{border:1px dashed var(--sub);border-radius:8px;background:var(--bg);padding:12px 16px;margin:10px 0}.paper p:last-child{margin:0}
+.ai{border-top:1px solid var(--line);padding:14px 0}.ai>p{font-size:19px;margin:0 0 8px}
+.pick select{width:100%}
+@media(max-width:600px){.scroll td:last-child,.scroll th:last-child{min-width:4.8em}}
+.quote{font-size:17px!important;background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px!important}
+.nw{white-space:nowrap}
+.role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
+.scroll td .sub{line-height:1.5;display:inline-block}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}figure{margin:0}.pics svg{border-radius:10px;width:100%;display:block}figcaption{font-size:16px;margin-top:4px}
+.split{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;margin-bottom:8px}.grid{width:100%;max-width:320px}
+.opt .sub{display:inline-block;line-height:1.5}.opt:has(input:checked) .sub{color:inherit}.opts{align-items:stretch}.opt{height:calc(100% - 12px)}.ai .msg,.card .msg{font-size:17px}
+@media(max-width:600px){.split{grid-template-columns:1fr}.pics{gap:8px}figcaption{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="tool"><div class="bar"><b>預覽工具（正式網頁不會有）</b><label>直接看 <select id="jump"><option value="1">第 1 步</option><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步</option><option value="5">第 5 步</option><option value="6">第 6 步</option><option value="7">全部完成</option></select></label><button id="go">跳過去</button><button id="reset">從頭開始</button></div></div>
+<header><h1>第12章 領導：同一套方法，為什麼換一家店就不行？</h1><p class="sub">一位很會帶人的店長，換到另一家店，兩位美容師卻想離職。</p><nav id="nav" aria-label="步驟"></nav></header>
+<main id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V=s=>String(s??'').trim();
+// ===== 插圖 =====
+const X='#2b2320',man=(x,y,z,s,h,c,m='M-6 28 Q0 33 6 28')=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-26 84 L-24 58 Q-22 46 -10 44 L10 44 Q22 46 24 58 L26 84Z" fill="${c}"/><path d="M-6 34h12v10q-6 7 -12 0Z" fill="${s}"/><ellipse cy="19" rx="16" ry="19" fill="${s}"/><path d="M-17 17 Q-19 -4 0 -4 Q19 -4 17 17 Q13 6 0 6 Q-13 6 -17 17Z" fill="${h}"/><circle cx="-6" cy="19" r="1.9" fill="${X}"/><circle cx="6" cy="19" r="1.9" fill="${X}"/><path d="${m}" fill="none" stroke="${X}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const dog=(x,y,c)=>`<g transform="translate(${x} ${y})" fill="${c}"><ellipse cx="0" cy="16" rx="19" ry="11"/><circle cx="18" cy="4" r="10"/><ellipse cx="12" cy="6" rx="4" ry="9" fill="#6b4a36"/><path d="M-18 12 Q-28 2 -24 -4" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M-13 22v11M-5 24v9M6 24v9M13 22v11" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="21" cy="2" r="1.6" fill="${X}"/><circle cx="28" cy="5" r="2.2" fill="${X}"/></g>`;
+const SAD='M-6 31 Q0 26 6 31',FLAT='M-5 29 H5';
+const shop=(t,bg,m,cs,d)=>`<svg viewBox="0 0 300 170" role="img" aria-label="${t}"><rect width="300" height="170" rx="10" fill="${bg}"/><rect y="140" width="300" height="30" fill="#0002"/><g transform="translate(50 44) scale(1.15)"><path d="M-20 18 Q-22 -4 0 -4 Q22 -4 20 18 L22 46 Q0 52 -22 46Z" fill="#3a2620"/></g>${man(50,44,1.15,'#edc4a0','#3a2620','#0f6e56')}<rect x="62" y="100" width="26" height="34" rx="3" fill="#fff" stroke="${X}"/><path d="M67 109h16M67 117h16M67 125h10" stroke="${X}" stroke-width="2"/>${cs.map((c,i)=>man((cs.length>3?118:135)+i*(cs.length>3?50:56),62,cs.length>3?.76:.85,['#f2cdae','#e9b98f','#edc4a0','#f2cdae'][i],['#231512','#77706c','#5a3524','#8a5a2b'][i],c,m)).join('')}${dog(190,128,d)}</svg>`;
+const PICS=`<div class="pics"><figure>${shop('北門店：佩珊拿著工作步驟表，三位美容師都在微笑','#dff1e9',undefined,['#c98a2b','#4a6fa5','#a8536b'],'#d9a45f')}<figcaption><b>北門店</b>　去年賺最多錢</figcaption></figure><figure>${shop('南門店：佩珊拿著同一張工作步驟表，四位美容師都不開心','#f3ded6',SAD,['#8c6a9e','#5d7a3a','#47606f','#b0703a'],'#f4ead8')}<figcaption><b>南門店</b>　三個月後，兩個人想離職</figcaption></figure></div>`;
+// ===== 第 1、6 步：四個方案 =====
+const M={
+a:['把規定寫得更細，每天檢查','好處是標準一樣。代價是大家更沒有空間。','阿芳和宛真都離職了。她們說：「做了十幾年，連怎麼拿剪刀都要管。」只有新人小宥覺得清楚。',1],
+b:['換一位更有領袖魅力的店長','好處是換一個開始。代價是要重新找人，佩珊也要離開。','新店長很受歡迎，但是他對每個人還是用同一種方法，小宥一樣不知道要怎麼做。三個星期以後，問題又出現了。',1],
+c:['都放手，讓大家自己決定','好處是大家自由。代價是沒有人看著標準。','阿芳和宛真留下來了。但是小宥沒有人教，剪傷一隻狗的腳掌，客人要求賠償。',2],
+d:['先弄清楚每個人需要什麼，再用不同的方法帶','好處是比較合適每個人。代價是佩珊每天要多花 30 分鐘，也可能有人覺得不公平。','四個人都留下來了。國豪休息三天，那三天少接 9 隻狗。宛真也問過：「為什麼小宥有人教，我沒有？」佩珊向她說明原因。',4]};
+// ===== 第 2 步：影響力 =====
+const W={q:['只有佩珊，因為公司指派她當店長','只有阿芳，因為大家都聽她的','兩個人都是，只是影響力來的地方不同'],ok:2,
+f:['職位是公司給的，但是別人願不願意跟，公司不能決定。昨天有人遇到會咬人的狗，第一個跑去問的是阿芳。','佩珊還是店長，班表和標準都由她決定。這也是一種影響力。','<b>正確。</b>佩珊由公司指派，是<b>正式領導者</b>。阿芳沒有職位，大家卻願意跟著她，是<b>非正式領導者</b>。她可以幫佩珊，也可能讓大家都不配合。']};
+const PW={
+a:['貼公告：「我是店長，請照規定做」','法定權','靠職位',['沒有說話，還是用自己的方法','照做，但是臉色很難看','照做','照做'],[0,1,1,2],'大家知道她是店長，但是這一點本來就知道了。只靠職位，通常不夠。'],
+b:['不照新流程做的人，排到星期六和星期日','強制權','靠處罰',['開始看別家店的徵人廣告','照做，私下一直抱怨','照做，很怕做錯','照做，很怕做錯'],[0,0,1,1],'當天全部的人都照做，看起來最快。但是大家是因為害怕，所以也最容易不滿和抗拒。'],
+c:['照新流程做的人，這個月多 500 元','獎賞權','靠好處',['「我不缺這 500 元」','照做','照做','照做'],[0,1,1,2],'有用，但是下個月沒有 500 元，大家可能就不做了。'],
+d:['自己下場洗狗，示範新流程，也請阿芳一起教','專家權和參照權','靠專業，也靠關係',['「這樣真的比較快，我來教小宥」','問了很多細節，願意試','願意試','有兩個人可以問'],[2,2,2,2],'大家是自己願意做。代價是佩珊要花一個星期，這星期少接 6 隻狗。']};
+const WHO=['阿芳（12 年）','宛真（8 年）','國豪（3 年）','小宥（第 2 個星期）'],LV=['不願意','勉強照做','願意'];
+const GR={
+a:['再做一張工作步驟表，寫得更細',[9,1],'控制','工作更清楚，但是大家的感受還是沒有人問。國豪手上的傷口，佩珊三天後才知道。'],
+b:['標準不變，每天再花 10 分鐘問一個人：「最近哪裡最累？」',[9,9],'健全','工作和人都顧到了。第一天她就知道國豪被狗抓傷，也知道宛真覺得工作太無聊。代價是每天多花 10 分鐘。'],
+c:['先不要管標準，每天請大家喝飲料',[1,9],'遷就','氣氛變好了，但是有兩隻狗沒有吹乾就送回家，客人打電話來抱怨。'],
+d:['標準放鬆一點，關心也做一點，大家都過得去',[5,5],'維持現狀','沒有人吵架，也沒有人滿意。狗等太久的問題還是在。']};
+// ===== 第 3 步：四種領導行為 =====
+const B={z:'一步一步教他做',h:'關心他，讓他安心',c:'問他的意見，一起決定',g:'給他更難的目標，說你相信他'},BN={z:'指導型',h:'支持型',c:'參與型',g:'成就導向型'};
+const PP=[
+['小宥','第 2 個星期上班。他站在狗的前面，手上拿著指甲剪，小聲問：「我要先剪指甲，還是先洗澡？」','z',{z:'他不知道要做什麼，清楚的步驟最有用。',h:'他聽了很開心，但是還是不知道要先剪指甲還是先洗澡。',c:'他說：「我也不知道耶……」他才來兩個星期，還沒有意見可以給。',g:'他更緊張了。連第一步都不會，目標太難會讓他想放棄。'}],
+['阿芳','做了 12 年。店裡要重新安排洗澡、吹毛的位置，公司沒有固定的做法。她說：「現在這樣，狗要來回走三次。」','c',{c:'沒有固定的做法，她又有經驗。一起決定，可以用到她知道的事。',z:'她說：「這些我十年前就會了。」有經驗的人，不太需要別人一步一步教。',h:'她說謝謝，但是狗還是要來回走三次。',g:'她本來就想把事情做好，只是沒有人問過她的想法。'}],
+['宛真','手藝最好。每天都修剪一樣的小型犬，她說：「閉著眼睛也會做，有點無聊。」她一直想參加美容比賽。','g',{g:'她有能力，也想要更難的事。可以請她準備 10 月的比賽。',z:'她心裡想：「你要教我？」她已經全部都會了。',h:'她不累，也不難過，只是覺得沒有挑戰。',c:'她願意說意見，但是每天做的事沒有變，還是一樣無聊。'}],
+['國豪','會做全部的工作。上星期連續三天遇到會咬人的狗，手被抓傷。他現在看到大狗，手就會發抖。','h',{h:'他壓力很大，先讓他安心。可以先換小型犬，也陪他一起處理第一隻大狗。',z:'他說：「我知道怎麼做，可是我會怕。」他缺的不是方法。',c:'可以問他想怎麼安排，但是要先讓他知道，害怕沒有關係。',g:'他覺得你沒有看到他的傷口，壓力更大。'}]];
+const OB={q:['再教一次怎麼吹毛','替大家加油','把每天的目標提高 3 隻','再買一台吹風機'],ok:3,f:['大家都會吹毛，再教一次也不會變快。','大家已經很努力了，還是要排隊等吹風機。','東西不夠，目標再高也做不到，只會更挫折。','<b>正確。</b>大家會做，也願意做，是<b>東西不夠</b>。店長的工作也包括把擋路的東西拿走。']};
+const WY={q:['北門店的人比較聽話','北門店三位美容師都是新人，需要清楚的步驟','佩珊在北門店比較認真'],ok:1,f:['沒有證據說他們比較聽話。再看一次，兩家店的人有什麼不同？','<b>正確。</b>北門店的三位美容師，當時都做不到半年。每一步都交代清楚，剛好是他們需要的。南門店有兩位做了 8 年以上，同樣的方法就變成「你不相信我」。','她用的是同一套方法，連工作步驟表都一樣。']};
+// ===== 第 4 步：推動改變 =====
+const CH={
+a:['每接一件到府美容，多給 200 元','好處最直接，馬上可以開始',['3 位願意','沒有人提出問題','和平常一樣','獎金停掉以後，只剩 1 位願意'],[1,0,1,0],'這是<b>交易型領導</b>：你做到，我給你獎勵。它適合每天固定的工作。但是要大家改變習慣時，獎勵一停，改變也可能停。'],
+b:['請很會演講的前輩來說一小時：「相信我，跟著我就對了！」','大家當天會很有熱情',['4 位都願意','沒有人敢說車上沒有熱水','和平常一樣','第一天就把狗洗到發抖，兩位退出'],[1,0,1,0],'這是靠<b>魅力</b>。熱情來得很快，但是大家可能不加懷疑就接受，沒有人說出問題。'],
+c:['先說為什麼要做，陪每個人練習，也請大家找出問題','大家比較懂，但是要兩個星期以後才能開始',['3 位願意','阿芳發現車上沒有熱水，出發以前就改好了','少接 8 隻狗','3 位都還在做'],[1,1,0,1],'這比較接近<b>轉換型領導</b>：讓大家相信這件事值得做，也願意一起想辦法。代價是準備的時間比較長。'],
+d:['先說明原因、陪大家練習，開始以後，每天固定的件數再用獎金','兩種都用，花的時間和錢最多',['4 位都願意','阿芳發現車上沒有熱水，出發以前就改好了','少接 8 隻狗，每個月多付 3,000 元獎金','4 位都還在做，但是佩珊要多花時間算獎金'],[1,1,0,1],'兩種領導可以一起用：<b>改變</b>靠相信，<b>每天固定的工作</b>靠清楚的獎勵。代價最高，店裡要先算過付不付得起。']};
+const CR=['第 1 個星期，願意試的人','有人說出問題嗎','每天的工作','三個月以後'];
+const TF=[['「我先去學了一個月，第一隻狗由我來洗。」','i'],['「國豪，你怕大狗，你先負責貓，我陪你去第一次。」','k'],['「一定要帶狗去店裡嗎？大家想想看，還有沒有別的做法？」','s'],['「很多老狗走不動了。我們去牠家，牠就不用再忍耐坐車。」','v'],['「這個月做滿 20 件，多 1,000 元。」','t']];
+const TN={i:'自己先做到，當榜樣',k:'照顧每個人的需要',s:'鼓勵大家想新做法',v:'說出這件事的意義',t:'用獎勵交換'},TT={i:'理想化的影響',k:'個別關懷',s:'智性啟發',v:'激發鼓舞',t:'交易型領導'};
+// ===== 第 5 步：系統 =====
+const RS=[['看情況調整','適應能力','h','大家覺得人比較會處理例外。'],['替員工著想','善意','h','大家覺得人比較在意員工的感受。'],['不偏心','正直','c','大家覺得電腦對每個人用一樣的規則。'],['看得懂怎麼決定的','透明','c','<b>和研究人員原本想的相反。</b>他們猜，可能是因為電腦照固定的規則做，主管卻不一定會說出自己的理由。']],RO={h:'人的主管',c:'電腦',n:'差不多'};
+const JB=[
+['算出每個人這個月洗了幾隻狗','s','資料清楚，規則一樣，沒有例外要處理。店長偶爾核對就好。'],
+['排下個月的班表','b','系統可以先照規則排好。但是有人要考試、家裡有事，系統不會知道，店長要再看過、調整。'],
+['國豪被狗咬傷，決定他要休息幾天','m','要了解他的傷口和心情，也要負責任。這件事要店長自己和他談。']],JO={s:'交給系統',b:'系統先做，店長再看過、調整',m:'店長自己決定'};
+const AN={
+a:['「系統很公平，請大家放心。」',[0,0,0],'三個問題都沒有回答。國豪說：「公平在哪裡？」'],
+b:['「系統照每個人可以上班的時間排班，每個人每個月最多兩個星期日。」',[1,0,0],'大家知道規則了，但是小宥考試那天被排班，不知道要找誰。'],
+c:['「系統照可以上班的時間排班，每個月最多兩個星期日。臨時有事找佩珊調整，排錯由佩珊更正。」',[1,1,1],'三個問題都有回答。代價是佩珊每個月要多花半天看班表。'],
+d:['「有問題請打系統公司的客服電話。」',[0,1,0],'客服可以回答怎麼按按鈕，但是不知道國豪受傷了，也不能決定誰代班。']};
+const AQ=['大家知道規則嗎？','特殊情況找誰？','出錯由誰負責？'];
+// ===== 第 6 步：執行表 =====
+const SG={a:'說好的日期前 3 天，還沒有開始',b:'說好要給我看，到了那天沒有給',c:'超過一個星期沒有回報',d:'做到一半就停住了'};
+const ST={z:'不知道怎麼做',c:'會做，但是沒有固定的做法，不知道選哪一個',h:'壓力大、太累，或沒有信心',g:'覺得太簡單，沒有動力',o:'東西不夠，或在等別人'};
+const AK={a:'「這件事你做到哪裡了？現在最卡的是什麼？」',b:'「你怎麼還沒有做完？」',c:'「加油，快一點！」'};
+const AF={a:'他可以說出卡在哪裡，你才知道要怎麼幫。',b:'他可能忙著解釋或道歉，你還是不知道他卡在哪裡。請換一句。',c:'他知道你急，但是你不知道他缺什麼。請換一句。'};
+const HP={z:'找一個時間，從第一步開始做一次給他看',c:'和他一起列出兩、三個做法，再一起選',h:'先聽他說，把工作分小一點，陪他做第一步',g:'請他負責更難的部分，或請他教別人',o:'幫他借到東西，或直接去問他在等的那個人'},HN={...BN,o:'排除障礙'};
+const HJ=['借場地','做海報','準備器材','收錢和記帳','拍照或攝影'];
+const NAMES=['先選一個方案','大家為什麼不聽她的','四個人，怎麼帶','怎麼推動新服務','要不要交給系統','再選一次，寫自己的'];
+const blank=()=>({v:1,step:1,max:1,a:{},one:{},pt:'',from:'',j:[],end:false,t:{}});
+let S=blank(),notes={};
+const KEY='mgmt-ch12-preview-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}},now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>',todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(n,o)=>`<div class="opts">${Object.entries(o).map(([k,t])=>`<label class="opt"><input type="radio" name="${n}" id="${n}_${k}" value="${k}" ${S.a[n]===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const pick=(n,q,o)=>`<fieldset><legend>${q}（選一個）</legend>${opts(n,o)}</fieldset>`;
+const fb=(ok,t)=>`<p class="msg${ok?'':' bad'}" aria-live="polite">${t}</p>`;
+const quiz=(n,q,Q)=>pick(n,q,Q.q)+(S.a[n]?fb(+S.a[n]===Q.ok,Q.f[S.a[n]]):'');
+const ord=(o,k)=>k.split('').map(x=>[x,o[x]]),two=(o,k)=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,`<b>${m[0]}</b><br><span class="sub">${m[1]}</span>`])),nm=(o,k='abcd')=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,m[0]]));
+const cl=(b,t)=>`<span class="${b?'good':'poor'}">${t}</span>`,tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const go=t=>err+`<button class="main" data-do="next">${t}</button>`;
+const BR=c=>`<p class="sub">${c?c+' ':''}Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i> (Chapter 13). OpenStax.</p>`;
+const has=(...k)=>k.every(x=>S.a[x]);
+const grid=()=>{const c=S.a.gr&&GR[S.a.gr],P=(v)=>[52+(v[0]-1)*26,232-(v[1]-1)*26],L=[[1,9,'遷就'],[9,9,'健全'],[5,5,'維持現狀'],[1,1,'冷漠'],[9,1,'控制']];const g=c&&P(c[1]);return `<svg class="grid" viewBox="0 0 300 280" role="img" aria-label="領導方格：橫的是關心工作，直的是關心人${c?`。你選的方案在 ${c[1]}，${c[2]}`:''}"><rect x="39" y="11" width="234" height="234" fill="none" stroke="currentColor" stroke-opacity=".35"/>${[1,2,3,4,5,6,7,8].map(i=>`<path d="M${39+i*26} 11v234M39 ${11+i*26}h234" stroke="currentColor" stroke-opacity=".13"/>`).join('')}${g?`<circle cx="${g[0]}" cy="${g[1]}" r="17" fill="var(--s)"/>`:''}${L.map(([a,b,t])=>{const [x,y]=P([a,b]),on=c&&c[1][0]===a&&c[1][1]===b;return `<text x="${x}" y="${y+(on?(b===1?-22:30):5)}" text-anchor="${a===1?'start':a===9?'end':'middle'}" dx="${a===1?-10:a===9?10:0}" font-size="14" font-weight="700" fill="currentColor">${t}</text>`}).join('')}<text x="156" y="268" text-anchor="middle" font-size="14" fill="currentColor">關心工作：低 → 高</text><text transform="translate(24 128) rotate(-90)" text-anchor="middle" font-size="14" fill="currentColor">關心人：低 → 高</text></svg>`};
+
+function p1(){const m=S.a.m1;return `<div class="story"><p class="role">你現在是：<b>寵物美容公司的區經理</b></p><p>你的公司替狗洗澡、剪毛，一共有六家店。每家店有一位店長，六位店長都由你管理。</p><p>佩珊是<b>北門店</b>的店長。她做事很仔細，替店裡的美容師寫了一張<b>工作步驟表</b>：</p><p class="paper" style="color:var(--ink)">1. 先剪指甲，5 分鐘。2. 再洗澡，20 分鐘。3. 吹乾，15 分鐘。4. 做完，請店長檢查。</p><p>美容師每天照著表做，很少出錯。去年，北門店賺的錢是六家店裡最多的。</p><p><b>南門店</b>賺的錢最少。你想：「佩珊這麼會帶人，請她去幫忙吧！」<b>2027 年 3 月 1 日（星期一）</b>，佩珊換到南門店當店長。她請南門店的美容師，也照同一張表做。</p></div>${PICS}
+<div class="story"><p>三個月後，<b>6 月 1 日（星期二）</b>，你收到兩封訊息。阿芳和宛真是南門店做最久的兩位美容師，她們都說：<b>「我不想做了。」</b></p><p>佩珊問你：<b>「我用的方法一模一樣，為什麼在北門店可以，在南門店就不行？」</b></p></div>
+<div class="card"><h2>你要怎麼處理？</h2>${todo('先憑你現在的想法選一個。最後一步會再選一次，看看你有沒有改變。')}${pick('m1','你選哪一個方案？',two(M,'adbc'))}${m?fb(1,`你先選了<b>「${M[m][0]}」</b>。選得好不好，第 6 步會看到結果。現在先去南門店看一看。`):''}${go('去南門店看一看')}</div>`}
+
+function p2(){const a=S.a,p=PW[a.pw],g=GR[a.gr];return `<div class="story"><p class="role">你現在是：<b>區經理</b></p><p><b>6 月 2 日（星期三）</b>，你到南門店待了一天。店裡有四位美容師：阿芳做了 12 年，宛真 8 年，國豪 3 年，小宥才第 2 個星期。</p><p>上午，佩珊宣布新的吹毛流程。其他三個人先看阿芳。阿芳沒有動，他們也沒有動。</p></div>
+<div class="card"><h2>店裡誰有影響力？</h2>${quiz('w','南門店的領導者是誰？',W)}</div>
+<div class="card"><h2>佩珊要怎麼讓大家願意試？</h2>${todo('選一個方案，馬上看到四個人的反應。可以換別的方案比較，最後留下一個。')}${pick('pw','佩珊明天要怎麼做？',nm(PW,'dabc'))}${p?`<div aria-live="polite">${tb(['美容師','他的反應','願意嗎'],WHO.map((w,i)=>[`<b>${w}</b>`,p[3][i],cl(p[4][i]===2,LV[p[4][i]])]))}<p>${p[5]}</p><p class="msg">這個方案用的是<b>${p[1]}</b>：${p[2]}。</p></div><details><summary>五種讓別人照做的力量</summary><div>${tb(['名稱','別人為什麼照做'],[['法定權','因為你有這個職位'],['獎賞權','因為你可以給他想要的東西'],['強制權','因為怕被你處罰'],['專家權','因為你真的懂，也願意教'],['參照權','因為喜歡你、信任你']])}<p>專家權和參照權，比較常讓人滿意，表現也比較好。強制權可能有用，但是常帶來不滿（Bright 等人, 2019）。</p></div></details>`:''}</div>
+<div class="card"><h2>只顧工作，夠不夠？</h2><p>你看了佩珊這星期做的事：排班、訂標準、算每隻狗花幾分鐘、檢查成果。四件事都是<b>關心工作</b>。</p>${todo('選下星期要加的一件事，看看她會移到圖上的哪裡。')}${pick('gr','下星期，佩珊最應該加哪一件事？',nm(GR))}<div class="split">${grid()}<div>${g?`<p class="msg${a.gr==='b'?'':' bad'}" aria-live="polite">她現在是<b>「${g[2]}」</b>。${g[3]}</p>`:'<p class="sub">選一個方案，圖上會出現綠色的圓點。</p>'}<p><b>定規</b>：排班、訂標準、說清楚怎麼做。<br><b>關懷</b>：聽大家說話，在意他們的感受。</p><p>這兩種可以一起做。「健全」也不是每一次都最好，還要看情況，下一步就會遇到。</p></div></div></div>
+<div class="card">${BR('影響力、五種權力、定規和關懷、領導方格：')}<p class="sub">店裡的反應是教學設計。</p>${go('下一步：看看四個人')}</div>`}
+
+function p3(){const a=S.a;return `<div class="story"><p class="role">你現在是：<b>區經理</b></p><p><b>6 月 4 日（星期五）</b>，你和四位美容師各談了 20 分鐘。你發現，四個人遇到的困難完全不一樣。</p></div>
+<div class="card"><h2>先看一個例子：教朋友騎腳踏車</h2>${tb(['朋友','你一直扶著他的腳踏車'],[['<b>第一次騎</b>',cl(1,'「不要放手！」他很需要你')],['<b>已經會騎</b>',cl(0,'「你放手啦！」他覺得你不相信他')]])}<p style="margin:0">你做的事一樣，對方需要的不一樣。</p></div>
+<div class="card"><h2>四個人，各要怎麼帶？</h2>${todo('每個人選一種帶法，馬上看到他的反應。四種帶法都有人適合。')}${PP.map((p,i)=>{const k=a['p'+i];return `<div class="ai"><p><b>${p[0]}</b></p><p>${p[1]}</p>${pick('p'+i,`你建議佩珊怎麼帶${p[0]}？`,B)}${k?fb(k===p[2],`${k===p[2]?'<b>合適。</b>':'<b>再想一想。</b>'}${p[3][k]}`):''}</div>`}).join('')}</div>
+<div class="card"><h2>大家都會，也都願意，還是做不完</h2><p>每個星期六，客人都要等 50 分鐘。你站在旁邊看：四位美容師動作都很快，但是四個人共用<b>一台</b>吹風機。</p>${quiz('ob','佩珊要先做什麼？',OB)}</div>
+<div class="card"><h2>現在可以回答佩珊了</h2>${quiz('wy','同一個方法，為什麼在北門店有用？',WY)}</div>
+${has('p0','p1','p2','p3','ob','wy')?`<div class="card"><h2>四種帶法，叫做什麼？</h2>${tb(['帶法','名稱','什麼時候比較適合'],[['一步一步教','<b>指導型</b>','工作不清楚，他不知道怎麼做'],['關心他，讓他安心','<b>支持型</b>','壓力大、很挫折，或沒有信心'],['問意見，一起決定','<b>參與型</b>','沒有固定的做法，他又有經驗'],['給更難的目標','<b>成就導向型</b>','他有能力，也想挑戰']])}<p>領導者要幫大家找到達成目標的路，也要把擋路的東西拿走。這叫做<b>路徑目標理論（path-goal theory）</b>。</p><details><summary>如果佩珊改不了自己的方法呢？</summary><div><p>Fiedler 的看法不同。他認為一個人的領導方式很難改變，所以要<b>替他找適合的店</b>，例如請佩珊去帶另一家全是新人的店。不過，檢查這個理論的研究，結果並不一致。</p></div></details><details><summary>有些人，是不是不太需要店長？</summary><div><p>阿芳很有經驗，工作步驟也很清楚，就不太需要店長一步一步教。這種情況叫做<b>領導的替代因素</b>。不需要教，不表示不需要關心，也不表示不用問她的意見。</p></div></details>${BR()}<p class="sub">四位美容師的故事和腳踏車的例子，是教學設計。</p></div>`:''}
+<div class="card">${go('下一步：推動新服務')}</div>`}
+
+function p4(){const a=S.a,c=CH[a.ch];return `<div class="story"><p class="role">你現在是：<b>區經理</b></p><p><b>6 月 14 日（星期一）</b>，公司決定推出<b>「到府美容」</b>：開車到客人家，在車上替狗洗澡。很多老狗走不動，客人一直在問。</p><p>南門店的四個人都很擔心：「我們從來沒有在車上洗過狗。」</p></div>
+<div class="card"><h2>怎麼讓大家願意改變？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價，可以多比較幾個。')}${pick('ch','佩珊要用哪一個方案？',two(CH,'acbd'))}${c?`<div aria-live="polite">${tb(['看什麼','結果'],CR.map((r,i)=>[`<b>${r}</b>`,cl(c[3][i],c[2][i])]))}<p class="msg">${c[4]}</p></div>`:''}</div>
+<div class="card"><h2>佩珊說的五句話，各做到什麼？</h2>${todo('每一句選一個答案。五個答案各用一次。')}${TF.map((t,i)=>{const k=a['t'+i];return `<div class="ai"><p><b>${t[0]}</b></p>${pick('t'+i,'這一句做到什麼？',TN)}${k?fb(k===t[1],k===t[1]?`<b>正確。</b>正式的名稱是<b>${TT[t[1]]}</b>。`:`比較接近的是<b>「${TN[t[1]]}」</b>，正式的名稱是${TT[t[1]]}。`):''}</div>`}).join('')}${has('t0','t1','t2','t3','t4')?`<p>前四句合起來，就是<b>轉換型領導（transformational leadership）</b>的四個部分。最後一句是<b>交易型領導（transactional leadership）</b>。</p>`:''}</div>
+<div class="card">${BR('交易型、轉換型和魅力型領導：')}<p class="sub">課本說，轉換型領導和滿意度、績效有正向的關係。四個方案的結果和數字，是教學設計。</p>${go('下一步：要不要交給系統')}</div>`}
+
+function p5(){const a=S.a,all=RS.every((r,i)=>a['r'+i]),n=AN[a.an],hit=RS.filter((r,i)=>a['r'+i]===r[2]).length;return `<div class="story"><p class="role">你現在是：<b>區經理</b></p><p><b>6 月 21 日（星期一）</b>，總公司買了一套系統，可以排班、派工作，也可以替美容師打分數。</p><p>國豪問：<b>「以後我的主管是電腦嗎？」</b></p></div>
+<div class="card"><h2>研究怎麼說：大家怎麼看電腦主管？</h2><p>研究人員請 <b>333 位</b>在工作的人，讀兩個假設的故事：一個由人的主管決定，一個由電腦決定，例如誰可以拿到獎金。讀完以後，替兩種主管打分數。</p>${todo('先猜，大家覺得誰比較好？四題都猜完，就會看到結果。')}${RS.map((r,i)=>pick('r'+i,`<b>${r[0]}</b>：誰的分數比較高？`,RO)).join('')}
+${all?`<div aria-live="polite"><p class="msg">四題裡，你猜對 <b>${hit}</b> 題。</p>${tb(['比較什麼','你猜的','研究的結果'],RS.map((r,i)=>[`<b>${r[0]}</b><br><span class="sub">${r[1]}</span>`,`<span class="nw">${cl(a['r'+i]===r[2],RO[a['r'+i]])}</span>`,`<b>${RO[r[2]]}比較高</b><br><span class="sub">${r[3]}</span>`]))}<p><b>那又如何？</b>電腦適合照一樣的規則處理資料，人的主管適合處理例外、關心員工。分工作以前，先問：<b>這件事會不會有例外？需不需要了解這個人？</b><span class="sub">這個標準是從研究結果推論的。</span></p>
+<details><summary>想多了解這個研究</summary><div><ul><li>研究也比較「能不能處理全部的資料」，兩邊沒有明顯的差別。</li><li>愈覺得主管值得信任，愈覺得決定公平，也愈願意接受。</li><li>這是德國的線上調查，故事是假設的，不是真的和電腦主管一起工作。</li><li>分數是大家的<b>看法</b>，不能證明電腦真的比較公平。</li><li>不能說員工比較信任電腦，也不能說比較信任人。</li></ul></div></details><p class="sub">Höddinghaus, M., Sondern, D., &amp; Hertel, G. (2021). The automation of leadership functions: Would people trust decision algorithms? <i>Computers in Human Behavior, 116</i>, 106635. <a href="https://doi.org/10.1016/j.chb.2020.106635">https://doi.org/10.1016/j.chb.2020.106635</a></p></div>`:''}</div>
+<div class="card"><h2>三件事，要交給誰？</h2>${todo('每件事選一個，馬上看到理由。')}${JB.map((j,i)=>{const k=a['b'+i];return `<div class="ai">${pick('b'+i,`<b>${j[0]}</b>，你要怎麼安排？`,JO)}${k?fb(k===j[1],`${k===j[1]?'<b>合適。</b>':`<b>比較合適的是「${JO[j[1]]}」。</b>`}${j[2]}`):''}</div>`}).join('')}</div>
+<div class="card"><h2>開始用以前，要貼哪一張公告？</h2>${todo('選一張，看看它回答了幾個問題。')}${pick('an','你要請佩珊貼哪一張？',nm(AN))}${n?`<div aria-live="polite">${tb(['大家會問的問題','這張公告有沒有回答'],AQ.map((q,i)=>[`<b>${q}</b>`,cl(n[1][i],n[1][i]?'有':'沒有')]))}<p class="msg${a.an==='c'?'':' bad'}">${n[2]}</p></div>`:''}<p class="sub">三件事的安排、公告和三個問題，是教學設計。</p>${go('最後一步：再選一次')}</div>`}
+
+// ===== 帶入前面幾章 =====
+const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;const l=n>=10?x.j:n===1?x.pj:[];return {pt,js:(l||[]).filter(j=>V(j.n)).map(j=>({n:V(j.n),w:n>=10?V(j.w):'',s:n===11?j.s:''}))}}catch(e){}}};
+const pull=()=>{if(S.end||S.from||V(S.pt))return;const o=[11,10,9,8,7,6,5,4,3,2,1].map(old).filter(Boolean);if(!o.length)return;S.pt=o[0].pt;S.j=(o.find(x=>x.pt===S.pt&&x.js.length)?.js||[]).slice(0,6);S.from=S.j.length?'all':'some'};
+const jobs=()=>S.j.length?S.j:HJ.map(n=>({n,w:''}));
+const FROM={all:'你想做的事和工作，已經從前面幾章帶過來。',some:'你想做的事，已經從前面幾章帶過來。下面的工作是常見的例子，選最接近的一個。',ex:'<b>這是範例，不是你自己的執行表。</b>','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係，寫下活動名稱就可以。'};
+const plan=()=>{const a=S.a,j=jobs()[a.jk]||{};return [...(S.from==='ex'?['（這是範例練習，不是自己的執行表）']:[]),`執行表：${V(S.pt)}`,`有人進度落後時怎麼帶`,`最可能落後的工作：${j.n}${j.w?`（${j.w}負責）`:''}`,`看到什麼，就知道落後了：${SG[a.sg]}`,`先問他：${AK[a.ak]}`,`他可能卡在：${ST[a.st]}`,`我會怎麼幫：${HP[a.hp]}（${HN[a.hp]}）`].join('\n')};
+const SCORE=()=>{const L=[['w','2'],...PP.map((p,i)=>['p'+i,p[2]]),['ob','3'],['wy','1'],...TF.map((t,i)=>['t'+i,t[1]]),...JB.map((j,i)=>['b'+i,j[1]])];return [L.filter(([k,v])=>S.one[k]===v).length,L.length]};
+function p6(){pull();const a=S.a,m=a.m2,sc=SCORE(),js=jobs();return `<div class="story"><p class="role">你現在是：<b>區經理</b></p><p><b>6 月 28 日（星期一）</b>，你約佩珊見面。她又問了一次：<b>「那我到底要怎麼帶南門店？」</b></p></div>
+<div class="card"><h2>再選一次</h2><p>第 1 步，你選的是<b>「${M[a.m1]?.[0]||''}」</b>。</p>${pick('m2','看過四個人以後，你選哪一個方案？',two(M,'adbc'))}${m?`<div aria-live="polite"><h3>8 月 30 日（星期一），兩個月以後</h3><p class="msg${m==='d'?'':' bad'}">南門店原本的四位美容師，<b>${M[m][3]} 位</b>還在，而且做得順利。${M[m][2]}</p><p>${a.m1===m?'你兩次選一樣的方案。':`你從「${M[a.m1]?.[0]}」改成「${M[m][0]}」。`}想一想：前面哪一件事，最影響你這次的決定？</p></div>
+<details><summary>比較四個方案</summary><div>${tb(['方案','兩個月以後','依據'],[[M.a[0],M.a[2],'定規的效果，會因為情況而不同'],[M.b[0],M.b[2],'證據不足以支持「領導者是天生的」。多數重要的特質可以學'],[M.c[0],M.c[2],'工作不清楚的人，需要有人指導'],[M.d[0],M.d[2],'沒有一種領導方式，在每一種情況都有效']])}${BR('依據：')}<p class="sub">兩個月以後的結果是教學設計。</p></div></details>
+<p>這一章有 ${sc[1]} 題有合適的答案，你第一次就選對 <b>${sc[0]}</b> 題。</p>`:''}</div>
+${m?`<div class="story"><p><b>這一章只要記住一句話：先看他需要什麼，再決定怎麼帶。</b></p></div>
+${S.end?`<div class="card"><h2>你的執行表</h2><div class="paper" style="white-space:pre-line">${esc(plan())}</div><p><button class="main" data-do="cpplan">複製執行表</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p style="margin:0">真的有人落後時，先問那一句話。如果他說的原因和你猜的不一樣，就換一種幫法。</p></div><div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`
+:`<div class="card"><h2>換你：有人進度落後時怎麼帶</h2><p class="msg">${FROM[S.from]}</p><label for="pt"><b>你想做什麼事？</b></label><input type="text" id="pt" style="width:100%;margin:4px 0 12px" value="${esc(S.pt)}" placeholder="例如：熱舞社成果展">${S.from==='ex'?'<p><button data-do="own">換成自己想做的事</button></p>':S.from?'':'<p><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}
+${pick('jk','哪一件工作最可能落後？',Object.fromEntries(js.map((j,i)=>[i,esc(j.n)+(j.w?`<br><span class="sub">${esc(j.w)}負責${j.s==='l'?'，還不會做':''}</span>`:'')])))}
+${pick('sg','看到什麼，你就知道他落後了？',SG)}${pick('ak','你要先問他哪一句話？',AK)}${a.ak?fb(a.ak==='a',AF[a.ak]):''}
+${pick('st','你猜，他最可能卡在哪裡？',ST)}${pick('hp','你會怎麼幫他？',HP)}${a.st&&a.hp?fb(a.st===a.hp,a.st===a.hp?`<b>對得上。</b>這是${HN[a.hp]==='排除障礙'?'<b>排除障礙</b>':`<b>${HN[a.hp]}</b>的帶法`}。`:`<b>對不上他的困難。</b>你猜他「${ST[a.st]}」，可以試試：${HP[a.st]}。`):''}${err}<button class="main" data-do="fin">完成我的執行表</button><p class="sub" style="margin:10px 0 0">執行表的格子和選項是教學設計。</p></div>`}`:''}`}
+function md(){const a=S.a,y=(n,ok)=>S.one[n]===ok?'第一次就選對':'第一次選的是別的答案';return ['# 第12章 領導',`完成時間：${S.t.end||''}`,'','## 兩次選擇',`- 第一次：${M[a.m1]?.[0]||''}`,`- 第二次：${M[a.m2]?.[0]||''}`,'','## 影響力',`- 南門店的領導者：${y('w','2')}`,`- 讓大家願意試：${PW[a.pw]?.[0]||''}（${PW[a.pw]?.[1]||''}）`,`- 下星期加的事：${GR[a.gr]?.[0]||''}（${GR[a.gr]?.[2]||''}）`,'','## 四個人怎麼帶',...PP.map((p,i)=>`- ${p[0]}：${BN[p[2]]}（${y('p'+i,p[2])}）`),'','## 推動新服務',`- ${CH[a.ch]?.[0]||''}`,'','## 交給系統',...JB.map((j,i)=>`- ${j[0]}：${JO[a['b'+i]]||''}`),`- 公告：${AN[a.an]?.[0]||''}`,'','## 有人進度落後時怎麼帶',plan()].join('\n')}
+
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>公司、兩家店、人物、日期和結果都是假設的。</li><li>研究只寫哪一邊分數比較高，沒有寫分數和 p 值，因為這次沒有打開論文全文。</li><li>研究採用 Höddinghaus 等人（2021）。</li><li>可以一直換答案，計分只看第一次選的。</li><li>第 6 步自動帶入第11章或第10章的工作。範例練習不會帶過來。</li><li>六種領導風格、六項特質的名稱、評分差距的計算沒有放。</li></ul></div></details>`;
+function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
+$('app').innerHTML=[p1,p2,p3,p4,p5,p6][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p><textarea id="note" rows="3" placeholder="例如：故事太長、這個說法看不懂">${esc(notes[S.step])}</textarea><div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
+const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
+const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const NEED=[[],['m1'],['w','pw','gr'],['p0','p1','p2','p3','ob','wy'],['ch','t0','t1','t2','t3','t4'],['r0','r1','r2','r3','b0','b1','b2','an']];
+const miss=ks=>{const k=ks.find(x=>!S.a[x]);if(!k)return 0;const l=document.querySelector(`input[name="${k}"]`)?.closest('fieldset');say(`還有題目沒有選：${l?.querySelector('legend').textContent.replace('（選一個）','')||''}`);l?.scrollIntoView({block:'center'});l?.querySelector('input').focus({preventScroll:true});return 1};
+const DO={
+next(){if(miss(NEED[S.step]))return;S.step++;S.max=Math.max(S.max,S.step);draw(true)},
+fin(){if(!V(S.pt)){say('請寫下你想做什麼事。');return $('pt').focus()}if(miss(['jk','sg','ak','st','hp']))return;if(S.a.ak!=='a')return say('要問的那一句話，請換成可以知道他卡在哪裡的問題。');if(S.a.st!==S.a.hp)return say('幫他的方法，還對不上他卡住的原因。');S.end=true;S.t.end=now();draw();[...document.querySelectorAll('h2')].find(x=>x.textContent==='你的執行表')?.scrollIntoView()},
+ex(){S.pt='熱舞社成果展';S.from='ex';S.j=[{n:'借場地',w:'小美'},{n:'接音響和麥克風',w:'阿凱'},{n:'做海報',w:'大明'}];delete S.a.jk;draw()},
+own(){S.pt='';S.from='';S.j=[];delete S.a.jk;draw()},
+edit(){S.end=false;draw()},cpplan(){clip(plan(),'cpp')},cpmd(){clip(md(),'cpm')},
+copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
+$('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
+$('app').addEventListener('input',e=>{const t=e.target;if(t.id==='note')notes[S.step]=t.value;else if(t.id==='pt')S.pt=t.value;else if(t.type==='radio'){const y=t.getBoundingClientRect().top;S.a[t.name]=t.value;S.one[t.name]??=t.value;draw();const n=$(t.id);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}save()});
+$('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
+$('reset').onclick=()=>{S=blank();draw(true)};
+$('go').onclick=()=>{const k=+$('jump').value;S=blank();const A={m1:'a',w:'2',pw:'d',gr:'b',p0:'z',p1:'c',p2:'g',p3:'h',ob:'3',wy:'1',ch:'d',t0:'i',t1:'k',t2:'s',t3:'v',t4:'t',r0:'h',r1:'h',r2:'c',r3:'h',b0:'s',b1:'b',b2:'m',an:'c'};
+NEED.slice(1,Math.min(k,6)).flat().forEach(x=>S.a[x]=S.one[x]=A[x]);if(k>6){S.a.m2='d';DO.ex();Object.assign(S.a,{jk:'1',sg:'a',ak:'a',st:'z',hp:'z'});S.end=true;S.t.end=now()}S.step=S.max=Math.min(k,6);draw(true)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
+const start=d=>{try{d=d?.S?.v===1?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===1){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>
