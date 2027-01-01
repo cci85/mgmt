@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>第3章 管理思想的演進預覽</title>
-<meta name="claude:search" content="管理學工具箱第3章「管理思想的演進」的操作預覽。學生先當外送員志豪，因為等店家出餐而被算超時；再當營運主管，聽五位外送員說話、選一個改法、看管理思想的研究、替三個問題各選一個方法，最後替自己想做的事找出問題的真正原因，寫進企劃書的「現況」。淺色卡片版面，分五個步驟，也可以看範例答案。">
+<meta name="claude:search" content="管理學工具箱第3章「管理思想的演進」的操作預覽。學生當網路超市的倉庫主管，先選一個方案，再處理四件事：工作怎麼做才會快、聽誰的和照什麼規則、為什麼有人故意放慢、手持機可以當主管嗎，最後再選一次，並替自己想做的事找出真正的原因。幾乎都是選擇題，按了馬上看到結果。淺色卡片版面，分六個步驟。">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f8f6,#161a19);--card:light-dark(#fff,#1f2524);--ink:light-dark(#1e2523,#e8ecea);--sub:light-dark(#55605c,#aab4b0);--line:light-dark(#cfd6d2,#3d4744);--s:light-dark(#0f6e56,#5dcaa5);--sbg:light-dark(#e1f5ee,#0d3b30);--sink:light-dark(#085041,#b6ecd9);--p:light-dark(#993c1d,#f0997b);--pbg:light-dark(#faece7,#46200f);--on:light-dark(#fff,#10201b);--focus:light-dark(#185fa5,#85b7eb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -52,206 +52,229 @@ details{border:1px solid var(--line);border-radius:8px;margin:0 0 12px}summary{c
 @media(max-width:600px){.scroll td:last-child,.scroll th:last-child{min-width:4.8em}}
 .quote{font-size:17px!important;background:var(--bg);border-radius:8px;padding:10px 14px;margin:0 0 10px!important}
 .nw{white-space:nowrap}
-.rec{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin:12px 0 8px}.rec[hidden]{display:none}.rech{margin:0}
 .role{display:inline-block;border:2px solid currentColor;border-radius:8px;padding:2px 12px;font-size:16px}
 .scroll td .sub{line-height:1.5;display:inline-block}
-</style>
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}figure{margin:0}.pics svg{border-radius:10px;width:100%;display:block}figcaption{font-size:16px;margin-top:4px}
+.split{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;margin-bottom:8px}.grid{width:100%;max-width:320px}
+.opt .sub{display:inline-block;line-height:1.5}.opt:has(input:checked) .sub{color:inherit}.opts{align-items:stretch}.opt{height:calc(100% - 12px)}.ai .msg,.card .msg{font-size:17px}
+@media(max-width:600px){.split{grid-template-columns:1fr}.pics{gap:8px}figcaption{font-size:14px}}
+.org{width:100%;max-width:420px}.split .scroll{margin:0}@media(min-width:800px){.split:has(.org){grid-template-columns:400px 1fr}}
+.nums{display:flex;flex-wrap:wrap;gap:0 24px}.nums label{display:block;margin-bottom:12px}.nums input{display:block;margin-top:4px;width:220px}input[type=number],input[type=date]{border:1px solid var(--sub);border-radius:8px;background:var(--card);padding:8px 10px;min-height:44px}.tri{border-top:1px dashed var(--line);padding-top:10px}.tri label{flex:1 1 200px}.tri input{width:100%}</style>
 </head>
 <body>
-<div class="tool"><div class="bar">
-<b>預覽工具（正式網頁不會有）</b>
-<label>用 <select id="who"><option value="z">沒有看清楚問題的選法</option><option value="j">比較合適的選法</option></select></label>
-<label>直接看 <select id="jump"><option value="2">第 2 步</option><option value="3" selected>第 3 步：選改法</option><option value="4">第 4 步：研究怎麼說</option><option value="4.3">第 4 步：做計畫</option><option value="4.4">第 4 步：結果</option><option value="5">第 5 步</option><option value="6">全部完成</option></select></label>
-<button id="go">跳過去</button><button id="reset">從頭開始</button>
-</div></div>
-<header><h1>第3章 管理思想：超時，就是騎太慢嗎？</h1><p class="sub">志豪在店家等了 20 分鐘，App 為什麼叫他騎快一點？</p><div class="rec"><b>你的紀錄</b><button id="dl">下載紀錄</button><button id="ul">讀回紀錄</button><input type="file" id="uf" aria-label="選擇紀錄檔" hidden><span id="rs" class="sub" role="status"></span></div><div id="ask2" class="rec" hidden></div><details class="rech"><summary>什麼時候要用這兩個按鈕？</summary><div><p><b>下載紀錄：</b>每次寫完就按一次，把各章寫過的內容存成一個檔案。以最新的檔案為準，舊的可以刪掉。</p><p><b>讀回紀錄：</b>換了手機或電腦，或是打開網頁發現內容不見了，按這裡，選最新的檔案，寫過的內容就會回來。</p><p>用 iPhone 按「下載紀錄」以後，選「儲存到檔案」，再選一個資料夾。如果你是從 LINE 打開這一頁，請改用 Safari 或 Chrome 打開。</p></div></details><nav id="nav" aria-label="步驟"></nav></header>
+<div class="tool"><div class="bar"><b>預覽工具（正式網頁不會有）</b><label>直接看 <select id="jump"><option value="1">第 1 步</option><option value="2">第 2 步</option><option value="3">第 3 步</option><option value="4">第 4 步</option><option value="5">第 5 步</option><option value="6">第 6 步</option><option value="7">全部完成</option></select></label><button id="go">跳過去</button><button id="reset">從頭開始</button></div></div>
+<header><h1>第3章 管理思想的演進：每個人都變快了，為什麼準時的訂單反而變少？</h1><p class="sub">網路超市發給撿貨員一台會計時、會排名的手持機。三個星期以後，做最久的人想離職。</p><nav id="nav" aria-label="步驟"></nav></header>
 <main id="app"></main>
 <script>
 {
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const FAIR={y:'公平',n:'不公平',u:'說不上來'};
-const K={y:'外送員自己耽誤的',n:'別的原因造成的'};
-// 五位外送員：名字、說的話、答案、說明
-const P=[
-['美君','店家晚了 15 分鐘才把餐給我。我拿到餐以後，一路都沒有停。','n','店家出餐太慢，不是她騎太慢。'],
-['阿德','我送到一半，停下來和朋友聊天，聊了 10 分鐘。','y','他自己停下來，所以晚了。'],
-['佩珊','下大雨，路上都是水。我不敢騎快，比晴天多花 10 分鐘。','n','雨天騎快很危險，她是為了安全。'],
-['小柔','我看錯門牌，先騎到另一條街，再繞回來。','y','她看錯了，所以多繞了一段路。'],
-['國維','那棟大樓有三個入口，App 沒有寫要走哪一個。我找了 8 分鐘，晴天也一樣。','n','App 的地址寫得不清楚，不是他騎太慢。']];
-const N4=['志豪','美君','佩珊','國維'];
-// 四位的問題：說明、超時幾分鐘
-const W={志豪:'等店家出餐 20 分鐘，超時 15 分鐘',美君:'等店家出餐 15 分鐘，超時 12 分鐘',佩珊:'雨天不敢騎快，超時 10 分鐘',國維:'找不到大樓入口，超時 8 分鐘'};
-// 四個改法：名稱、改了什麼、每個人 [有沒有解決, 原因]、安不安全、解決幾筆、小結
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),V=s=>String(s??'').trim();
+// ===== 插圖 =====
+const X='#2b2320',man=(x,y,z,s,h,c,m='M-6 28 Q0 33 6 28')=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-26 84 L-24 58 Q-22 46 -10 44 L10 44 Q22 46 24 58 L26 84Z" fill="${c}"/><path d="M-6 34h12v10q-6 7 -12 0Z" fill="${s}"/><ellipse cy="19" rx="16" ry="19" fill="${s}"/><path d="M-17 17 Q-19 -4 0 -4 Q19 -4 17 17 Q13 6 0 6 Q-13 6 -17 17Z" fill="${h}"/><circle cx="-6" cy="19" r="1.9" fill="${X}"/><circle cx="6" cy="19" r="1.9" fill="${X}"/><path d="${m}" fill="none" stroke="${X}" stroke-width="1.8" stroke-linecap="round"/></g>`;
+const SK=['#f2cdae','#e9b98f','#edc4a0','#f2cdae'],HR=['#231512','#5a3524','#77706c','#8a5a2b'],CO=['#4a6fa5','#c98a2b','#a8536b','#5d7a3a'];
+const frame=(t,bg,g)=>`<svg viewBox="0 0 300 170" role="img" aria-label="${t}"><rect width="300" height="170" rx="10" fill="${bg}"/><rect y="146" width="300" height="24" fill="#0002"/>${g}</svg>`;
+const bub=(x,y,w,t,c)=>`<rect x="${x-w/2}" y="${y}" width="${w}" height="26" rx="13" fill="#fff" stroke="${c}"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="14" font-weight="700" fill="${c}">${t}</text>`;
+// ===== 插圖：手持機剛發下來、三個星期以後 =====
+const SAD='M-6 31 Q0 26 6 31',shelf='<g><rect x="196" y="52" width="88" height="96" rx="3" fill="#a98560"/><g fill="#fff8"><rect x="202" y="58" width="76" height="24"/><rect x="202" y="88" width="76" height="24"/><rect x="202" y="118" width="76" height="24"/></g><g fill="#c98a2b"><rect x="207" y="66" width="16" height="16"/><rect x="249" y="96" width="18" height="16"/></g><g fill="#4a6fa5"><rect x="230" y="62" width="12" height="20"/><rect x="210" y="122" width="14" height="20"/></g><g fill="#a8536b"><rect x="222" y="98" width="16" height="14"/><rect x="240" y="128" width="26" height="14"/></g></g>',cart='<g fill="none" stroke="#2b3a42" stroke-width="3"><path d="M118 104h10l8 30h40l7-24h-50"/><circle cx="143" cy="143" r="4"/><circle cx="170" cy="143" r="4"/></g><rect x="142" y="96" width="14" height="14" fill="#c98a2b"/><rect x="159" y="92" width="12" height="18" fill="#5d7a3a"/>',dev='<rect x="99" y="96" width="15" height="24" rx="3" fill="#2b3a42"/><rect x="101.5" y="99" width="10" height="14" fill="#bfe3ef"/>';
+const PICS=`<div class="pics"><figure>${frame('5 月 3 日：撿貨員美玲推著推車，拿著手持機','#dff1e9',shelf+man(78,62,1,SK[1],HR[1],CO[0])+cart+dev+bub(104,16,176,'一張訂單：9 分鐘','#0f6e56'))}<figcaption><b>5 月 3 日（星期一）以後</b>　每個人都變快</figcaption></figure><figure>${frame('5 月 24 日：美玲說，機器說我最慢','#f3ded6',shelf+man(78,62,1,SK[1],HR[1],CO[0],SAD)+cart+dev+bub(112,16,200,'「機器說我最慢。」','#7d2219'))}<figcaption><b>5 月 24 日（星期一）</b>　做最久的人想離職</figcaption></figure></div>`;
+// ===== 第 1、6 步 =====
 const M={
-a:['超時罰得更重，要大家騎快一點','每超時一次，從扣 50 元改成扣 100 元。',{志豪:[0,'騎再快，餐還是沒有做好'],美君:[0,'騎再快，餐還是沒有做好'],佩珊:[0,'雨天騎快，更容易摔車'],國維:[0,'騎再快，還是找不到入口']},[0,'大家為了不被罰，會騎得更快'],0,'沒有人的問題得到解決，騎車還變得更危險。'],
-b:['先改花最多時間的那一段：等店家出餐','店家快做好時，App 才請外送員去拿餐。送餐的時間規定不變。',{志豪:[1,'到店家就能拿餐，不用再等 20 分鐘'],美君:[1,'到店家就能拿餐，不用再等 15 分鐘'],佩珊:[0,'雨天還是要騎慢一點'],國維:[0,'App 還是沒有寫入口']},[1,'不用趕著騎快'],50,'等店家出餐的問題最多，有 50 筆，這個改法先解決它。佩珊和國維的問題不一樣，要用別的方法。'],
-c:['每星期一請外送員說出困難，並且回覆他們','大家說了以後，App 先加上「要走哪一個入口」。店家出餐的方式和時間規定不變。',{志豪:[0,'說出來了，但是店家出餐還沒有變快'],美君:[0,'說出來了，但是店家出餐還沒有變快'],佩珊:[0,'說出來了，但是雨天的時間規定沒有變'],國維:[1,'App 寫清楚入口了']},[1,'可以說出危險的地方'],20,'國維的問題解決了。另外三位說出了困難，但是還要有人真的去改。'],
-d:['雨天和晴天用不同的時間規定','下雨天每一筆多給 10 分鐘，晴天不變。',{志豪:[0,'多 10 分鐘還不夠，還是超時 5 分鐘'],美君:[0,'多 10 分鐘還不夠，還是超時 2 分鐘'],佩珊:[1,'可以慢慢騎，也不會超時'],國維:[0,'雨天夠了，但是晴天還是找不到入口']},[1,'雨天不用趕'],30,'佩珊的問題解決了。志豪和美君的問題不是下雨，是等店家出餐。']};
-const mn=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,m[0]])),got=k=>N4.filter(n=>M[k][2][n][0]).length;
-const GUESS={u:'自己離職的人變多的時候',d:'自己離職的人變少的時候',s:'和離職的人數沒有關係'};
-const NAMES=['如果你是志豪','聽五位外送員說','選一個改法','看研究，做計畫','寫自己的真正原因'];
-const blank=()=>({v:4,step:1,max:1,q1:'',w0:'',k:{},s2:1,m:'',w1:'',s4:1,guess:'',f:{},w2:'',pt:'',from:'',c:{kind:'',now:'',g:'',d:{t:{},q:{},c:{}}},end:false,t:{}});
+a:['每星期最慢的三位，扣獎金','好處是大家會緊張，想要更快。代價是沒有人想停下來幫別人。',['145 張','24 件','沒有，6 月中就離職','新人問問題，大家都說「我沒有空」'],'大家走得更快，也拿錯更多。拿錯要回頭重拿，所以準時的訂單反而更少。',0],
+b:['買更新的系統，指令更清楚','好處是比較容易找到貨。代價是每個月多付 20,000 元。',['155 張','18 件','沒有，6 月中就離職','每個月多付 20,000 元'],'機器變新了，可是雞蛋還是放在最遠的地方，兩位主管說的還是不一樣，美玲還是排在最後一名。',0],
+c:['請大家聚餐，聽大家說心裡的話','好處是大家覺得有人關心。代價是花錢，也要花時間。',['160 張','18 件','有，但是她說：「貨架什麼時候要改？」','聚餐花 6,000 元'],'大家比較願意互相幫忙。但是聽完以後，貨架和規則都沒有改。',0],
+d:['先分清楚有哪幾種問題，再替每一種找方法','好處是真的解決問題。代價是要花時間，不會馬上看到結果。',['185 張','5 件','有','你花了三個星期，還搬了半天的貨架'],'<b>比較合適。</b>工作方法、規則、人的感受和手持機，是四種不同的問題。還有 15 張沒有準時，多半在星期六下午，所以你下個月要再看假日的人夠不夠。',1]};
+const MR=['每天 200 張訂單，準時送出幾張','每天拿錯幾件','美玲有沒有留下來','代價'];
+// ===== 第 2 步：科學管理 =====
+const WQ={q:{1:'拿貨的動作：1 分鐘',2:'走來走去：5 分鐘',3:'核對有沒有拿錯：1 分鐘'},ok:2,f:{1:'拿貨只花 1 分鐘，再快也省不了多少。',2:'<b>正確。</b>走路花最多時間。而且很多客人都買雞蛋，雞蛋卻放在最遠的貨架。問題在貨架的位置，不在撿貨員的腳。',3:'核對只花 1 分鐘。少了核對，拿錯的東西會更多。'}};
+const S2={
+a:['不規定，每個人用自己習慣的走法',['12 分鐘，和 4 月一樣','6 件，和 4 月一樣','新人問三個人，聽到三種走法'],'老手走得很順，新人卻不知道要學誰。沒有相同的做法，你也看不出哪裡可以改。',0],
+b:['用最快那個人的 6 分鐘當標準，做不到就扣錢',['8 分鐘','26 件','大家很累，有人偷偷不核對'],'最快的人做得到，不代表每個人每天都做得到。你也沒有改貨架，只是要大家更辛苦。',0],
+c:['提醒大家走快一點',['9 分鐘，和以前一樣','20 件','大家說：「已經很快了。」'],'雞蛋還是在最遠的地方。走得再快，也要走那麼遠。',0],
+d:['量每一段時間，把常買的東西移到門口，訂出相同的步驟，也安排休息',['8 分鐘','6 件','比較不累。量時間花兩天，搬貨架花半天'],'<b>比較合適。</b>這次是改工作的方法，不是要人更拚命。步驟裡也留了核對的時間。',1]};
+const R2=['撿一張訂單，平均幾分鐘','每天拿錯幾件','撿貨員的情況和代價'];
+const PO={r:'用量的、試的找出好方法，不只靠習慣',t:'選合適的人，再好好教他',c:'主管和員工合作，照著好方法做',s:'主管和員工各自負責一部分的工作'},PN={r:'用科學的法則，取代經驗法則',t:'科學地挑選、訓練和培養員工',c:'管理者和員工真心合作',s:'管理者和員工平均分擔工作和責任'};
+const PQ=[['你試了三種推車的走法，選最省時間的一種。','r',''],['新人上班的前兩天，由美玲教他相同的步驟。','t',''],['你負責排貨架和補貨，撿貨員專心撿貨。','s','以前貨架空了，撿貨員還要自己去補。'],['你說明為什麼要改，也請撿貨員說哪裡不順，再一起調整。','c','只有主管覺得好，員工不會照著做。']];
+const LM={q:{1:'每一段要花幾分鐘',2:'員工的感受，和同事之間的影響',3:'東西要放在哪一個貨架'},ok:2,f:{1:'量時間，就是這種做法最擅長的。',2:'<b>正確。</b>泰勒很重視方法和錢，比較少想到員工的感受。同事之間會互相影響，不是多給錢就能解決。第 4 步會再看到。',3:'貨架的位置，量一量就可以找出來。'}};
+// ===== 第 3 步：行政管理與官僚制度 =====
+const S3={
+a:['兩位主管都可以直接下命令',['還是不知道，做到一半又停下來','看交情，美玲還是沒有輪到假日休息','不用花時間，可是每天都有人做白工'],'兩個人說的都有道理，柏翰不可能同時做兩件事。',0],
+b:['急件請和你比較熟的人幫忙，假日班也請他們多包容',['看你當天找誰','不公平，和你比較熟的人，也開始躲你','你要一直欠人情'],'一次、兩次可以。每個星期都這樣，大家會問：「為什麼是我？」',0],
+c:['每一件小事都寫成規定，一共 50 頁',['知道，可是要先翻規定','公平，每個人都一樣','客人臨時改地址，規定沒有寫，沒有人敢處理'],'規則讓大家一樣，這很好。但是寫得太細，大家只想著不要違反規定，忘了要讓客人準時收到東西。',0],
+d:['急件先告訴你，由你交代；假日班照寫好的表輪流',['知道，只聽你一個人的','公平，6 月每個人都輪 2 次','急件要先經過你，平均慢 5 分鐘'],'<b>比較合適。</b>重要的事有清楚的規則，其他的事還可以自己判斷。你不在的時候，要先說好由誰代替。',1]};
+const R3=['柏翰知道要先做哪一件嗎','假日班公平嗎','代價'];
+const FO={u:'一個人只聽一位主管的',l:'消息一層一層往下傳',e:'每個人都用一樣的標準',s:'讓大家覺得是同一隊的'},FN={u:'指揮統一（unity of command）',l:'層級鏈（scalar chain）',e:'公平（equity）',s:'團隊精神（esprit de corps）'};
+const FQ=[['急件由你交代，客服主管不直接找撿貨員。','u',''],['總經理決定要賣冷凍水餃，先告訴你，你再告訴撿貨員。','l',''],['忙完特價的那一個星期，你請大家喝飲料，謝謝每一組。','s','費堯覺得，員工不是只在乎錢。'],['排假日班不看交情，每個人輪的次數都一樣。','e','']];
+const BO={w:'好的規則：每個人都一樣，也有紀錄',x:'規則太死：忘了本來的目的'};
+const BQ=[['要升組長，看撿貨的正確率和教新人的紀錄，不看他是誰的親戚。','w','看能力，不看關係。'],['地上有一灘水，可是清潔表寫「下午 5 點才拖地」，所以大家都繞過去。','x','規則是為了安全。現在有人可能滑倒，就要先拖。'],['每天下班以前，照同一張表檢查冰箱的溫度，並且簽名。','w','換誰來做都一樣，有問題也查得到。']];
+const TO={t:'科學管理',f:'行政管理',w:'官僚制度'},TN={t:'科學管理，代表人物是泰勒（Taylor）',f:'行政管理，代表人物是費堯（Fayol）',w:'官僚制度，代表人物是韋伯（Weber）'};
+const TQ=[['第一線的主管問：「這件工作，怎麼做最省時間？」','t',''],['高階的主管問：「各部門怎麼往同一個方向走？」','f',''],['中階的主管問：「12 個人、5 個倉庫，怎麼都照一樣的規則做？」','w','']];
+// ===== 第 4 步：人群關係與權變 =====
+const HQ1={q:{1:'大家討厭柏翰這個人',2:'怕公司看到有人做得到，就要求每個人都這麼快',3:'大家不知道怎麼做得快'},ok:2,f:{1:'柏翰平常和大家處得很好。',2:'<b>正確。</b>大家私下說好一個速度，誰太快，誰就會被冷落。這不是一個人懶惰，是一群人的約定。',3:'大家都會做，是故意放慢。'}};
+const S4={
+a:['最快的人，每個月多發 3,000 元',['會。拿到獎金的人，中午沒有人和他坐在一起','沒有變','每個月 3,000 元'],'錢有用，但是不一定比同事的眼光更有用。大家還是怕標準會提高。',0],
+b:['把帶頭說「不要太快」的人調走',['會，只是不讓你看到','沒有變','少了一位熟練的人，大家更不敢和你說話'],'約定是一群人的，調走一個人，約定還在。',0],
+c:['平日和假日都固定分區，每個人只負責一區',['會，標準還是你一個人訂的','比較順','平日訂單少，有三區的人沒有事做'],'固定分區適合忙的時候。平日訂單少，就變成有人太忙、有人沒事。',0],
+d:['先聽大家說，一起訂標準；平日自己安排，假日固定分區',['比較少。大家知道標準不會突然提高','比較順','開會用掉兩個下午'],'<b>比較合適。</b>標準是大家一起訂的，你也答應三個月內不改。平日和假日的情況不同，做法就不同。',1]};
+const R4=['大家還會故意放慢嗎','假日下午順不順','代價'];
+const CO2={a:'讓大家自己安排順序',b:'固定分區，每個人負責一區'};
+const CQ=[['星期二早上，一小時 10 張訂單，來的都是老手。','a','不忙，大家也都熟。自己安排，比較有彈性。'],['星期六下午，一小時 40 張訂單。','b','太忙的時候，大家會擠在同一條走道，分工要清楚。'],['寒假來了 6 位新人，訂單普通。','b','新人還不熟。先負責一區，比較快學會。']];
+const VO={s:'科學管理：改做事的方法',o:'行政管理和官僚制度：說清楚聽誰的、照什麼規則',h:'人群關係：聽員工說，照顧感受和同事關係',c:'權變學派：看情況，換做法'};
+const VQ=[['客人最常買的雞蛋，放在最遠的貨架。','s',''],['兩位主管說的不一樣，柏翰不知道要先做哪一件。','o',''],['大家私下約好，不要撿太快。','h',''],['同一張班表，平日有人沒事做，星期六下午卻不夠人。','c','']];
+const GA={u:'變多',d:'變少',s:'差不多，沒有關係'};
+// ===== 第 5 步：演算法控制 =====
+const S5={
+a:['照手持機的分數，最低的三位自動停班',['不準。美玲停下來教新人，所以分數最低','美玲被停班。有人在群組教大家怎麼讓分數變高','少了三個人，你要臨時找人'],'機器只記錄速度，沒有記錄「教新人」。分數低，不等於做得不好。',0],
+b:['把手持機全部收回來',['沒有分數，只看你的印象','老手鬆了一口氣，新人常常找不到貨','新人撿一張訂單，要 14 分鐘'],'問題不是機器，是怎麼用它。提示路線這個功能，對新人很有幫助。',0],
+c:['繼續公布排名，但是不說分數怎麼算',['不知道。大家只能用猜的','大家搶輕的訂單，重的沒有人要','每天都有人來問你，你也說不清楚'],'不說清楚，大家就會猜，也會想辦法躲開機器。',0],
+d:['用來提示路線，說清楚記錄什麼，員工可以說明，最後由你決定',['比較準。美玲說明那幾天在教新人，你也寫下來了','比較願意用，也會告訴你哪裡不對','你每星期要花 2 小時看資料、聽大家說'],'<b>比較合適。</b>機器提供資料，人來了解原因。最後由你決定，也由你負責。',1]};
+const R5=['評得準不準','撿貨員的反應','代價'];
+const KO={x:'限制：只能看到或做到某些事',r:'推薦：建議你怎麼做',c:'記錄：一直記下你做了什麼',g:'評分：算出一個分數',p:'替換：表現不好，就換別人',w:'獎酬：照著做，就有好處'},KN={x:'限制（restricting），目的是指揮',r:'推薦（recommending），目的是指揮',c:'記錄（recording），目的是評估',g:'評分（rating），目的是評估',p:'替換（replacing），目的是懲戒',w:'獎酬（rewarding），目的也是懲戒'};
+const KQ=[['螢幕只顯示下一件，看不到整張訂單。','x','不知道後面還有什麼，就只能照機器的順序。'],['機器說：「建議先走第 3 排，再走第 5 排。」','r',''],['每拿一件，就記下花了幾秒。','c',''],['把速度和客人的評價，合成 0 到 100 分。','g',''],['分數連續兩個星期太低，就自動停班，改排別人。','p',''],['一天撿滿 60 張訂單，多發 200 元。','w','發獎金聽起來不像懲戒。研究人員把它放在這裡，因為獎和罰都是要人照著做。']];
+const AO={s:'一百年前的科學管理就有',n:'用了演算法才有，或變得更明顯'};
+const AQ=[['把工作分成很多小步驟，再量每一步的時間。','s','泰勒用碼表量，手持機用程式量。'],['邊做邊記錄，馬上改變給你的下一個指令。','n','以前要過一段時間，才會改標準。'],['分數怎麼算，員工看不懂，也找不到人可以問。','n','以前現場有主管，還可以當面說明。']];
+const EO={r:'抗拒：想辦法躲開或對抗',c:'配合：在可以選的範圍裡，照著做'};
+const EQ=[['志明每次都走機器建議的路線，覺得像在破關，很有成就感。','c','他覺得是自己選的，可是能選的路線，都是機器先決定好的。'],['有人在群組教大家，怎麼讓分數變高，又不用真的變快。','r',''],['五位撿貨員一起來找你，要求說明分數怎麼算。','r','抗拒不一定是壞事。他們也在告訴你，哪裡不公平。']];
+const GC={a:'以為 AI 在看的人，想出比較多',b:'以為真人在看的人，想出比較多',c:'兩組差不多'};
+const NAMES=['先選一個方案','工作怎麼做才會快','聽誰的，照什麼規則','為什麼有人故意放慢','手持機可以當主管嗎','再選一次，寫自己的'];
+const blank=()=>({v:7,step:1,max:1,a:{},one:{},pt:'',xp:'',from:'',nw:'',o3:'',ok:'',i:{},c:{},end:false,t:{}});
 let S=blank(),notes={};
-const KEY='mgmt-ch3-preview-4';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}};
-const now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
-const err='<p class="err" id="err" role="alert"></p>';
-const todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
-const opts=(name,obj,val,lock)=>`<div class="opts">${Object.entries(obj).map(([k,t])=>`<label class="opt"><input type="radio" name="${name}" id="${name}_${k}" value="${k}" ${val===k?'checked':''} ${lock?'disabled':''}><span>${t}</span></label>`).join('')}</div>`;
-const ta=(id,val,lock,ph='',rows=3)=>`<textarea id="${id}" rows="${rows}" ${lock?'readonly':''} placeholder="${ph}">${esc(val)}</textarea>`;
-const LOCK='<p class="sub">已經送出，不能修改。</p>';
-const right=()=>P.filter((p,i)=>S.k[i]===p[2]).length;
-const yn=(b,y,x,t)=>`<span class="${b?'good':'poor'}">${b?'○ '+y:'✕ '+x}</span><br><span class="sub">${t}</span>`;
-const res=k=>{const m=M[k];return `<div aria-live="polite"><h3>結果：100 筆超時的訂單，${m[4]?`可以解決 ${m[4]} 筆`:'一筆也沒有解決'}</h3><p><b>改了什麼：</b>${m[1]}</p><div class="scroll"><table><tr><th>外送員和他的問題</th><th>1. 問題有沒有解決</th><th>2. 騎車安不安全</th></tr>${N4.map((n,i)=>{const r=m[2][n];return `<tr><td><b>${n}</b><br><span class="sub">${W[n]}</span></td><td>${yn(r[0],'解決了','沒有解決',r[1])}</td>${i?'':`<td rowspan="4">${yn(m[3][0],'安全','更危險',m[3][1])}</td>`}</tr>`}).join('')}</table></div><p>${m[5]}</p></div>`};
-const REC=`<div class="scroll"><table><tr><th>超時的主要原因</th><th>有幾筆</th></tr><tr><td>等店家出餐</td><td>50 筆</td></tr><tr><td>雨天騎得比較慢</td><td>30 筆</td></tr><tr><td>找不到大樓入口</td><td>20 筆</td></tr></table></div>`;
+const KEY='mgmt-ch3-preview-5',save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,notes}))}catch(e){}},now=()=>new Date().toLocaleString('zh-TW',{hour12:false});
+const err='<p class="err" id="err" role="alert"></p>',todo=t=>`<p><b>要做什麼：</b>${t}</p>`;
+const opts=(n,o)=>`<div class="opts">${Object.entries(o).map(([k,t])=>`<label class="opt"><input type="radio" name="${n}" id="${n}_${k}" value="${k}" ${S.a[n]===k?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+const pick=(n,q,o)=>`<fieldset><legend>${q}（選一個）</legend>${opts(n,o)}</fieldset>`;
+const fb=(ok,t)=>`<p class="msg${ok?'':' bad'}" aria-live="polite">${t}</p>`;
+const quiz=(n,q,Q)=>pick(n,q,Q.q)+(S.a[n]?fb(+S.a[n]===Q.ok,Q.f[S.a[n]]):'');
+const ord=(o,k)=>[...k].map(x=>[x,o[x]]),two=(o,k)=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,`<b>${m[0]}</b><br><span class="sub">${m[1]}</span>`])),nm=(o,k='abcd')=>Object.fromEntries(ord(o,k).map(([k,m])=>[k,m[0]]));
+const cl=(b,t)=>`<span class="${b?'good':'poor'}">${t}</span>`,tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const go=t=>err+`<button class="main" data-do="next">${t}</button>`;
+const hasL=(L,p)=>L.every((_,i)=>S.a[p+i]);
+// 一題一題配對。N 是答對以後才介紹的正式名稱
+const match=(L,p,q,O,N)=>L.map((t,i)=>{const k=S.a[p+i],ok=k===t[1];return `<div class="ai"><p>${t[0].includes('<b>')?t[0]:`<b>${t[0]}</b>`}</p>${pick(p+i,q,O)}${k?fb(ok,`${ok?'<b>正確。</b>':`比較合適的是<b>「${O[t[1]]}」</b>。`}${N?`正式的名稱是<b>${N[t[1]]}</b>。`:''}${t[2]||''}`):''}</div>`}).join('');
+const res=(R,x)=>tb(['看什麼','結果'],R.map((r,i)=>[`<b>${r}</b>`,x[i]]));
+const out=(R,x,ok,t)=>`<div aria-live="polite">${res(R,x)}<p class="msg${ok?'':' bad'}">${t}</p></div>`;
+const DOI=u=>`<a href="https://doi.org/${u}">https://doi.org/${u}</a>`;
+const sc=()=>'<p class="role">你現在是：<b>「青籃超市」的倉庫主管</b></p>';
+const stage=(n,q,T,R)=>{const x=T[S.a[n]];return pick(n,q,nm(T))+(x?out(R,x[1],x[3],x[2]):'')};
+const BR='<p class="sub">Bright, D. S., Cortes, A. H., Hartmann, E., Parboteeah, P., et al. (2019). <i>Principles of management</i>. OpenStax.</p>';
 
-function p1(){const L=S.max>1;return `<div class="card"><h2>這一頁要做什麼？</h2><p>做完以後，你的企劃書的<b>「現況」</b>會多出一兩句話：<b>問題的真正原因</b>。找對原因，才不會白做。</p><ol style="margin:0;padding-left:28px"><li>先看一家外送公司，找錯原因，出了什麼問題。</li><li>學會怎麼找出最主要的原因，再選方法。</li><li>用同樣的做法，替自己想做的事找出真正的原因。</li></ol></div>
-<div class="story"><p class="role">你現在是：<b>外送員志豪</b></p><p>你在「飛鳥外送」送餐。公司規定，從客人下單開始算，<b>30 分鐘以內</b>要送到。超時一次，扣 50 元。</p><p><b>2027 年 3 月 10 日（星期三）</b>，下著大雨，你送了一筆訂單：</p><ul><li><b>晚上 6:00</b>　客人下單。</li><li><b>6:10</b>　你到了店家，但是餐還沒有做好。</li><li><b>6:30</b>　你等了 20 分鐘，終於拿到餐。</li><li><b>6:45</b>　你把餐送到客人手上，全身都濕了。</li></ul><p>一共花了 45 分鐘。App 馬上跳出通知：<b>「你超時 15 分鐘，扣 50 元。請加快速度。」</b></p></div>
-<div class="card"><h2>你覺得公平嗎？</h2>${todo('把自己當成志豪，選一個答案，再寫一句話。')}${opts('q1',FAIR,S.q1,L)}<label for="w0" style="display:block;margin-top:10px"><b>你想對公司說什麼？</b></label>${ta('w0',S.w0,L,'我想說……',2)}${L?LOCK:err+'<button class="main" data-do="s1">送出</button>'}</div>`}
+function p1(){const m=S.a.m1;return `<div class="story">${sc()}<p>青籃超市在網路上賣菜。客人下單以後，<b>撿貨員</b>推著推車，照著訂單，從倉庫的貨架把東西一件一件拿齊，再交給司機送出去。你帶 12 位撿貨員。這幾位你要先認識：</p><ul><li><b>美玲</b>，做了三年的撿貨員，很熟貨架，新人都找她問問題。</li><li><b>志明</b>，撿得最快的撿貨員。</li><li><b>柏翰</b>，4 月才來的新人。</li><li><b>雅婷</b>，客服主管，負責接客人的電話。她和你一樣是主管，但是她不帶撿貨員。</li></ul></div>${PICS}
+<div class="story"><ul><li><b>2027 年 4 月：</b>撿一張訂單，平均要 12 分鐘。每天 200 張訂單，有 180 張準時送出，拿錯 6 件東西。</li><li><b>5 月 3 日（星期一）：</b>公司發給每位撿貨員一台<b>手持機</b>。它像手機一樣大，會告訴你下一件要拿什麼，也會計時、打分數，每天公布排名。</li><li><b>5 月 17 日（星期一）：</b>撿一張訂單，只要 9 分鐘。可是準時送出的訂單，從 180 張變成 150 張。拿錯的東西，從每天 6 件變成 20 件，都要回頭重拿。</li><li><b>5 月 24 日（星期一）：</b>美玲說，她想離職：「我停下來教柏翰找貨，機器就說我最慢。」</li></ul><p>你想不通：<b>「每個人都變快了，為什麼準時送出的訂單反而變少？」</b></p></div>
+<div class="card"><h2>接下來，你要怎麼做？</h2><p>你只能先選一個做法，做到 <b>6 月 21 日（星期一）</b>。</p>${todo('先憑你現在的想法選一個。最後一步會再選一次，看看你有沒有改變。')}${pick('m1','你選哪一個方案？',two(M,'abcd'))}${m?fb(1,`你先選了<b>「${M[m][0]}」</b>。選得好不好，第 6 步會看到結果。現在先看看，時間都花到哪裡去了。`):''}${go('下一步：工作怎麼做才會快')}</div>`}
 
-function p2(){const L=S.s2>1;return `<div class="story"><p class="role">你現在是：<b>飛鳥外送的營運主管</b></p><p>現在換一個角色，你不是志豪了。你負責管理外送員，<b>要不要扣錢、怎麼改規定，都由你決定</b>。</p><p>3 月 8 日（星期一）到 3 月 14 日（星期日）一直下雨，很多訂單超時。<b>3 月 15 日（星期一）</b>，App 的報告只寫一句話：<b>「外送員騎太慢。」</b></p></div>
-<div class="card"><h2>先看一個例子：洗衣店</h2><p>一家洗衣店常常太晚把衣服交給客人。老闆以為是員工摺衣服太慢，就要大家摺快一點。結果還是一樣晚。</p><p style="margin:0">後來老闆去看，才發現是<b>烘衣機壞了一台</b>，衣服要排隊等烘乾。問題不在員工，要員工快一點也沒有用。</p></div>
-<div class="card"><h2>五位超時的外送員</h2><p>你想知道 App 說得對不對，所以找來五位上星期超時的外送員：美君、阿德、佩珊、小柔和國維。你問他們每一位：<b>「你那一筆訂單，為什麼會超時？」</b>下面是他們的回答。</p>${todo('讀每一位外送員的回答，判斷超時是「外送員自己耽誤的」，還是「別的原因造成的」。每一位只選一個答案。')}${P.map((p,i)=>`<div class="ai"><p class="quote"><b>外送員${p[0]}：</b>「${p[1]}」</p>${opts('k'+i,K,S.k[i],L)}${L?`<p style="font-size:17px;margin:6px 0 0"><span class="${S.k[i]===p[2]?'good':'poor'}">${S.k[i]===p[2]?'正確。':`應該是「${K[p[2]]}」。`}</span>${p[3]}</p>`:''}</div>`).join('')}${L?`<p class="msg">五位都超時了，但是只有 2 位是自己耽誤的，<b>有 3 位是別的原因造成的</b>。再加上志豪，就有 4 位。App 把他們都當成「騎太慢」。</p>${S.max>2?'':'<button class="main" data-do="s3">下一步：想辦法改</button>'}`:err+'<button class="main" data-do="s2">送出，看答案</button>'}</div>`}
+function p2(){return `<div class="story">${sc()}<p><b>5 月 25 日（星期二）</b>，你跟著撿貨員走了一天，拿碼表量時間。撿一張訂單要 9 分鐘，時間花在這四件事：</p></div>
+<div class="card"><h2>9 分鐘花到哪裡去了？</h2>${tb(['做什麼','花幾分鐘'],[['在貨架之間走來走去','5 分鐘'],['找東西放在哪裡','2 分鐘'],['拿貨','1 分鐘'],['核對有沒有拿錯','1 分鐘']])}<p>很多客人都買雞蛋和牛奶，可是這兩樣放在離門口最遠的貨架。</p>${quiz('wq','你要先改哪一段？',WQ)}${S.a.wq==='2'?`<p>量每一段工作花多少時間，叫做<b>時間研究</b>（time studies），是泰勒（Taylor）常用的方法。看身體怎麼動，減少多餘的動作，叫做<b>動作研究</b>（motion studies），是吉爾布雷斯夫婦（Gilbreth）發展出來的（Bright 等人, 2019）。</p>`:''}</div>
+<div class="card"><h2>要怎麼讓工作變快？</h2>${todo('選一個方案，馬上看到結果。四個方案都有代價，可以多比較幾個。')}${stage('s2','你選哪一個方案？',S2,R2)}${S.a.s2?`<p><b>科學管理</b>（scientific management）是用科學的方法和客觀的知識，取代傳統和經驗法則的管理系統（Bright 等人, 2019）。<span class="sub">不要只說「以前都這樣做」，要去量、去試。</span></p>`:''}</div>
+<div class="card"><h2>不是只有拿碼表計時</h2><p>科學管理有四項原則。下面四件事，你這個星期都做了。</p>${todo('每件事選一種。四個答案各用一次。')}${match(PQ,'p','這件事，做到了哪一項？',PO,PN)}</div>
+<div class="card"><h2>有了最省時間的方法，就夠了嗎？</h2>${quiz('lm','科學管理比較容易漏掉什麼？',LM)}${BR}</div>
+<div class="card"><p class="sub">時間、件數和四個方案的結果，都是教學設計。</p>${go('下一步：聽誰的，照什麼規則')}</div>`}
 
-function p3(){const L=S.max>3;return `<div class="story"><p class="role">你現在是：<b>飛鳥外送的營運主管</b></p><p><b>3 月 16 日（星期二）</b>，你請同事查了上星期超時的訂單，量出每一段花了多少時間。不算外送員自己耽誤的（像阿德和小柔），還有 <b>100 筆</b>。</p></div>
-<div class="card"><h2>100 筆訂單，為什麼超時？</h2>${REC}</div>
-<div class="card"><h2>你要先用哪一個改法？</h2>${todo('只能選 1 個改法。按一個，馬上看到結果；不滿意，可以換另一個再看。')}<p class="msg">好的改法，<b>兩件事都要做到</b>：1. 解決真正的問題；2. 不會讓騎車更危險。</p>${opts('m',mn,S.m,L)}${S.m?`${res(S.m)}<label for="w1"><b>你為什麼選這個改法？</b></label>${ta('w1',S.w1,L,'我選這個改法，因為可以解決……。我沒有選另外的改法，因為……')}${L?LOCK:err+'<button class="main" data-do="s4">送出初步決定，去看研究</button>'}`:'<p class="sub">選了以後，下面會出現結果。</p>'}</div>`}
+function p3(){return `<div class="story">${sc()}<p><b>5 月 26 日（星期三）</b>，新人柏翰做到一半，停在走道上。他說：「你叫我先撿冷凍的，客服主管雅婷叫我先撿急件。<b>我要聽誰的？</b>」他想了很久，推車裡的冰淇淋都化了。</p><p>同一天，美玲也問你：「5 月的四個星期六，我都要上班，志明一次也沒有。<b>假日班到底是怎麼排的？</b>」你都是看當天誰比較好說話，就請誰來。</p></div>
+<div class="card"><h2>這兩件事，要怎麼處理？</h2>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${stage('s3','你選哪一個方案？',S3,R3)}</div>
+<div class="card"><h2>怎麼讓很多人一起做事？</h2><p>費堯（Fayol）當過礦業公司的高階主管。他整理出 14 項管理的原則，下面是其中 4 項。</p>${todo('每件事選一種。四個答案各用一次。')}${match(FQ,'f','這件事，做到了哪一項？',FO,FN)}${hasL(FQ,'f')?`<p><b>行政管理</b>（administrative theory）看的是整家公司：要往哪個方向走、怎麼安排管理的工作、員工怎麼一起合作（Bright 等人, 2019）。<span class="sub">不是把一個人的動作變快，是讓大家不會各做各的。</span></p>`:''}</div>
+<div class="card"><h2>規則要訂得多細？</h2>${todo('每件事選一個。有一個答案會用到兩次。')}${match(BQ,'b','這是哪一種情況？',BO,0)}${hasL(BQ,'b')?`<p><b>官僚制度</b>（bureaucracy）是用固定的規則，公正地管理的系統，由韋伯（Weber）提出（Bright 等人, 2019）。<span class="sub">平常說一個人很「官僚」，是在罵他。韋伯說的是看規則和能力，不看關係。</span></p>`:''}</div>
+<div class="card"><h2>三種想法，各替誰解決問題？</h2>${todo('每個問題選一種。三個答案各用一次。')}${match(TQ,'t','這是哪一種想法關心的問題？',TO,TN)}${hasL(TQ,'t')?'<p>三種想法看的地方不同，可以一起用。它們都比較少談到：<b>員工心裡怎麼想，為什麼有時候不照著做</b>。下一步就會碰到。</p>':''}${BR}</div>
+<div class="card"><p class="sub">四個方案的結果，都是教學設計。</p>${go('下一步：為什麼有人故意放慢')}</div>`}
 
-function research(){const sh=S.s4>1;return `<div class="card"><h2>研究怎麼說</h2>${todo('先猜答案，再看研究結果。')}<p>公司什麼時候會去找新的管理方法？先看一個假設的例子：</p><div class="scroll"><table><tr><th></th><th>甲工廠</th><th>乙工廠</th></tr><tr><td><b>遇到的問題</b></td><td>東西做得太慢</td><td>員工一直離職</td></tr><tr><td><b>老闆想找的方法</b></td><td>怎麼讓工作更有效率</td><td>怎麼讓員工更滿意</td></tr></table></div><p>兩家工廠的問題不同，想找的方法也不同。<b>那麼，很多公司都遇到員工離職的時候，大家會不會比較常談「怎麼讓員工更滿意」？</b></p><p>研究人員去數美國的雜誌和期刊，看 1913 到 1954 年，每一年有多少文章在談這種方法，再和每一年離職的人數比較。</p><fieldset><legend>猜猜看：什麼時候，談「怎麼讓員工更滿意」的文章會變多？（選一個）</legend>${opts('guess',GUESS,S.guess,sh)}</fieldset>${sh?'':err+'<button class="main" data-do="guess">送出，看研究結果</button>'}</div>
-${sh?`<div class="card"><h2>問題不同，找的方法就不同</h2><p>${S.guess==='u'?'<span class="good">你猜對了。</span>':`<span class="poor">你猜的是「${GUESS[S.guess]}」。</span>`}</p><div class="scroll"><table><tr><th>談哪一種方法的文章</th><th>自己離職的人變多時，文章有沒有變多</th></tr><tr><td><b>怎麼讓員工更滿意</b><br><span class="sub">人群關係</span></td><td><b>有。</b>離職的人愈多，文章也愈多</td></tr><tr><td><b>怎麼讓工作更有效率</b><br><span class="sub">科學管理</span></td><td>看不出明顯的關係</td></tr></table></div><p>員工留不住的時候，大家比較常談「怎麼讓員工更滿意」，不是每一種方法都談得更多。</p>
-<h3>你剛才看到的改法，來自三種管理思想</h3>
-<p><b>科學管理</b>（scientific management）是指：用<b>一套方法簡化工作的過程，並且用錢來鼓勵員工，讓生產力提高</b>的管理思想（Abrahamson, 1997）。<span class="sub">就是先量時間、找出哪裡最慢，再改做事的方法。</span></p>
-<p><b>人群關係</b>（human relations）是指：用一套方法<b>滿足員工的社會和心理需求，提高員工的滿意度和生產力</b>的管理思想（Abrahamson, 1997）。<span class="sub">就是聽員工說話，照顧他們的感受。</span></p>
-<p><b>權變理論</b>（contingency theory）是指：組織的表現，要看<b>內部的安排和外面的情境合不合</b>（Van de Ven 等人, 2013）。<span class="sub">就是情況不同，做法就要不同。</span></p>
+function p4(){const g=S.a.ga;return `<div class="story">${sc()}<p><b>5 月 31 日（星期一）</b>，貨架搬好了，規則也寫好了。柏翰愈來愈熟，可是他撿的速度突然變慢。你問他怎麼了，他小聲說：「5 月 28 日（星期五）中午，有人跟我說：<b>『不要撿那麼快，你會害到大家。』</b>後來吃飯的時候，沒有人要和我坐在一起。」</p><p>另外，同一張班表，星期二早上有人沒事做，星期六下午卻忙不過來。</p></div>
+<div class="card"><h2>為什麼撿太快，會被同事冷落？</h2>${quiz('hq','你覺得是哪一個原因？',HQ1)}${S.a.hq==='2'?`<p>這種事不是現在才有。1931 到 1932 年，研究人員在美國的<b>霍桑工廠</b>，看一群接電線的工人。公司說做得愈多，錢愈多。可是工人私下說好，一天只做 6,000 到 6,600 個接點。誰做得太多，同事就會排擠他，甚至打他的手臂（Bright 等人, 2019）。</p><p><b>人群關係運動</b>（human relations movement）認為，員工的態度、想法和同事之間的關係，都會影響工作的表現（Bright 等人, 2019）。<span class="sub">人不是只看錢和規定做事。</span></p><details><summary>霍桑研究可以相信到什麼程度？</summary><div><p>另一個實驗只看六位女性員工。工作條件怎麼改，產量都一直上升。有人說，這是因為她們覺得受到重視。</p><p>但是人數很少，中間還換了兩個人，而且獎金也有影響。所以後來的學者一直在爭論，<b>不可以說「只要關心員工，產量就會增加」</b>（Bright 等人, 2019）。</p></div></details>`:''}</div>
+<div class="card"><h2>你要怎麼做？</h2>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${stage('s4','你選哪一個方案？',S4,R4)}</div>
+<div class="card"><h2>同一套做法，每天都適合嗎？</h2>${todo('每一種情況選一個。有一個答案會用到兩次。')}${match(CQ,'c','這時候，哪一種做法比較合適？',CO2,0)}${hasL(CQ,'c')?`<p><b>權變學派</b>（contingency school）認為，沒有一種管理方法適合所有的情況，要看組織裡面和外面的情況來決定（Bright 等人, 2019）。<span class="sub">就是看情況，但是要說得出來是看哪一種情況。</span></p>`:''}</div>
+<div class="card"><h2>四種問題，各用哪一種想法？</h2><p>到今天為止，你碰到四種問題。</p>${todo('每個問題選一種。四個答案各用一次。')}${match(VQ,'v','這個問題，用哪一種想法比較合適？',VO,0)}</div>
+<div class="card"><h2>研究怎麼說：什麼時候，大家會談「照顧員工」？</h2><p>總經理說：「這些都是一百年前的想法，我們選最新的一種就好了。」你找到一篇研究。研究人員數了美國一百多年來的雜誌和期刊，看看大家在什麼時候，談哪一種管理方法。</p>${todo('先猜，再看結果。')}${pick('ga','1913 到 1954 年，自己離職的員工變多的時候，談「人群關係和人事管理」的文章會怎麼樣？',GA)}
+${g?`<div aria-live="polite">${fb(g==='u',g==='u'?'<b>你猜對了。</b>':`你猜的是「${GA[g]}」，答案是<b>「變多」</b>。`)}${tb(['哪一段時間','離職的人變多時，談「人群關係和人事管理」的文章'],[['<b>1913 到 1954 年</b>',cl(1,'也變多')],['1955 到 1992 年','看不出明顯的關係']])}<p>在前面那一段時間，員工留不住的時候，大家比較常談怎麼照顧員工。後來就看不到這種關係了。</p>
+<h3>新的想法出現，舊的就消失了嗎？</h3>${tb(['大約從哪一年開始流行','哪一種想法'],[['1892 年','科學管理'],['1917 年','人群關係和人事管理'],['1950 年','系統和權變這一類的想法'],['1970 年','組織文化和品質']])}<p>沒有消失。你也看到了，科學管理在倉庫還是很有用。</p>
+<p class="msg"><b>那又如何？</b>選管理方法時，不要問「哪一種最新？」，要問<b>「我現在碰到的，是哪一種問題？」</b></p>
+<details><summary>想多了解這個研究</summary><div>${tb(['離職率和哪一種文章的關係','結果','準則','判定'],[['人群關係和人事管理，1913 到 1954 年','b = 7.99，p &lt; .01','p &lt; .10','有明顯的關係'],['人群關係和人事管理，1955 到 1992 年','b = 5.47，未達顯著','p &lt; .10','看不出明顯的關係'],['人群關係和人事管理，全部的年份','b = 0.12，未達顯著','p &lt; .10','看不出明顯的關係'],['科學管理，全部的年份','b = −0.51，未達顯著','p &lt; .10','看不出明顯的關係']])}<ul><li>論文沒有把科學管理分成前後兩段來算，所以不能說「1954 年以前，只有人群關係和離職有關」。</li><li>上面用的是同時考慮工會比例的結果。改成考慮罷工時，1913 到 1954 年是 b = 5.48，p &lt; .10，判定一樣。</li><li>它數的是文章，不是公司真正的做法，也<b>沒有比較哪一種想法比較有效</b>。</li><li>只看到一起變多，不能證明是離職造成的。</li><li>開始流行的年份，是研究人員看圖判斷的。</li></ul></div></details>
+<p class="sub">Abrahamson, E. (1997). The emergence and prevalence of employee management rhetorics: The effects of long waves, labor unions, and turnover, 1875 to 1992. <i>Academy of Management Journal, 40</i>(3), 491–533. ${DOI('10.5465/257051')}</p></div>`:''}${BR}</div>
+<div class="card"><p class="sub">四個方案的結果，和「哪一種問題用哪一種想法」，都是教學設計。</p>${go('下一步：手持機可以當主管嗎')}</div>`}
 
-<details><summary>想多了解這個研究</summary><div>
-<h3>數字是多少？</h3><div class="scroll"><table><tr><th>離職和哪一種文章的關係</th><th>結果</th><th>準則</th><th>判定</th></tr><tr><td>談人群關係的文章</td><td>b = 7.99，p &lt; .01</td><td>p &lt; .10</td><td>有明顯的關係</td></tr><tr><td>談科學管理的文章</td><td>沒有達到顯著</td><td>p &lt; .10</td><td>看不出明顯的關係</td></tr></table></div><p>7.99 是正的，表示離職的人愈多，談人群關係的文章也愈多。</p><p>1955 到 1992 年，離職和談人群關係的文章，就看不出明顯的關係了。</p>
-<h3>新的管理思想出現，舊的就沒有用了嗎？</h3><p>沒有。研究人員數了 1875 到 1992 年的文章，發現管理思想會<b>輪流流行</b>，但是舊的沒有消失：</p><div class="scroll"><table><tr><th>大約從哪一年開始流行</th><th>管理思想</th></tr><tr><td>1892 年</td><td>科學管理</td></tr><tr><td>1917 年</td><td>人群關係和人事管理</td></tr><tr><td>1950 年</td><td>系統理性主義，包括權變理論</td></tr><tr><td>1970 年</td><td>組織文化和品質</td></tr></table></div><p class="sub">流行的年份是研究人員看圖判斷的，不是統計檢定的結果。</p></div></details>
-<p><b>這篇研究沒有告訴我們的事：</b></p><ul><li>它數的是文章，不是公司真正的做法，也沒有比較哪一種思想比較有效。</li><li>它只看到「一起變多」，<b>不能證明</b>是離職造成的。</li><li>資料只有美國，而且只到 1992 年，那時候還沒有外送平台。</li></ul><p class="sub">來源：Abrahamson, E. (1997). The emergence and prevalence of employee management rhetorics: The effects of long waves, labor unions, and turnover, 1875 to 1992. <i>Academy of Management Journal, 40</i>(3), 491–533. <a href="https://doi.org/10.5465/257051">https://doi.org/10.5465/257051</a></p><p class="sub">權變理論的定義：Van de Ven, A. H., Ganco, M., &amp; Hinings, C. R. (2013). Returning to the frontier of contingency theory of organizational and institutional designs. <i>Academy of Management Annals, 7</i>(1), 391–438. <a href="https://doi.org/10.1080/19416520.2013.774981">https://doi.org/10.1080/19416520.2013.774981</a></p></div>`:''}`}
-// 第二次決定：三個問題各找一個方法
-const WAY={a:'罰錢：超時罰重一點，要大家騎快一點',b:'科學管理：量時間，改善做事的過程',c:'人群關係：請外送員說出困難，一起想辦法',d:'權變理論：情況不同，規定就不同'};
-const PB={
-w:['等店家出餐',50,'外送員到了店家，餐還沒有做好，常常要等 15 到 20 分鐘。','b','量了時間，才知道最慢的是等餐，不是騎車。改成店家快做好時，才請外送員去拿。'],
-r:['雨天騎得比較慢',30,'路很滑，騎快會有危險。晴天沒有這個問題。','d','雨天和晴天的情況不同，時間規定就要不同。下雨天每一筆多給 10 分鐘。'],
-e:['找不到大樓入口',20,'App 沒有寫要走哪一個入口。只有去過的外送員才知道。','c','外送員最清楚現場的困難。請去過的人說出來，App 就可以把入口寫清楚。']};
-const PK=Object.keys(PB),fo=k=>S.f[k]===PB[k][3],sum=()=>PK.filter(fo).reduce((s,k)=>s+PB[k][1],0);
-function final(){const L=S.s4>2,n=M[S.m][4];return `<div class="card"><h2>做一個完整的計畫</h2><p>第 3 步，你先用「<b>${mn[S.m]}</b>」，${n?`解決了 ${n} 筆，還有 ${100-n} 筆沒有解決`:'一筆也沒有解決'}。</p><p>剛才的研究看到，員工離職變多時，大家比較常談「怎麼讓員工更滿意」，不是每一種方法都談得更多。所以這一次不用只選一個，<b>你可以替每一個問題，各選一個方法</b>。</p>${todo('下面有三個問題。每一個問題，選一個最合適的方法。')}${PK.map((k,i)=>`<div class="ai"><fieldset style="margin:0"><legend>問題 ${i+1}：${PB[k][0]}，${PB[k][1]} 筆</legend><p style="margin:0 0 6px">${PB[k][2]}<b>以下哪一個方法，最能解決這個問題？</b></p>${opts('f_'+k,WAY,S.f[k],L)}</fieldset></div>`).join('')}<label for="w2"><b>為什麼不能三個問題都用同一個方法？</b></label>${ta('w2',S.w2,L,'因為三個問題的原因不一樣。例如……')}${L?LOCK:err+'<button class="main" data-do="fin">送出，看結果</button>'}</div>`}
-function diag(){const r=right(),n=PK.filter(fo).length,bad=PK.some(k=>S.f[k]==='a'),g=(b,y,x)=>`<span class="nw ${b?'good':'poor'}">${b?y:x}</span>`;return `<div class="card"><h2>你的結果</h2><p class="msg${sum()===100?'':' bad'}">100 筆超時的訂單，你的計畫${sum()?`可以解決 <b>${sum()} 筆</b>`:'一筆也沒有解決'}。</p><div class="scroll"><table><tr><th>問題</th><th>你選的方法</th><th>判定</th><th>比較合適的方法和理由</th></tr>${PK.map(k=>`<tr><td><b>${PB[k][0]}</b><br><span class="sub">${PB[k][1]} 筆</span></td><td>${WAY[S.f[k]]}</td><td>${g(fo(k),'合適','還可以再改')}</td><td><b>${WAY[PB[k][3]].split('：')[0]}。</b>${PB[k][4]}</td></tr>`).join('')}</table></div>${bad?'<p><b>要小心：</b>你有用到罰錢。研究發現，外送員的時間壓力愈大，工作壓力就愈大，騎車也愈危險（Chen, 2023）。</p>':''}<div class="scroll"><table><tr><th>檢查什麼</th><th>你的結果</th><th>準則</th><th>判定</th></tr><tr><td>第 2 步：判斷五位外送員為什麼超時</td><td>你判斷了 5 位，答對 ${r} 位</td><td>5 位都答對</td><td>${g(r===5,'全對',`答錯 ${5-r} 位`)}</td></tr><tr><td>第 4 步：替三個問題選方法</td><td>你選了 3 個方法，${n?`有 ${n} 個合適`:'都還不合適'}</td><td>3 個都合適</td><td>${g(n===3,'全部合適',`有 ${3-n} 個要再改`)}</td></tr></table></div><p class="sub" style="margin:0">解決幾筆、哪一個方法比較合適和判定準則，都是本工具的教學設計，不是研究結果。</p></div>
-<div class="story"><p><b>3 月 19 日（星期五）</b>，你回覆外送員志豪：</p><p>「志豪你好：上次算你超時，是因為 App 只看從下單到送到花了幾分鐘，沒有看你等店家出餐等了 20 分鐘。是我們沒有看清楚原因，不是你騎太慢。被扣的 50 元，我們會退還給你。${REF[S.f.w]}下雨天請你慢慢騎，安全最重要。」</p></div>
-<div class="card"><h2>這些方法，各有什麼研究</h2><div class="scroll"><table><tr><th>改法</th><th>研究發現</th></tr>
-<tr><td>罰得更重，要大家騎快一點</td><td>調查台灣 279 位騎機車的外送員：時間壓力愈大，工作壓力愈大；工作壓力愈大，騎車愈危險（Chen, 2023）。</td></tr>
-<tr><td>量時間，先改花最多時間的那一段</td><td>在印度的紡織廠做實驗。有顧問教他們改善管理做法的工廠，第一年的生產力提高 17%，因為品質和效率變好，庫存也減少（Bloom 等人, 2013）。</td></tr>
-<tr><td>請外送員說出困難</td><td>在印度的成衣廠做實驗。加薪比員工想的少，公司請一部分員工填匿名的意見調查，這些人離職的可能性大約少了 20%（Adhvaryu 等人, 2022）。</td></tr>
-<tr><td>雨天和晴天用不同的規定</td><td>公司的做法和情境不合時，賺錢的能力比較差（Burton 等人, 2002）。整理外送員安全的文章也建議，天氣很差時要延長送餐時間，但是作者說，這個建議還要再驗證（Xu 等人, 2026）。</td></tr></table></div>
-<p><b>要注意：</b>有些研究是在工廠做的，不是外送平台。所以可以拿來參考，但是要先選一小區試試看，再決定要不要全部都用。</p>
-<details><summary>看這些研究的完整出處</summary><div><p class="sub">Adhvaryu, A., Molina, T., &amp; Nyshadham, A. (2022). Expectations, wage hikes and worker voice. <i>The Economic Journal, 132</i>(645), 1978–1993. <a href="https://doi.org/10.1093/ej/ueac001">https://doi.org/10.1093/ej/ueac001</a></p><p class="sub">Bloom, N., Eifert, B., Mahajan, A., McKenzie, D., &amp; Roberts, J. (2013). Does management matter? Evidence from India. <i>The Quarterly Journal of Economics, 128</i>(1). <a href="https://doi.org/10.1093/qje/qjs044">https://doi.org/10.1093/qje/qjs044</a></p><p class="sub">Burton, R. M., Lauridsen, J., &amp; Obel, B. (2002). Return on assets loss from situational and contingency misfits. <i>Management Science, 48</i>(11), 1461–1485. <a href="https://doi.org/10.1287/mnsc.48.11.1461.262">https://doi.org/10.1287/mnsc.48.11.1461.262</a></p><p class="sub">Chen, C.-F. (2023). Investigating the effects of job stress on the distraction and risky driving behaviors of food delivery motorcycle riders. <i>Safety and Health at Work, 14</i>(2), 207–214. <a href="https://doi.org/10.1016/j.shaw.2023.03.004">https://doi.org/10.1016/j.shaw.2023.03.004</a></p><p class="sub">Xu, X., Ru, X., He, R., &amp; Shi, Z. (2026). Occupational injuries and health risks among food delivery riders in China: Research progress and prevention strategies. <i>Frontiers in Public Health, 14</i>, 1932962. <a href="https://doi.org/10.3389/fpubh.2026.1932962">https://doi.org/10.3389/fpubh.2026.1932962</a></p></div></details></div>
-<div class="story"><p><b>這一章只要記住一句話：先看問題是什麼，再選管理方法。</b></p><p>管理方法沒有「最新的就最好」。做決定以前，先問：<b>真正的問題在哪裡？</b></p></div>${S.max>4?'':'<button class="main" data-do="s5a">最後一步：寫自己的「真正原因」</button>'}`}
-function p4(){return `<div class="story"><p class="role">你現在是：<b>飛鳥外送的營運主管</b></p><p><b>3 月 17 日（星期三）</b>，你把改法拿給老闆看。老闆說：「這些管理方法都是幾十年前、一百年前的人想出來的。我們選最新的一種來用，不就好了嗎？」</p><p>你找到一篇研究，看的就是一百多年來，大家在什麼時候談哪一種管理方法。</p></div>${research()}${S.s4>1?final():''}${S.s4>2?diag():''}`}
+function p5(){const g=S.a.gc;return `<div class="story">${sc()}<p><b>6 月 2 日（星期三）</b>，總經理打電話來：「手持機已經有每個人的分數了。以後就讓它決定，<b>分數最低的三位自動停班</b>，你也比較輕鬆。」</p><p>你看了一下今天的分數，最後一名是美玲。她早上停下來四次，教柏翰找貨。</p></div>
+<div class="card"><h2>手持機要怎麼用？</h2>${todo('選一個方案，馬上看到結果。可以多比較幾個。')}${stage('s5','你選哪一個方案？',S5,R5)}</div>
+<div class="card"><h2>手持機怎麼管人？</h2><p>它沒有罵人，也沒有站在旁邊看，可是它用六種方法在管人。</p>${todo('每件事選一種。六個答案各用一次。')}${match(KQ,'k','這是哪一種方法？',KO,KN)}${hasL(KQ,'k')?`<p>用電腦程式來指揮、評估和懲戒員工，叫做<b>演算法控制</b>（algorithmic control）。六種方法有三個目的（Kellogg 等人, 2020）：</p>${tb(['目的','方法'],[['<b>指揮</b>：告訴你做什麼','限制、推薦'],['<b>評估</b>：看你做得怎麼樣','記錄、評分'],['<b>懲戒</b>：用獎和罰，讓你照著做','替換、獎酬']])}`:''}</div>
+<div class="card"><h2>這是新的科學管理嗎？</h2>${todo('每件事選一個。有一個答案會用到兩次。')}${match(AQ,'a','這一點，一百年前就有嗎？',AO,0)}</div>
+<div class="card"><h2>撿貨員會乖乖照做嗎？</h2>${todo('每件事選一個。有一個答案會用到兩次。')}${match(EQ,'e','這是抗拒，還是配合？',EO,0)}${hasL(EQ,'e')?`<p>員工用各種方法，一個人或一群人，抗拒演算法的控制，叫做<b>演算法抗爭</b>（algoactivism；Kellogg 等人, 2020）。</p><p>另一個研究看的是北美的共乘司機。平台一直讓司機做很多小決定，可是每次能選的都很少，司機還是會覺得是自己在掌控（Cameron, 2024）。<span class="sub">有些司機會想辦法鑽漏洞，也一樣覺得很有成就感。所以抗拒和配合，有時候很難分開。</span></p>`:''}</div>
+<div class="card"><h2>研究怎麼說：AI 看著你，和真人看著你，一樣嗎？</h2><p>研究人員請 157 位美國的大學生，想一想遊樂園可以有哪些設施。一組的人以為是 <b>AI</b> 在看他們做，另一組是<b>真人</b>在看。三分鐘以後，兩組都收到一樣的提醒：「你們想得不夠多。」</p>${todo('先猜，再看結果。')}${pick('gc','接下來，每個人自己再想五分鐘。哪一組想出來的比較多？',GC)}
+${g?`<div aria-live="polite">${fb(g==='b',g==='b'?'<b>你猜對了。</b>':`你猜的是「${GC[g]}」，答案是<b>「${GC.b}」</b>。`)}${tb(['誰在看','平均想出幾個','每 100 個人，有幾個人抱怨被監看'],[['<b>AI</b>',cl(0,'6.07 個'),cl(0,'大約 31 個人')],['<b>真人</b>',cl(1,'8.37 個'),cl(1,'大約 7 個人')]])}
+<h3>說清楚用來做什麼，會不一樣嗎？</h3><p>研究人員再請 814 位美國成人，想像自己在做電話銷售，公司會抽聽他們的電話。</p>${tb(['抽聽電話是為了什麼','AI 聽和真人聽，員工覺得自己能做主的程度'],[['打考績',cl(0,'AI 聽的時候比較低')],['給建議，幫助他進步','看不出明顯的差別']])}
+<p class="msg"><b>那又如何？</b>用機器看員工以前，先問自己：<b>「這是用來幫他做得更好，還是用來扣分？我有沒有先告訴他？」</b></p>
+<details><summary>想多了解這個研究</summary><div>${tb(['AI 和真人比較','結果','準則','判定'],[['想出來的數量','6.07 和 8.37，p = .002','p &lt; .10','有明顯的差別'],['抱怨被監看的比例','30.9% 和 6.6%，p &lt; .001','p &lt; .10','有明顯的差別'],['打考績時，覺得自己能做主（1 到 7 分）','2.49 和 2.85，p = .003','p &lt; .10','有明顯的差別'],['給建議時，覺得自己能做主（1 到 7 分）','3.18 和 3.03，p = .200','p &lt; .10','看不出明顯的差別']])}<ul><li>研究人員換了 117 個人再做一次，結果也是 AI 那一組想得比較少（6.18 和 7.74，p = .021）。</li><li>第一個研究是短時間的實驗，第二個研究是用想像的，都不是真正的倉庫。用在撿貨員身上是推論。</li><li>畫面上的「AI」，其實是研究人員準備的帳號，但是大家以為是真的。</li><li>研究人員提醒：如果嘴巴說是幫忙，後來卻拿來打考績，員工可能會更生氣。</li></ul></div></details>
+<p class="sub">Schlund, R., &amp; Zitek, E. M. (2024). Algorithmic versus human surveillance leads to lower perceptions of autonomy and increased resistance. <i>Communications Psychology, 2</i>, 53. ${DOI('10.1038/s44271-024-00102-8')}</p></div>`:''}
+<p class="sub">Kellogg, K. C., Valentine, M. A., &amp; Christin, A. (2020). Algorithms at work: The new contested terrain of control. <i>Academy of Management Annals, 14</i>(1), 366–410. ${DOI('10.5465/annals.2018.0174')}</p><p class="sub">Cameron, L. D. (2024). The making of the “good bad” job: How algorithmic management manufactures consent through constant and confined choices. <i>Administrative Science Quarterly, 69</i>(2), 458–514.</p></div>
+<div class="card"><p class="sub">四個方案的結果，都是教學設計。</p>${go('最後一步：再選一次')}</div>`}
 
-const REF={a:'我後來只把罰款提高，這樣不對，因為你騎再快，也要等店家出餐。你的問題還沒有解決，我會改成先處理店家出餐的時間。',b:'現在改成店家快做好時，App 才請你去拿餐，你不用再等那麼久。',c:'現在每星期一，你都可以告訴我們工作上的困難，我們會回覆。不過，店家出餐太慢的問題還沒有解決，我會先處理這一件。',d:'現在下雨天每一筆會多給 10 分鐘。不過，你等了 20 分鐘，多 10 分鐘還不夠。你的問題還沒有解決，我會再處理店家出餐的時間。'};
-// 第 5 步：學生自己的「真正原因」。先寫原本猜的，再去找，回答兩個問題，最後寫成句子
-const KD={t:'量一量：每一段花多少時間，或每一種情形發生幾次',q:'問一問：請遇到問題的人說出原因',c:'比一比：兩種不同的情況，結果有什麼不同'};
-// 每一種找法：對應的管理思想、什麼時候適合、怎麼做的問句和範例、表格兩欄的名稱、三列範例、找到的原因的範例
-const KF={
-t:['科學管理','適合有好幾個步驟的事，例如排隊、報名、借東西。像營運主管量時間，才知道最慢的是等店家出餐。','你在哪裡量？量了幾次？','例如：在系館一樓的影印機旁邊，量了 10 個人','哪一段，或哪一種情形','多少時間，或幾次',[['找檔案','40 分鐘'],['選紙張的大小','10 分鐘'],['印出來','10 分鐘']],'例如：同學在影印機前面才開始找檔案'],
-q:['人群關係','適合想知道別人為什麼不來、不用或不滿意。像外送員國維說出來，公司才知道 App 沒有寫入口。','你問了誰？一共問了幾個人？','例如：問了 20 位沒有來看成果展的同學','他們說的原因','幾個人這樣說',[['不知道日期','12 位'],['要上課','5 位'],['對跳舞沒有興趣','3 位']],'例如：同學不知道成果展的日期'],
-c:['權變理論','適合有時候有問題、有時候沒有問題的事。像超時的原因，雨天和晴天就不一樣。','你比了哪兩種情況？資料從哪裡來？','例如：看熱舞社活動紀錄，比星期三和星期五的練習','哪一種情況','結果是多少',[['星期三練習','來了 25 位'],['星期五練習','來了 9 位']],'例如：星期五晚上，很多同學要回家']};
-// 前兩章寫過的內容，存在同一個瀏覽器裡；學生還沒有填，才帶過來
-const old=n=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)).sort().reverse().map(k=>JSON.parse(localStorage.getItem(k))?.S).find(x=>V(x?.pt))}catch(e){}};
-const pull=()=>{if(S.end||S.from||V(S.pt)||V(S.c.now))return;const a=old(1),b=old(2);S.pt=V(b?.pt)||V(a?.pt);S.c.now=V(b?.c?.f);S.from=S.pt&&S.c.now?'2':S.pt?'1':''};
-const D=()=>S.c.d[S.c.kind]||{},V=x=>String(x||'').trim(),num=t=>{const m=V(t).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).match(/\d+(\.\d+)?/);return m?+m[0]:null};
-const rows=()=>KF[S.c.kind][6].map((x,i)=>[V(D()['t'+i]),V(D()['n'+i])]).filter(x=>x[0]||x[1]);
-const hint=()=>{const a=rows().filter(x=>x[0]&&num(x[1])!==null);if(a.length<2)return '至少填兩列，這裡會幫你比一比。';
-if(S.c.kind==='c')return num(a[0][1])===num(a[1][1])?'兩種情況的數字一樣，所以原因可能不在這裡。請換另外兩種情況比比看。':'兩種情況的數字不一樣。想一想：這兩種情況有什麼不同，才讓結果不一樣？';
-const m=Math.max(...a.map(x=>num(x[1]))),t=a.filter(x=>num(x[1])===m);return t.length>1?`數字最大的有 ${t.length} 個，一樣多：${t.map(x=>`「${esc(x[0])}」`).join('')}。可以再多${S.c.kind==='q'?'問幾個人':'量幾次'}。`:`數字最大的是<b>「${esc(t[0][0])}」（${esc(t[0][1])}）</b>。${V(S.c.g)?`你原本猜的是「${esc(V(S.c.g).replace(/。$/,''))}」。一樣嗎？`:''}`};
-const res5=()=>rows().map(x=>`${x[0]}：${x[1]}`).join('；');
-const plan=()=>[`企劃書：${S.pt}`,`現況：${S.c.now}`,`真正的原因：${V(D().f)}`,`怎麼找到的：${V(D().how)}，${V(D().dt)}`,`結果：${S.c.kind?res5():''}`].join('\n');
-const inp=(id,v,ph)=>`<input type="text" id="${id}" style="width:100%;margin:4px 0 12px" value="${esc(v)}" placeholder="${ph}">`;
-const verdict=()=>{const d=D();if(!d.a||!d.b)return '<p class="sub">兩個問題都回答以後，下面會告訴你接著要做什麼。</p>';
-if(d.a==='n')return `<p class="msg bad" aria-live="polite"><b>還不能寫進企劃書。</b>自己猜的原因，可能和 App 說「外送員騎太慢」一樣，猜錯了。請先去${S.c.kind==='q'?'問':S.c.kind==='t'?'量':'比'}，再回來填。這一頁會記住你已經寫的內容。</p>`;
-if(d.b==='n')return `<p class="msg bad" aria-live="polite"><b>要換一個原因。</b>改掉這個原因，問題也不會變小，就不是最主要的原因。請看上面的結果，選另一個原因；如果都不是，就換一種找法。</p>`;
-return `<p class="msg" aria-live="polite"><b>可以寫進企劃書。</b>請把它寫成一兩句話。</p><label for="d_f"><b>寫成「真正的原因」（要有數字，也要寫出怎麼知道的）</b></label>${ta('d_f',d.f||'',false,'例如：空位多，主要是因為同學不知道日期。我們問了 20 位沒有來的同學，有 12 位這樣說',3)}`};
-function p5(){pull();const c=S.c,k=c.kind,f=KF[k],d=D();return `<div class="story"><p class="role">你現在是：<b>你自己</b></p><p>外送公司的故事結束了，現在輪到你。App 說「外送員騎太慢」，但是<b>那只是猜的</b>。營運主管去問外送員，又量了時間，才知道最主要的原因是等店家出餐。</p><p>你想做的事也有一個問題。現在用同樣的做法，找出<b>為什麼會有這個問題</b>。</p></div>
-${S.end?`<div class="card"><h2>你的「真正原因」</h2><div class="paper"><p style="font-size:19px"><b>企劃書：${esc(S.pt)}</b></p><p><b>現況：</b>${esc(c.now)}</p><p><b>真正的原因：</b>${esc(d.f)}</p><p class="sub" style="margin:0"><b>怎麼找到的：</b>${esc(d.how)}，${esc(d.dt)}<br><b>結果：</b>${esc(res5())}</p></div><p><button class="main" data-do="cpplan">複製「現況」和原因</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p><b>你原本猜的是：</b>「${esc(V(c.g).replace(/。$/,''))}」。和現在找到的原因比一比，一樣嗎？如果不一樣，你要做的事可能也要跟著改。</p><p><b>要注意：</b>${k==='q'?'這是你問到的人說的，沒有問到的人可能有別的原因。問的人愈少，愈不能說「大家都這樣」。':k==='t'?'這是你量的那幾次的結果，別的時間可能不一樣。':'兩種情況可能不只一個地方不同，還不能證明就是這個原因。'}所以要寫出你怎麼找到的，別人才能判斷。</p><p><b>請把它存起來，</b>到了第8章，會整理成一頁完整的企劃書。</p><p class="sub" style="margin:0">三種找法、兩個問題和判定的方式，是本工具的教學設計，不是研究結果。</p></div>
-<div class="card"><h2>你的作答紀錄</h2><p>請按這一頁最上面的<b>「下載紀錄」</b>，把紀錄存起來。下一章會用到你今天寫的內容。</p><pre id="rec">${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`
-:`<div class="card"><h2>先看一個例子：熱舞社成果展</h2><p>熱舞社的問題是：2026 年的成果展有 100 個座位，只賣出 60 張票，還有 40 個空位。<b>為什麼有這麼多空位？</b></p><div class="scroll"><table><tr><th>原本猜的原因</th><td>同學對跳舞沒有興趣。</td></tr><tr><th>去問 20 位沒有來的同學</th><td>不知道日期：12 位<br>要上課：5 位<br>對跳舞沒有興趣：3 位</td></tr><tr><th>寫成</th><td><span class="good">空位多，主要是因為同學不知道日期。我們問了 20 位沒有來的同學，有 12 位這樣說。</span></td></tr></table></div><p style="margin:0">如果照原本猜的去做，熱舞社會花時間換舞蹈和音樂，可是同學還是不知道日期，空位還是一樣多。<span class="sub">這個例子是假設的。</span></p></div>
-<div class="card"><h2>先寫你原本猜的原因</h2>${todo(S.from==='2'?'先看你前兩章寫過的內容，再猜一個原因。用猜的就好，等一下再去查。':'填三格。原因先用猜的就好，等一下再去查。')}${S.from==='2'?'<p class="msg">下面兩格是你在第1、2章寫過的，已經幫你帶過來。想改可以直接改。</p>':S.from==='1'?'<p class="msg">你在第1章選的事，已經幫你帶過來。現在的問題還沒有寫，請寫在第二格。</p>':'<p class="msg">這裡找不到你在第1、2章寫過的內容。如果你有存起來，可以貼上；沒有的話，直接在下面寫就好。</p>'}<label for="pt"><b>你想做什麼事？</b></label>${inp('pt',S.pt,'例如：熱舞社成果展')}<label for="c_now"><b>現在誰遇到什麼問題？問題有多大？（要有數字）</b></label>${ta('c_now',c.now,false,'例如：熱舞社 2026 年的成果展有 100 個座位，只賣出 60 張票',2)}<label for="c_g"><b>你猜，為什麼會有這個問題？</b></label>${inp('c_g',c.g,'例如：同學對跳舞沒有興趣')}</div>
-<div class="card"><h2>選一種方法，去找真正的原因</h2>${todo('選一種最適合你的方法。三種方法，剛好用到這一章的三種管理思想。')}<fieldset><legend>你要怎麼找原因？（選一個）</legend>${opts('kind',KD,k)}</fieldset>${k?`<p style="margin:0"><b>這是${f[0]}的想法。</b>${f[1]}</p>`:'<p class="sub" style="margin:0">選了以後，下面會告訴你怎麼找。</p>'}</div>
-${k?`<div class="card"><h2>寫下找到的結果</h2>${todo('去找了以後，把結果填進來。今天還沒有時間去找，可以先按最上面的「下載紀錄」，之後再回來填。')}<label for="d_how"><b>${f[2]}</b></label>${inp('d_how',d.how,f[3])}<label for="d_dt"><b>你是哪一天找的？</b></label>${inp('d_dt',d.dt,'例如：2027 年 3 月 22 日（星期一）')}<p style="margin:0 0 4px"><b>找到什麼？</b>${k==='c'?'兩列都要填，用同樣的單位。':'至少填兩列，用同樣的單位。'}</p><div class="scroll"><table><tr><th>${f[4]}</th><th style="width:38%">${f[5]}</th></tr>${f[6].map((x,i)=>`<tr><td><input type="text" id="d_t${i}" style="width:100%" aria-label="第 ${i+1} 列：${f[4]}" value="${esc(d['t'+i])}" placeholder="例如：${x[0]}"></td><td><input type="text" id="d_n${i}" style="width:100%" aria-label="第 ${i+1} 列：${f[5]}" value="${esc(d['n'+i])}" placeholder="${x[1]}"></td></tr>`).join('')}</table></div><p class="quote" id="hint" aria-live="polite">${hint()}</p><label for="d_w"><b>所以，你覺得真正的原因是什麼？</b></label>${inp('d_w',d.w,f[7])}</div>
-<div class="card"><h2>檢查這個原因</h2>${todo('回答兩個問題，看看這個原因能不能寫進企劃書。')}<fieldset><legend>1. 這個原因是怎麼來的？（選一個）</legend>${opts('da',{y:'問到、量到或比較出來的',n:'還是自己猜的'},d.a)}</fieldset><fieldset><legend>2. 如果改掉這個原因，問題會不會變小？（選一個）</legend><p class="sub" style="margin:0">例如：同學知道日期以後，會來的人可能變多，空位就會變少。</p>${opts('db',{y:'會變小',n:'不會變小'},d.b)}</fieldset>${verdict()}${err}<button class="main" data-do="s5">寫好了</button></div>`:''}`}`}
-function md(){return ['# 第3章 管理思想的演進','','## 第 1 步 如果你是志豪',`送出時間：${S.t.s1||''}`,`公平嗎：${FAIR[S.q1]}`,`想對公司說的話：${S.w0}`,'','## 第 2 步 聽五位外送員說',...P.map((p,i)=>`- ${p[0]}：${K[S.k[i]]}（${S.k[i]===p[2]?'正確':'解答是'+K[p[2]]}）`),'','## 第 3 步 選一個改法',`初步決定：${mn[S.m]}`,`理由：${S.w1}`,'','## 第 4 步 看研究，再決定',`猜測：${GUESS[S.guess]}`,...PK.map(k=>`- ${PB[k][0]}：${WAY[S.f[k]]}（${fo(k)?'合適':'比較合適的是'+WAY[PB[k][3]].split('：')[0]}）`),`一共可以解決：${sum()} 筆`,`為什麼不能只用一個方法：${S.w2}`,'','## 第 5 步 寫自己的真正原因',`送出時間：${S.t.s5||''}`,plan(),'',`原本猜的原因：${S.c.g}`,`怎麼找：${KD[S.c.kind]||''}`,`找到的原因：${V(D().w)}`].join('\n')}
+// ===== 第 6 步：帶入其他章寫過的內容，寫自己的「真正的原因」 =====
+// 存檔格式和舊版相同，第4、5、8章會用：pt 題目；c.now 現況；c.kind 找法（t 量、q 問、c 比）；c.g 原本猜的；c.d[kind].f 合成的原因。
+// 範例練習的題目放在 xp，不放在 pt，因為第5、6章不會檢查 from，這樣才不會帶過去。
+const old=n=>{let ks=[];try{ks=Object.keys(localStorage).filter(k=>k.startsWith(`mgmt-ch${n}-`)&&k!==KEY).sort().reverse()}catch(e){}for(const k of ks){try{const x=JSON.parse(localStorage.getItem(k))?.S,c=x?.c||{},pt=V(n===8?x?.wt:x?.pt);if(!pt||x.from==='ex')continue;return {pt,now:V({2:c.f,3:c.now,4:c.now}[n]),f:n===3?V(c.d?.[c.kind]?.f):'',k:c.kind}}catch(e){}}};
+const pull=()=>{if(S.end||S.from||V(S.pt))return;const o=[3,2,1,4,5,6,7,8,9,10,11,12].map(old).filter(Boolean);if(!o.length)return;S.pt=o[0].pt;const L=o.filter(x=>x.pt===S.pt);S.nw=(old(2)?.pt===S.pt&&old(2).now)||L.find(x=>x.now)?.now||'';S.o3=o[0].f||'';S.ok=o[0].f?o[0].k:'';S.from=S.nw?'all':'some'};
+const FROM={all:'你想做的事和寫過的「現況」，已經帶過來。其他大部分用選的。',some:'你想做的事，已經從其他章帶過來。其他大部分用選的。',ex:'<b>這是範例，不是你自己的企劃書。</b>','':'這台裝置找不到你在前面幾章寫過的內容，沒有關係。寫下活動名稱，其他大部分用選的。'};
+const T=()=>S.from==='ex'?S.xp:V(S.pt);
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())},pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null},dt=s=>{const d=pd(s);return d?`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（星期${'日一二三四五六'[d.getDay()]}）`:''};
+// 每一種問題：名稱、三個可能的原因（選項的字、寫進句子的字）、比較時的單位、數字大是不是比較糟
+const PB={p:['來的人太少',[['不知道有這個活動','很多人不知道有這個活動'],['時間不方便','時間不方便'],['對內容沒有興趣','對內容沒有興趣']],'人',0],w:['大家要等太久',[['找東西和準備','找東西和準備花太多時間'],['排隊等前面的人','排隊等前面的人太久'],['真正在做的步驟','做的步驟太多']],'分鐘',1],e:['常常做錯',[['沒有寫清楚要怎麼做','沒有寫清楚要怎麼做'],['太趕，沒有檢查','太趕，沒有檢查'],['不知道可以問誰','不知道可以問誰']],'次',1],l:['願意幫忙的人愈來愈少',[['工作太多，做不完','工作太多，做不完'],['做了很多，沒有人看到','做了很多，卻沒有人看到'],['工作分得不公平','工作分得不公平']],'人',0]};
+const KD={t:['量一量','每一段花幾分鐘，或每一種情形發生幾次。這是科學管理的做法。','科學管理'],q:['問一問','請碰到問題的人，說出最主要的原因。這是人群關係的做法。','人群關係'],c:['比一比','兩種不同的情況，結果差多少。這是權變學派的做法。','權變學派']};
+const CP={d:['平日和假日','平日','假日'],r:['有提醒和沒有提醒','有提醒的時候','沒有提醒的時候'],n:['人多和人少','人多的時候','人少的時候']};
+const DA={y:'去問、去量或去比較，才知道的',n:'我自己猜的'},DB={y:'會變小',n:'不會變小'};
+const unit=()=>({q:'人',t:S.a.pb==='w'?'分鐘':'次',c:PB[S.a.pb]?.[2]}[S.a.kd]),nofit=()=>S.a.kd==='t'&&/[pl]/.test(S.a.pb);
+const nv=k=>V(S.i[k])!==''&&+S.i[k]>=0?+S.i[k]:null,sum=()=>[0,1,2,3].reduce((s,i)=>s+(nv('n'+i)||0),0);
+// 找出最大的一項，合成一句話
+const find=()=>{const p=PB[S.a.pb],k=S.a.kd,u=unit();if(!p||!k||nofit())return {};if(k==='c'){const c=CP[S.a.cp],x=nv('x'),y=nv('y');if(!c||x===null||y===null)return {};if(x===y)return {m:'兩種情況一樣，所以原因可能不在這裡。請換兩種情況再比，或換一種方法。'};const bad=(x>y)===!!p[3]?c[1]:c[2];return {w:`問題多半出現在${bad}`,f:`${p[0]}，多半是在${bad}。${dt(S.i.d)}比較的結果：${c[1]} ${x} ${u}，${c[2]} ${y} ${u}。`,t:`問題多半出現在<b>「${bad}」</b>。`}}
+const n=[0,1,2].map(i=>nv('n'+i));if(n.some(x=>x===null))return {};const m=Math.max(...n),o=nv('n3')||0,t=n.filter(x=>x===m).length;if(!m&&!o)return {m:'三個數字都是 0，還看不出原因。'};if(o>m||(o===m&&m))return {m:'「其他」的數字最大，或一樣大。表示真正的原因可能不在這三種裡。請看看「其他」是什麼，換一種方法再找。'};if(t>1)return {m:'有兩個以上一樣大。請再多'+(k==='q'?'問幾個人':'量幾次')+'。'};const j=n.indexOf(m),c=p[1][j][1];return {j,w:c,t:`最主要的是<b>「${p[1][j][0]}」</b>。${S.a['gu']?(+S.a.gu===j?'和你猜的一樣。':`你原本猜的是「${p[1][S.a.gu][0]}」，不一樣。`):''}`,f:k==='q'?`${p[0]}，主要是因為${c}。${dt(S.i.d)}問了 ${sum()} 個人，有 ${m} 個人這樣說。`:`${p[0]}，主要是因為${c}。${dt(S.i.d)}量的結果：一共 ${sum()} ${u}，這一項占 ${m} ${u}。`}};
+const comp=()=>{const a=S.a,k=a.kd||'',r=find(),ok=r.f&&dt(S.i.d)&&a.da==='y'&&a.db==='y',p=PB[a.pb],kk=ok?k:S.ok&&S.from!=='ex'?S.ok:k,d={t:{},q:{},c:{}};if(kk)d[kk]={how:KD[kk][0],dt:dt(S.i.d),a:a.da||'',b:a.db||'',w:r.w||'',f:ok?r.f:S.from==='ex'?'':S.o3||''};S.c={kind:kk,now:(S.from==='ex'?'':S.nw)||(p?p[0]+'。':''),g:p&&a.gu?p[1][a.gu][1]:'',d}};
+const gap='<span class="sub">還沒有寫</span>',why=()=>V(S.c.d?.[S.c.kind]?.f);
+const rows=()=>[['現況',S.c.now],['真正的原因',why()],['怎麼找到的',S.a.kd&&why()?`${KD[S.a.kd][0]}（${dt(S.i.d)||''}）`:'']];
+const sheet=()=>`<div class="paper"><p style="font-size:19px"><b>企劃書：${esc(T())||'（還沒有名稱）'}</b></p>${S.from==='ex'?'<p class="poor">這是範例練習，不是你自己的企劃書。</p>':''}<div class="scroll" style="margin:0"><table>${rows().map(r=>`<tr><th style="width:7.5em">${r[0]}</th><td>${esc(r[1])||gap}</td></tr>`).join('')}</table></div></div>`;
+const plan=()=>[...(S.from==='ex'?['（這是範例練習，不是自己的企劃書）']:[]),`企劃書：${T()}`,...rows().map(r=>`${r[0]}：${r[1]||''}`)].join('\n');
+const QS=[[PQ,'p',PO],[FQ,'f',FO],[BQ,'b',BO],[TQ,'t',TO],[CQ,'c',CO2],[VQ,'v',VO],[KQ,'k',KO],[AQ,'a',AO],[EQ,'e',EO]];
+const SCORE=()=>{const L=QS.flatMap(([Q,p])=>Q.map((t,i)=>[p+i,t[1]]));return [L.filter(([k,v])=>S.one[k]===v).length,L.length]};
+const sec=(i,q,h)=>`<div class="chk"><h3 style="margin-top:0">${i}. ${q}</h3>${h}</div>`;
+const nin=(id,t)=>`<label for="i_${id}"><b>${t}</b><input type="number" min="0" inputmode="numeric" id="i_${id}" value="${esc(S.i[id])}"></label>`;
+const hint=()=>{const r=find();return r.t?`<p class="msg">${r.t}</p>`:r.m?`<p class="msg bad">${r.m}</p>`:'<p class="sub">數字填好以後，這裡會告訴你哪一個最大。</p>'};
+const form=()=>{const a=S.a,p=PB[a.pb],k=a.kd,u=unit();return `<div class="card"><h2>換你：你的問題，真正的原因是什麼？</h2><p>出貨變慢的時候，很容易以為是撿貨員不夠快。你去量、去問，才知道不是。你想做的事也一樣，<b>先找到真正的原因，才不會白做</b>。</p><p class="msg">${FROM[S.from]}</p>${S.from==='ex'?`<p><b>想做的事：</b>${esc(S.xp)}</p><p><button data-do="own">換成自己想做的事</button></p>`:`<label for="pt"><b>你想做什麼事？</b></label><input type="text" id="pt" style="width:100%;margin:4px 0 12px" value="${esc(S.pt)}" placeholder="例如：熱舞社成果展">${S.from?'':'<p><button data-do="ex">還沒有想做的事，先用範例練習</button></p>'}`}${S.nw&&S.from!=='ex'?`<p><b>你寫過的現況：</b>${esc(S.nw)}</p>`:''}${S.o3&&S.from!=='ex'?`<details><summary>你以前寫過的「真正的原因」</summary><div><p>${esc(S.o3)}</p></div></details>`:''}
+${sec(1,'現在碰到的是哪一種問題？',pick('pb','選最像的一種',nm(PB,'pwel')))}
+${p?sec(2,'先猜猜看',pick('gu','你猜，最主要的原因是什麼？',Object.fromEntries(p[1].map((x,i)=>[i,x[0]])))+'<p class="sub">用猜的就好，等一下再去查。</p>'):''}
+${p&&a.gu?sec(3,'怎麼找出真正的原因？',pick('kd','你要用哪一種方法？',two(KD,['t','q','c']))+(nofit()?fb(0,`<b>這個方法不適合。</b>「${p[1][a.gu][0]}」這一類的原因，碼表量不出來，要問人或比較才知道。請換一種方法。`):'')):''}
+${k&&!nofit()&&a.gu?sec(4,'去找，再把數字填進來',`<p>${k==='q'?'至少問 10 個人。每個人只選一個最主要的原因，不用寫名字。':k==='t'?(a.pb==='w'?'到現場，量每一段各花幾分鐘。最好多量幾次，寫平均。':'翻以前的紀錄，或到現場看，數每一種情形各發生幾次。'):'找兩種情況的紀錄，或各去看一次，再比較。'}今天還沒有時間去找，可以先停在這裡，同一台裝置會記住你選的內容。</p>${k==='c'?pick('cp','你要比哪兩種情況？',nm(CP,'drn')):''}<div class="nums"><label for="i_d"><b>哪一天${{q:'問的',t:'量的',c:'比較的'}[k]}？</b><input type="date" id="i_d" value="${esc(S.i.d)}"></label>${k==='c'?(a.cp?nin('x',`${CP[a.cp][1]}：幾${u==='分鐘'?u:u}？`)+nin('y',`${CP[a.cp][2]}：幾${u}？`):''):p[1].map((x,i)=>nin('n'+i,`${x[0]}（${u}）`)).join('')+nin('n3',`其他（${u}，沒有可以不填）`)}</div><div id="hint" aria-live="polite">${hint()}</div>`):''}
+${k&&!nofit()&&a.gu?sec(5,'檢查這個原因',pick('da','這個原因是怎麼來的？',DA)+(a.da==='n'?fb(0,'<b>還不能寫進企劃書。</b>猜的原因，可能和「撿貨員不夠快」一樣，猜錯了。請先去找，再回來填。'):'')+pick('db','如果改掉這個原因，問題會不會變小？',DB)+(a.db==='n'?fb(0,'<b>要換一個原因。</b>改掉以後問題也不會變小，就不是最主要的原因。請換一種方法再找。'):'')):''}
+<div class="chk"><h3 style="margin-top:0">你的企劃書</h3><div id="sent">${sheet()}</div></div>
+${err}<button class="main" data-do="fin">完成我的「真正的原因」</button><p class="sub" style="margin:10px 0 0">三種方法和這一章的想法怎麼對應，是推論；檢查的問題是教學設計。</p></div>`};
 
-const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>飛鳥外送、外送員、時間、筆數和扣款都是假設的。</li><li>只介紹科學管理、人群關係和權變理論三種思想。行政管理、官僚制度和演算法控制，這一版沒有放。</li><li>第 3 步只能選一個改法，最多解決 50 筆。第 4 步再替三個問題各選一個方法，所以兩次的題目不一樣。</li><li>第 2 步的分類改成「外送員自己耽誤的」和「別的原因造成的」，比「騎太慢」和「不是騎太慢」清楚。</li><li>第 5 步原來是寫一段話回覆志豪，改成寫自己企劃書的「真正原因」；給志豪的回覆放在第 4 步的結果後面，直接給學生看。</li><li>退還 50 元是為了回應志豪的損失，不是研究的建議。</li><li>第 5 步的三種找法，是從這一章的三種管理思想推論出來的，沒有研究比較過哪一種比較好。</li><li>第1、2章寫過的內容會自動帶過來，要用同一個瀏覽器。預覽頁各章的網址不同，帶不過來，所以按「跳過去」看第 5 步時，用範例代替。</li><li>紀錄檔是一個 .txt 檔，前半是可以讀的文字，最後一段是給網頁讀回用的資料。一個檔案放各章的紀錄。</li><li>自己猜的原因，或改掉以後問題也不會變小的原因，都不能送出。</li><li>熱舞社的例子接續第2章，數字是假設的。</li><li><b>待核對全文：</b>Bloom 等人、Burton 等人、Van de Ven 等人只看過摘要；Chen、Adhvaryu 等人、Xu 等人看的是網路全文的摘錄。</li></ul></div></details>`;
+function p6(){pull();comp();const a=S.a,m=a.m2,s=SCORE();return `<div class="story">${sc()}<p>現在，<b>回到 5 月 24 日（星期一）</b>，美玲說想離職的那一天。如果可以再選一次，你會怎麼做？</p></div>
+<div class="card"><h2>再選一次</h2><p>第 1 步，你選的是<b>「${M[a.m1]?.[0]||''}」</b>。</p>${pick('m2','這一次，你要怎麼做？',two(M,'abcd'))}${m?`<div aria-live="polite"><h3>6 月 21 日（星期一），四個星期以後</h3><p class="sub">5 月 17 日，200 張訂單有 150 張準時，拿錯 20 件。</p>${res(MR,M[m][2])}<p class="msg${M[m][4]?'':' bad'}">${M[m][3]}</p><p>${a.m1===m?'你兩次選一樣的方案。':`你從「${M[a.m1]?.[0]}」改成「${M[m][0]}」。`}想一想：前面哪一件事，最影響你這次的決定？</p></div>
+<details><summary>比較四個方案</summary><div>${tb(['方案',...MR],Object.values(M).map(x=>[`<b>${x[0]}</b>`,...x[2]]))}<p>聚餐不是沒有用。如果問題真的只是大家不熟、不敢說話，它就可能是好方法。</p><p class="sub">結果是教學設計。</p></div></details>
+<p>這一章有 ${s[1]} 題配對題，你第一次就選對 <b>${s[0]}</b> 題。</p>`:''}</div>
+${m?`<div class="story"><p><b>這一章只要記住一句話：先看碰到的是哪一種問題，再選管理的方法。</b></p></div>
+${S.end?`<div class="card"><h2>你的「真正的原因」</h2>${sheet()}<p><button class="main" data-do="cpplan">複製這一頁</button> <button data-do="edit">回去修改</button> <span id="cpp" class="sub" role="status"></span></p><p><b>要注意：</b>${{q:'這是你問到的人說的。沒有問到的人，可能有別的原因。',t:'這是你量的那幾次。換一天，結果可能不同。',c:'兩種情況可能不只一個地方不同，所以還不能證明就是這個原因。'}[a.kd]||''}</p><p style="margin:0">第4章會用這個原因，再去看一看：大家嘴巴說的，和實際做的一樣嗎？</p></div><div class="card"><h2>你的作答紀錄</h2><p class="sub">正式網頁會自動存成連結資料夾裡的 .md 檔。預覽頁只顯示內容，不會存檔。</p><pre>${esc(md())}</pre><button data-do="cpmd">複製紀錄</button> <span id="cpm" class="sub" role="status"></span></div>`:form()}`:''}`}
+function md(){const a=S.a,q=(...n)=>n.flatMap(i=>{const [Q,p,O]=QS[i];return Q.map((t,i)=>`- ${t[0].replace(/<[^>]+>/g,'')} → ${O[t[1]]}（${S.one[p+i]===t[1]?'第一次就選對':'第一次選的是別的答案'}）`)});return ['# 第3章 管理思想的演進',`完成時間：${S.t.end||''}`,'','## 兩次選擇',`- 第一次：${M[a.m1]?.[0]||''}`,`- 第二次：${M[a.m2]?.[0]||''}`,'','## 工作怎麼做才會快',`- ${S2[a.s2]?.[0]||''}`,...q(0),'','## 聽誰的，照什麼規則',`- ${S3[a.s3]?.[0]||''}`,...q(1,2,3),'','## 為什麼有人故意放慢',`- ${S4[a.s4]?.[0]||''}`,...q(4,5),'','## 手持機可以當主管嗎',`- ${S5[a.s5]?.[0]||''}`,...q(6,7,8),'','## 自己的真正的原因',plan(),`原本猜的原因：${S.c.g||''}`].join('\n')}
+const made=`<details><summary>這一頁由 Claude 決定的細節</summary><div><ul><li>超市、人物、日期、數字和結果都是假設的。</li><li>Abrahamson（1997）和 Schlund &amp; Zitek（2024）的數字，都和全文核對過。</li><li>舊版把人群關係（1913 到 1954 年）和科學管理（全部的年份）放在一起比較，這次分開寫。</li><li>Kellogg 等人（2020）和 Cameron（2024）只用分類和概念。</li><li>比較合適的方案也有代價，星期六下午也還沒有完全改好。</li><li>每一題都可以一直換答案，計分只看第一次選的。</li><li>第 6 步自動帶入其他章寫過的內容，也會帶入舊版第3章的「真正的原因」。範例練習不會帶到後面的章。</li><li>沒有放：三個目的的比例計算、系統學派、真實公司的案例。舊版的「下載紀錄」和「讀回紀錄」按鈕也沒有放，其他新版的章都沒有。</li></ul></div></details>`;
 function draw(top){const f=document.activeElement?.id;$('nav').innerHTML=NAMES.map((n,i)=>`<button id="n${i+1}" data-step="${i+1}" ${S.step===i+1?'aria-current="step"':''} ${i+1>S.max?'disabled':''}>${i+1} ${n}</button>`).join('');
-$('app').innerHTML=[p1,p2,p3,p4,p5][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p>${ta('note',notes[S.step],false,'例如：故事太長、這個說法看不懂',3)}<div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
+$('app').innerHTML=[p1,p2,p3,p4,p5,p6][S.step-1]()+`<section class="note"><h2>第 ${S.step} 步，我想修改或增補的地方</h2><p class="sub">預覽用，正式網頁不會有。寫完按複製，貼回對話給 Claude。</p><textarea id="note" rows="3" placeholder="例如：故事太長、這個說法看不懂">${esc(notes[S.step])}</textarea><div class="bar" style="margin-bottom:16px"><button data-do="copy">複製所有步驟的意見</button><span id="cp" class="sub" role="status"></span></div>${made}</section>`;
 if(top)scrollTo(0,document.querySelector('header').offsetTop);else if(f&&$(f))$(f).focus({preventScroll:true});save()}
 const say=t=>{const e=[...document.querySelectorAll('#err')].pop();if(e)e.textContent=t};
-const next=n=>{S.max=Math.max(S.max,n);S.step=n;draw(true)};
-const to=sel=>{draw();[...document.querySelectorAll('main h2')].find(x=>x.textContent.startsWith(sel))?.scrollIntoView({block:'start'})};
 const clip=(t,id)=>navigator.clipboard.writeText(t).then(()=>$(id).textContent='已複製。',()=>$(id).textContent='無法複製，請手動選取文字。');
+const ALLQ=p=>QS.find(x=>x[1]===p)[0].map((_,i)=>p+i);
+const NEED=[[],['m1'],['wq','s2',...ALLQ('p'),'lm'],['s3',...ALLQ('f'),...ALLQ('b'),...ALLQ('t')],['hq','s4',...ALLQ('c'),...ALLQ('v'),'ga'],['s5',...ALLQ('k'),...ALLQ('a'),...ALLQ('e'),'gc']];
+const miss=ks=>{const k=ks.find(x=>!S.a[x]);if(!k)return 0;const l=document.querySelector(`input[name="${k}"]`)?.closest('fieldset');say(`還有題目沒有選：${l?.querySelector('legend').textContent.replace('（選一個）','')||''}`);l?.scrollIntoView({block:'center'});l?.querySelector('input').focus({preventScroll:true});return 1};
+const bad=(id,t)=>{say(t);const e=$(id);e?.scrollIntoView({block:'center'});e?.focus({preventScroll:true});return 1};
 const DO={
-s1(){if(!S.q1)return say('請先選一個答案。');if(!S.w0.trim())return say('請寫一句話。');S.t.s1=now();next(2)},
-s2(){const m=P.findIndex((p,i)=>!S.k[i]);if(m>=0)return say(`${P[m][0]}還沒有判斷。`);S.s2=2;to('五位超時')},
-s3(){next(3)},
-s4(){if(!S.w1.trim())return say('請寫下理由。');next(4)},
-guess(){if(!S.guess)return say('先猜一個答案。');S.s4=2;to('問題不同')},
-fin(){const m=PK.findIndex(k=>!S.f[k]);if(m>=0)return say(`問題 ${m+1} 還沒有選方法。`);if(!S.w2.trim())return say('請寫下為什麼。');S.s4=3;to('你的結果')},
-s5a(){next(5)},
-s5(){const c=S.c,d=D(),k=c.kind;if(!V(S.pt))return say('請寫下你想做什麼事。');if(!V(c.now))return say('請寫下現在的問題。');if(!V(c.g))return say('請寫下你原本猜的原因。');if(!V(d.how))return say(`還沒有寫「${KF[k][2]}」`);if(!V(d.dt))return say('還沒有寫是哪一天找的。');const a=rows();if(a.some(x=>!x[0]||!x[1]))return say('「找到什麼」有一列只填了一半。');if(a.length<2)return say('「找到什麼」至少要填兩列。');if(a.some(x=>num(x[1])===null))return say('「找到什麼」的右邊要有數字，例如 12 位。');if(!V(d.w))return say('請寫下你覺得真正的原因。');if(!d.a||!d.b)return say('還有問題沒有回答。');if(d.a==='n')return say('這個原因還是猜的。請先去找，再回來填。');if(d.b==='n')return say('請換一個原因，再回答兩個問題。');if(!V(d.f))return say('請把原因寫成一兩句話。');if(!/[0-9０-９一二三四五六七八九十百千萬兩半]/.test(d.f))return say('句子裡還沒有數字。請把找到的數字寫進去。');S.end=true;S.t.s5=now();to('你的「真正原因」')},
-edit(){S.end=false;to('先寫你原本猜的')},
-cpplan(){clip(plan(),'cpp')},
-cpmd(){clip(md(),'cpm')},
+next(){if(miss(NEED[S.step]))return;S.step++;S.max=Math.max(S.max,S.step);draw(true)},
+fin(){const a=S.a;if(!T())return bad('pt','請寫下你想做什麼事。');if(miss(['pb','gu','kd']))return;if(nofit())return bad('kd_q','第 3 題，請換一種找原因的方法。');if(a.kd==='c'&&miss(['cp']))return;
+if(!dt(S.i.d))return bad('i_d','第 4 題，請選是哪一天。');if(pd(S.i.d)>today())return bad('i_d','第 4 題，這一天還沒有到，請再看一次日期。');
+const e=(a.kd==='c'?['x','y']:['n0','n1','n2']).find(k=>nv(k)===null);if(e)return bad('i_'+e,'第 4 題，還有數字沒有填。沒有的話，請填 0。');const r=find();if(!r.f)return bad(a.kd==='c'?'i_x':'i_n0','第 4 題，'+(r.m||'請再看一次數字。'));
+if(miss(['da']))return;if(a.da!=='y')return bad('da_n','第 5 題，自己猜的原因還不能用，請先去找。');if(miss(['db']))return;if(a.db!=='y')return bad('db_n','第 5 題，改掉以後問題也不會變小，請換一個原因。');
+comp();S.end=true;S.t.end=now();draw();[...document.querySelectorAll('h2')].find(x=>x.textContent==='你的「真正的原因」')?.scrollIntoView()},
+ex(){DO.clr();S.pt='';S.xp='熱舞社成果展';S.from='ex';S.i={d:'2026-12-14',n0:'12',n1:'5',n2:'3'};Object.assign(S.a,{pb:'p',gu:'2',kd:'q'});draw()},
+clr(){['pb','gu','kd','cp','da','db'].forEach(k=>delete S.a[k]);S.i={};S.nw=S.o3=S.ok='';S.end=false},
+own(){DO.clr();S.pt=S.xp=S.from='';draw()},
+edit(){S.end=false;draw()},cpplan(){clip(plan(),'cpp')},cpmd(){clip(md(),'cpm')},
 copy(){const t=NAMES.map((n,i)=>notes[i+1]?.trim()?`第 ${i+1} 步 ${n}：${notes[i+1].trim()}`:'').filter(Boolean).join('\n');if(!t)return $('cp').textContent='還沒有寫意見。';clip(t,'cp')}};
 $('app').addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.do)DO[b.dataset.do]()});
-$('app').addEventListener('input',e=>{const t=e.target,i=t.id;
-if(i==='note')notes[S.step]=t.value;
-else if(['w0','w1','w2','pt'].includes(i))S[i]=t.value;
-else if(i==='c_now'||i==='c_g'){S.c[i.slice(2)]=t.value;if($('hint'))$('hint').innerHTML=hint()}
-else if(i.startsWith('d_')){D()[i.slice(2)]=t.value;$('hint').innerHTML=hint()}
-else if(t.name==='kind'){S.c.kind=t.value;draw()}
-else if(t.name==='da'||t.name==='db'){D()[t.name[1]]=t.value;draw()}
-else if(t.type==='radio'){if(/^k\d$/.test(t.name))S.k[t.name[1]]=t.value;else if(t.name.startsWith('f_'))S.f[t.name[2]]=t.value;else S[t.name]=t.value;if(t.name==='m')draw()}
-save()});
+$('app').addEventListener('input',e=>{const t=e.target;if(t.id==='note')notes[S.step]=t.value;else if(t.id==='pt'||t.id.startsWith('i_')){if(t.id==='pt')S.pt=t.value;else S.i[t.id.slice(2)]=t.value;comp();$('sent').innerHTML=sheet();if($('hint'))$('hint').innerHTML=hint()}else if(t.type==='radio'){const y=t.getBoundingClientRect().top;S.a[t.name]=t.value;S.one[t.name]??=t.value;const rs=(...k)=>{k.forEach(x=>delete S.a[x]);S.i={}};if(t.name==='pb')rs('gu','kd','cp','da','db');if(t.name==='kd')rs('cp','da','db');draw();const n=$(t.id);if(n)scrollBy(0,n.getBoundingClientRect().top-y)}save()});
 $('nav').addEventListener('click',e=>{const n=+e.target.dataset?.step;if(n){S.step=n;draw(true)}});
 $('reset').onclick=()=>{S=blank();draw(true)};
-$('go').onclick=()=>{const z=$('who').value==='z',k=+$('jump').value;S=blank();S.q1=z?'u':'n';S.w0='餐還沒有做好，我騎再快也沒有用。';S.t.s1=now();S.max=S.step=Math.min(5,Math.floor(k));
-if(k>=3){P.forEach((p,i)=>S.k[i]=z&&i===2?'y':p[2]);S.s2=2}
-if(k===3)S.m=z?'a':'b';
-if(k>=4){S.m=z?'a':'d';S.w1=z?'罰得重一點，大家就會騎快一點。':'可以解決雨天的問題，因為那一個星期一直下雨。'}
-if(k>4){S.guess=z?'s':'u';S.s4=2}
-if(k>4.3){S.f=z?{w:'a',r:'a',e:'c'}:{w:'b',r:'d',e:'c'};S.w2=z?'罰款最簡單，大部分的問題都可以用。':'因為三個問題的原因不一樣。例如下雨不是店家的問題，改店家出餐，雨天還是騎不快。';S.s4=3}
-if(k>5){S.pt='熱舞社成果展';S.c.now='熱舞社 2026 年的成果展有 100 個座位，只賣出 60 張票，還有 40 個空位。';S.c.g='同學對跳舞沒有興趣。';S.c.kind=z?'c':'q';Object.assign(D(),z?{how:'看熱舞社活動紀錄，比 2025 年和 2026 年的成果展',dt:'2027 年 3 月 22 日（星期一）',t0:'2025 年，兩個星期前貼海報',n0:'賣出 85 張',t1:'2026 年，三天前才貼海報',n1:'賣出 60 張',w:'太晚貼海報',a:'y',b:'y',f:'空位多，可能是因為太晚貼海報。2025 年兩個星期前就貼，賣出 85 張票；2026 年三天前才貼，只賣出 60 張票。'}:{how:'問了 20 位沒有來看成果展的同學',dt:'2027 年 3 月 22 日（星期一）',t0:'不知道日期',n0:'12 位',t1:'要上課',n1:'5 位',t2:'對跳舞沒有興趣',n2:'3 位',w:'同學不知道成果展的日期',a:'y',b:'y',f:'空位多，主要是因為同學不知道日期。我們問了 20 位沒有來的同學，有 12 位這樣說。'});S.end=true;S.t.s5=now()}
-if(k===5){S.pt='熱舞社成果展';S.c.now='熱舞社 2026 年的成果展有 100 個座位，只賣出 60 張票，還有 40 個空位。';S.from='2'}
-if(k===4.3)to('做一個完整的計畫');else if(k===4.4)to('你的結果');else draw(true)};
-
-// 紀錄檔：前半是文字，最後一行是各章的資料，讀回時用
-const RK=/^mgmt-ch(\d+)-/,MARK='MGMT-DATA:';
-const mine=()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(RK.test(k))o[k]=localStorage.getItem(k)}return o};
-const chs=o=>[...new Set(Object.keys(o).map(k=>+k.match(RK)[1]))].sort((a,b)=>a-b).join('、');
-const enc=t=>{let b='';for(const x of new TextEncoder().encode(t))b+=String.fromCharCode(x);return btoa(b)},dec=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
-const day=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
-// 只寫已經做完的步驟，才不會先看到答案
-const doneMd=()=>{const n=S.end?5:S.max-1;return md().split('\n\n## ').filter((x,i)=>!i||i<=n).join('\n\n## ')};
-const rs=t=>$('rs').textContent=t;
-const recText=()=>{const o=mine();return `管理學工具箱紀錄\n存檔時間：${now()}\n檔案裡有：第 ${chs(o)} 章\n\n${doneMd()}\n\n以下是給網頁讀回用的資料，請不要修改或刪掉。\n${MARK}${enc(JSON.stringify({t:now(),d:o}))}\n`};
-$('dl').onclick=async()=>{save();
-if(window.claude)return rs('這是預覽頁，不能下載。要在正式網址試。');
-let o;try{o=mine()}catch(e){return rs('這個瀏覽器不能保存內容，請換一個瀏覽器。')}
-const f=new File([recText()],`管理學工具箱紀錄_${day()}.txt`,{type:'text/plain'}),ok=`檔案裡有第 ${chs(o)} 章的紀錄。`;
-if((/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return rs('完成。'+ok)}catch(e){if(e.name==='AbortError')return rs('還沒有存檔。')}}
-const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);rs('已經下載。'+ok)};
-$('ul').onclick=()=>{$('uf').value='';$('uf').click()};
-const put=o=>{try{for(const k in o)localStorage.setItem(k,o[k])}catch(e){return rs('這個瀏覽器不能保存內容，請換一個瀏覽器。')}
-const x=o[KEY]&&JSON.parse(o[KEY]);if(x?.S?.v===4){S=Object.assign(blank(),x.S);notes=x.notes||{}}draw(true);rs(`已經讀回第 ${chs(o)} 章的紀錄。`)};
-$('uf').onchange=async()=>{const f=$('uf').files[0];$('ask2').hidden=true;if(!f)return;let j,o={};
-try{j=JSON.parse(dec((await f.text()).split(MARK)[1].trim()));for(const k in j.d)if(RK.test(k)&&JSON.parse(j.d[k])?.S)o[k]=j.d[k];if(!Object.keys(o).length)throw 0}catch(e){return rs('這個檔案讀不出來。請選「管理學工具箱紀錄」開頭的檔案。')}
-save();const m=mine(),c={};for(const k in o)if(m[k]&&m[k]!==o[k]&&(JSON.parse(m[k])?.S?.max>1||JSON.parse(m[k])?.S?.q1))c[k]=1;
-if(!Object.keys(c).length)return put(o);
-rs('');$('ask2').innerHTML=`<span>這個瀏覽器裡，已經有第 ${chs(c)} 章的內容。要換成檔案裡的紀錄嗎？檔案的存檔時間是 ${esc(j.t)}。</span><button id="yes" class="main">換成檔案裡的紀錄</button><button id="no">不要換</button>`;$('ask2').hidden=false;
-$('yes').onclick=()=>{$('ask2').hidden=true;put(o)};$('no').onclick=()=>{$('ask2').hidden=true;rs('沒有更換，內容和原來一樣。')}};
-
+$('go').onclick=()=>{const k=+$('jump').value;S=blank();const A={m1:'b',wq:'2',s2:'d',lm:'2',s3:'d',hq:'2',s4:'d',ga:'u',s5:'d',gc:'b'};QS.forEach(([Q,p])=>Q.forEach((t,i)=>A[p+i]=t[1]));
+NEED.slice(1,Math.min(k,6)).flat().forEach(x=>S.a[x]=S.one[x]=A[x]);if(k>6){S.a.m2='d';DO.ex();Object.assign(S.a,{da:'y',db:'y'});comp();S.end=true;S.t.end=now()}S.step=S.max=Math.min(k,6);draw(true)};
 const h=window.claude?.hot;h?.snapshot?.(()=>({S,notes}));
-const start=d=>{try{d=d?.S?.v===4?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===4){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
+const start=d=>{try{d=d?.S?.v===7?d:JSON.parse(localStorage.getItem(KEY))}catch(e){}if(d?.S?.v===7){S=Object.assign(blank(),d.S);notes=d.notes||{}}draw()};
 h?.ready?h.ready(start):start(h?.data);
 }
 </script>
